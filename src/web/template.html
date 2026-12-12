@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ext-gauge</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>ext-gauge</h1><span class="ver" id="ver"></span></div>
+  <button type="button" id="lang-toggle" class="ghost" aria-label="Language">日本語</button>
+</header>
+<main>
+  <p class="tagline" data-i18n="tool.tagline"></p>
+  <p class="trust"><span data-i18n="ui.trust"></span> <span class="muted" data-i18n="ui.verify"></span></p>
+
+  <section class="hero" aria-label="start">
+    <button type="button" id="try-sample" class="primary" data-i18n="ui.trySample"></button>
+    <button type="button" id="check-mine" class="secondary" data-i18n="ui.checkMine"></button>
+    <p class="muted small" data-i18n="ui.sampleNote"></p>
+  </section>
+
+  <section id="pick" class="card">
+    <h2 data-i18n="ui.step1"></h2>
+    <label class="inline"><span data-i18n="ui.os"></span>
+      <select id="os">
+        <option value="win32">Windows</option>
+        <option value="darwin">macOS</option>
+        <option value="linux">Linux</option>
+      </select>
+    </label>
+    <p class="muted small" id="hidden-tip"></p>
+    <p class="muted small" data-i18n="ui.profileHint"></p>
+    <div id="paths" class="paths"></div>
+
+    <h2 data-i18n="ui.step2"></h2>
+    <div class="pickrow">
+      <button type="button" id="pick-folder" class="primary" data-i18n="ui.pickFolder"></button>
+      <button type="button" id="pick-file" class="secondary" data-i18n="ui.pickFile"></button>
+      <label class="inline check"><input type="checkbox" id="deep"> <span data-i18n="ui.deep"></span></label>
+    </div>
+    <p class="muted small" data-i18n="ui.pickFileHelp"></p>
+    <div id="drop" class="drop" tabindex="0" data-i18n="ui.drop"></div>
+    <p class="muted small" data-i18n="ui.uploadNote"></p>
+    <input type="file" id="dir-input" webkitdirectory multiple hidden>
+    <input type="file" id="file-input" accept=".json,application/json" multiple hidden>
+    <input type="file" id="snap-input" accept=".json,application/json" hidden>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <section id="results" hidden>
+    <div class="toolbar">
+      <button type="button" id="save-snapshot" class="secondary" data-i18n="ui.saveSnapshot"></button>
+      <button type="button" id="compare" class="secondary" data-i18n="ui.compare"></button>
+      <button type="button" id="save-html" class="secondary" data-i18n="ui.saveReport"></button>
+      <button type="button" id="save-json" class="secondary" data-i18n="ui.saveJson"></button>
+      <button type="button" id="clear" class="ghost" data-i18n="ui.clear"></button>
+    </div>
+    <div id="report"></div>
+  </section>
+</main>
+<footer>
+  <section id="disclaimer-section">
+    <h2 data-i18n="disclaimer.title"></h2>
+    <p id="disclaimer-text"></p>
+  </section>
+  <p class="muted small">MIT License · <a href="https://proofgauge.github.io/" rel="noopener noreferrer">proofgauge.github.io</a> · <a href="https://x.com/proofgauge" rel="noopener noreferrer">x.com/proofgauge</a></p>
+</footer>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

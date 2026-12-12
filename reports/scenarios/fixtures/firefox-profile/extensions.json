@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 36,
+  "addons": [
+    {
+      "id": "scenario@sample.invalid",
+      "type": "extension",
+      "location": "app-profile",
+      "version": "2.0",
+      "active": true,
+      "sourceURI": "https://addons.mozilla.org/x.xpi",
+      "signedState": 2,
+      "defaultLocale": {
+        "name": "Scenario Firefox Add-on (sample)"
+      },
+      "userPermissions": {
+        "permissions": [
+          "storage"
+        ],
+        "origins": [
+          "<all_urls>"
+        ]
+      }
+    }
+  ]
+}

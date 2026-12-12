@@ -1,0 +1,45 @@
+{
+  "name": "ext-gauge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See what your editor and browser extensions can do, and what changed since last time. Offline, read-only, zero dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "proofgauge",
+  "homepage": "https://proofgauge.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/proofgauge/ext-gauge.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ext-gauge": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "ext-gauge.html",
+    "README.md",
+    "README.ja.md",
+    "LICENSE",
+    "docs"
+  ],
+  "scripts": {
+    "start": "node src/cli.js --interactive",
+    "demo": "node src/cli.js --demo",
+    "test": "node scripts/run-tests.mjs",
+    "build": "node scripts/build-html.mjs",
+    "check-build": "node scripts/build-html.mjs --check",
+    "e2e": "node test/e2e.mjs"
+  },
+  "keywords": [
+    "vscode",
+    "cursor",
+    "chrome-extension",
+    "firefox",
+    "supply-chain",
+    "security",
+    "offline"
+  ]
+}

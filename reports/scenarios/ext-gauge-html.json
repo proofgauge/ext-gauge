@@ -1,0 +1,97 @@
+{
+  "name": "ext-gauge.html: sample, language switch, saving, picking a file and a folder",
+  "settleMs": 600,
+  "steps": [
+    {
+      "action": "click",
+      "selector": "#try-sample",
+      "label": "Try sample"
+    },
+    {
+      "action": "expectText",
+      "selector": "#verdict",
+      "contains": "KNOWN MALICIOUS"
+    },
+    {
+      "action": "click",
+      "selector": "#lang-toggle",
+      "label": "switch to Japanese"
+    },
+    {
+      "action": "expectText",
+      "selector": "#verdict",
+      "contains": "既知の悪性あり"
+    },
+    {
+      "action": "click",
+      "selector": "#lang-toggle",
+      "label": "back to English"
+    },
+    {
+      "action": "download",
+      "selector": "#save-html",
+      "label": "save HTML report",
+      "expect": {
+        "filename": "ext-gauge-report-*.html",
+        "minBytes": 2000,
+        "contains": [
+          "ext-gauge report"
+        ]
+      }
+    },
+    {
+      "action": "download",
+      "selector": "#save-snapshot",
+      "label": "save snapshot",
+      "expect": {
+        "filename": "ext-gauge-snapshot-*.json",
+        "contains": [
+          "ext-gauge/snapshot@1"
+        ]
+      }
+    },
+    {
+      "action": "download",
+      "selector": "#save-json",
+      "label": "save JSON report",
+      "expect": {
+        "filename": "ext-gauge-report-*.json",
+        "contains": [
+          "ext-gauge/report@1"
+        ]
+      }
+    },
+    {
+      "action": "click",
+      "selector": "#clear",
+      "label": "start over"
+    },
+    {
+      "action": "upload",
+      "selector": "#file-input",
+      "file": "fixtures/firefox-profile/extensions.json",
+      "label": "pick Firefox extensions.json"
+    },
+    {
+      "action": "expectText",
+      "selector": "#report",
+      "contains": "Scenario Firefox Add-on (sample)"
+    },
+    {
+      "action": "click",
+      "selector": "#clear",
+      "label": "start over"
+    },
+    {
+      "action": "upload",
+      "selector": "#dir-input",
+      "file": "fixtures/vscode-extensions",
+      "label": "pick an extensions folder"
+    },
+    {
+      "action": "expectText",
+      "selector": "#report",
+      "contains": "Scenario Helper (sample)"
+    }
+  ]
+}

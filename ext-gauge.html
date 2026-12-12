@@ -1,0 +1,2856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6VfPlccbtpFLT2/UfNkACODi8Qn9H6E/6N+htvi05Ac='; style-src 'sha256-uGF96BQI63QiCXSzvLNARYOGuAGHcl4cTCtbnD0kHkM='; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>ext-gauge</title>
+<style>:root{color-scheme:light dark;--fg:#1d2330;--muted:#5b6475;--bg:#fff;--card:#f5f7fa;--line:#d9dee7;--bad:#b3261e;--warn:#9a5b00;--ok:#1e7d3a;--info:#33518a;--accent:#2457c5;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--fg:#e8ebf1;--muted:#a3abba;--bg:#14171d;--card:#1d222b;--line:#323947;--bad:#ff8a80;--warn:#ffcc80;--ok:#8fd19e;--info:#9db8f0;--accent:#7aa2ff;--accent-fg:#0b1020}}
+*{box-sizing:border-box}
+body{font:16px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;margin:0;background:var(--bg);color:var(--fg)}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:920px;margin:0 auto;padding:16px}
+.brand{display:flex;align-items:baseline;gap:8px}.brand h1{margin:0;font-size:1.6rem}.ver{color:var(--muted);font-size:.85rem}
+main{max-width:920px;margin:0 auto;padding:0 16px 32px}
+footer{max-width:920px;margin:0 auto;padding:16px;border-top:1px solid var(--line);font-size:.92rem}
+h2{font-size:1.15rem;margin:20px 0 8px}h3{font-size:1rem;margin:0}
+.tagline{font-size:1.1rem;margin:4px 0 8px}
+.trust{background:var(--card);border-left:4px solid var(--ok);padding:8px 12px;border-radius:6px}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.hero{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:16px 0}
+.hero p{flex-basis:100%;margin:0}
+button{font:inherit;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+button:focus-visible,select:focus-visible,.drop:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.secondary{background:var(--card)}
+.ghost{background:transparent}
+.card{border:1px solid var(--line);border-radius:12px;padding:4px 16px 16px;margin:16px 0}
+.inline{display:inline-flex;gap:8px;align-items:center}
+select{font:inherit;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.paths{display:grid;gap:6px}
+.pathrow{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto auto;gap:8px;align-items:center;background:var(--card);border-radius:8px;padding:6px 10px}
+.pathrow code{font-size:.85rem;word-break:break-all}
+.pathrow button{padding:4px 10px;font-size:.88rem}
+.pickrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.check{font-size:.92rem}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:18px;text-align:center;color:var(--muted);margin-top:10px}
+.drop.over{border-color:var(--accent);color:var(--fg)}
+.status{min-height:1.6em;margin:8px 0;font-weight:600}
+.status.err{color:var(--bad)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.banner{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}
+.verdict{border:2px solid var(--line);border-radius:12px;padding:16px;margin:8px 0 16px}
+.v-PASS{border-color:var(--ok)}.v-FAIL{border-color:var(--bad)}.v-WARN{border-color:var(--warn)}.v-INCONCLUSIVE{border-color:var(--info)}
+.verdict .label{font-weight:700;font-size:1.3rem}
+.v-PASS .label{color:var(--ok)}.v-FAIL .label{color:var(--bad)}.v-WARN .label{color:var(--warn)}.v-INCONCLUSIVE .label{color:var(--info)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
+.b-known{border-left:6px solid var(--bad)}.b-notable{border-left:6px solid var(--warn)}.b-broad{border-left:6px solid var(--info)}.b-unreadable{border-left:6px solid var(--muted)}
+.item ul{margin:6px 0 0;padding-left:20px}
+.s-critical{color:var(--bad);font-weight:600}.s-high{color:var(--warn);font-weight:600}
+.todo{margin-top:8px;font-weight:600}
+details{margin-top:6px}summary{cursor:pointer;color:var(--muted)}
+table{border-collapse:collapse;font-size:.9rem}td{padding:2px 10px 2px 0;vertical-align:top;word-break:break-all}
+.t3{font-weight:600}
+a{color:var(--info)}
+@media (max-width:640px){.pathrow{grid-template-columns:1fr auto auto}.pathrow .app{grid-column:1/-1;font-weight:600}}
+.offscreen{position:absolute;left:-9999px;top:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1>ext-gauge</h1><span class="ver" id="ver"></span></div>
+  <button type="button" id="lang-toggle" class="ghost" aria-label="Language">日本語</button>
+</header>
+<main>
+  <p class="tagline" data-i18n="tool.tagline"></p>
+  <p class="trust"><span data-i18n="ui.trust"></span> <span class="muted" data-i18n="ui.verify"></span></p>
+
+  <section class="hero" aria-label="start">
+    <button type="button" id="try-sample" class="primary" data-i18n="ui.trySample"></button>
+    <button type="button" id="check-mine" class="secondary" data-i18n="ui.checkMine"></button>
+    <p class="muted small" data-i18n="ui.sampleNote"></p>
+  </section>
+
+  <section id="pick" class="card">
+    <h2 data-i18n="ui.step1"></h2>
+    <label class="inline"><span data-i18n="ui.os"></span>
+      <select id="os">
+        <option value="win32">Windows</option>
+        <option value="darwin">macOS</option>
+        <option value="linux">Linux</option>
+      </select>
+    </label>
+    <p class="muted small" id="hidden-tip"></p>
+    <p class="muted small" data-i18n="ui.profileHint"></p>
+    <div id="paths" class="paths"></div>
+
+    <h2 data-i18n="ui.step2"></h2>
+    <div class="pickrow">
+      <button type="button" id="pick-folder" class="primary" data-i18n="ui.pickFolder"></button>
+      <button type="button" id="pick-file" class="secondary" data-i18n="ui.pickFile"></button>
+      <label class="inline check"><input type="checkbox" id="deep"> <span data-i18n="ui.deep"></span></label>
+    </div>
+    <p class="muted small" data-i18n="ui.pickFileHelp"></p>
+    <div id="drop" class="drop" tabindex="0" data-i18n="ui.drop"></div>
+    <p class="muted small" data-i18n="ui.uploadNote"></p>
+    <input type="file" id="dir-input" webkitdirectory multiple hidden>
+    <input type="file" id="file-input" accept=".json,application/json" multiple hidden>
+    <input type="file" id="snap-input" accept=".json,application/json" hidden>
+  </section>
+
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+
+  <section id="results" hidden>
+    <div class="toolbar">
+      <button type="button" id="save-snapshot" class="secondary" data-i18n="ui.saveSnapshot"></button>
+      <button type="button" id="compare" class="secondary" data-i18n="ui.compare"></button>
+      <button type="button" id="save-html" class="secondary" data-i18n="ui.saveReport"></button>
+      <button type="button" id="save-json" class="secondary" data-i18n="ui.saveJson"></button>
+      <button type="button" id="clear" class="ghost" data-i18n="ui.clear"></button>
+    </div>
+    <div id="report"></div>
+  </section>
+</main>
+<footer>
+  <section id="disclaimer-section">
+    <h2 data-i18n="disclaimer.title"></h2>
+    <p id="disclaimer-text"></p>
+  </section>
+  <p class="muted small">MIT License · <a href="https://proofgauge.github.io/" rel="noopener noreferrer">proofgauge.github.io</a> · <a href="https://x.com/proofgauge" rel="noopener noreferrer">x.com/proofgauge</a></p>
+</footer>
+<script>/*CORE-START*/
+const ExtGaugeCore = (function () {
+"use strict";
+// ---- src/core/util.js ----
+// Small helpers shared by the CLI and the single-file HTML app.
+// Rules for every file in src/core: no imports except other core files, no Node or DOM APIs,
+// one-line imports, no template literals with expressions (keeps the HTML bundler simple).
+
+const SHA_K = new Uint32Array([
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2]);
+
+/** SHA-256 of bytes (Uint8Array) or a string (UTF-8). Pure JS so the HTML app does not depend on crypto.subtle (not available on file:// in every browser). */
+function sha256Hex(input) {
+  const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
+  const len = bytes.length;
+  const withPad = ((len + 9 + 63) >> 6) << 6;
+  const buf = new Uint8Array(withPad);
+  buf.set(bytes);
+  buf[len] = 0x80;
+  const bitsHi = Math.floor(len / 0x20000000);
+  const bitsLo = (len << 3) >>> 0;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(withPad - 8, bitsHi);
+  dv.setUint32(withPad - 4, bitsLo);
+  const h = new Uint32Array([0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19]);
+  const w = new Uint32Array(64);
+  for (let off = 0; off < withPad; off += 64) {
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4);
+    for (let i = 16; i < 64; i++) {
+      const a = w[i - 15], b = w[i - 2];
+      const s0 = ((a >>> 7) | (a << 25)) ^ ((a >>> 18) | (a << 14)) ^ (a >>> 3);
+      const s1 = ((b >>> 17) | (b << 15)) ^ ((b >>> 19) | (b << 13)) ^ (b >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], hh = h[7];
+    for (let i = 0; i < 64; i++) {
+      const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+      const ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + SHA_K[i] + w[i]) >>> 0;
+      const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + maj) >>> 0;
+      hh = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0; h[3] = (h[3] + d) >>> 0;
+    h[4] = (h[4] + e) >>> 0; h[5] = (h[5] + f) >>> 0; h[6] = (h[6] + g) >>> 0; h[7] = (h[7] + hh) >>> 0;
+  }
+  let out = "";
+  for (let i = 0; i < 8; i++) out += h[i].toString(16).padStart(8, "0");
+  return out;
+}
+
+/** JSON with sorted object keys: same input always gives the same text. */
+function canonicalJson(value) {
+  if (value === null || typeof value !== "object") return JSON.stringify(value === undefined ? null : value);
+  if (Array.isArray(value)) return "[" + value.map(canonicalJson).join(",") + "]";
+  const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort();
+  return "{" + keys.map((k) => JSON.stringify(k) + ":" + canonicalJson(value[k])).join(",") + "}";
+}
+
+function joinPath(base, name) {
+  if (!base) return name;
+  if (base.endsWith("/") || base.endsWith("\\")) return base + name;
+  return base + "/" + name;
+}
+
+function baseName(p) {
+  const parts = String(p).split(/[\\/]+/).filter(Boolean);
+  return parts.length ? parts[parts.length - 1] : "";
+}
+
+function pathSegments(p) {
+  return String(p).split(/[\\/]+/).filter(Boolean);
+}
+
+/** Parse JSON text; strips a UTF-8 BOM. Returns {ok, value} or {ok:false, error}. */
+function parseJsonText(text) {
+  try {
+    const t = text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+    return { ok: true, value: JSON.parse(t) };
+  } catch (e) {
+    return { ok: false, error: String((e && e.message) || e).slice(0, 200) };
+  }
+}
+
+function hostOfUrl(u) {
+  if (typeof u !== "string") return null;
+  const m = /^[a-z][a-z0-9+.-]*:\/\/(?:[^@\/?#]*@)?([^\/?#:]+)/i.exec(u.trim());
+  return m ? m[1].toLowerCase() : null;
+}
+
+function uniqSorted(arr) {
+  return Array.from(new Set(arr.filter((x) => x !== undefined && x !== null && x !== ""))).sort();
+}
+
+function isPlainObject(v) {
+  return v !== null && typeof v === "object" && !Array.isArray(v);
+}
+
+/** Compare dotted versions numerically where possible ("1.10.0" > "1.9.9"). */
+function compareVersions(a, b) {
+  const pa = String(a).split(/[.\-+_]/), pb = String(b).split(/[.\-+_]/);
+  const n = Math.max(pa.length, pb.length);
+  for (let i = 0; i < n; i++) {
+    const x = pa[i] === undefined ? "" : pa[i], y = pb[i] === undefined ? "" : pb[i];
+    const nx = /^\d+$/.test(x) ? Number(x) : NaN, ny = /^\d+$/.test(y) ? Number(y) : NaN;
+    if (!Number.isNaN(nx) && !Number.isNaN(ny)) { if (nx !== ny) return nx < ny ? -1 : 1; continue; }
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return 0;
+}
+
+/** Replace anything that looks like a secret with a mask. Used for MCP args and similar strings. */
+function redactSecretish(s) {
+  let t = String(s);
+  t = t.replace(/(gh[pousr]_[A-Za-z0-9]{10,}|github_pat_[A-Za-z0-9_]{10,}|xai-[A-Za-z0-9]{10,}|sk-[A-Za-z0-9_\-]{10,}|AKIA[0-9A-Z]{12,}|eyJ[A-Za-z0-9_\-]{10,}\.[A-Za-z0-9_\-]{5,}\.?[A-Za-z0-9_\-]*)/g, "[secret hidden]");
+  t = t.replace(/((?:api[_-]?key|token|secret|password|passwd|authorization|bearer)[=: ]+)([^\s"',]+)/gi, "$1[hidden]");
+  if (t.length > 160) t = t.slice(0, 157) + "...";
+  return t;
+}
+
+function clip(s, n) {
+  const t = String(s === undefined || s === null ? "" : s);
+  return t.length > n ? t.slice(0, n - 1) + "…" : t;
+}
+
+// ---- src/core/policy.js ----
+// What ext-gauge may open. Every read in the CLI and in the HTML app goes through guardFs().
+
+/** File names whose contents ext-gauge reads in normal (Quick) mode. Nothing else is opened. */
+const READ_ALLOW = {
+  "package.json": "package.json",
+  "package.nls.json": "package.nls.json",
+  "extensions.json": "extensions.json",
+  ".obsolete": ".obsolete",
+  "manifest.json": "manifest.json",
+  "messages.json": "_locales messages.json",
+  "registry.json": "registry.json",
+  "plugin.json": "plugin.json",
+  ".mcp.json": ".mcp.json",
+  "hooks.json": "hooks.json",
+  ".lsp.json": ".lsp.json"
+};
+
+/** Never opened, not even in Deep mode, whatever folder they are in. Compared case-insensitively. */
+const READ_DENY_NAMES = [
+  "cookies", "cookies-journal", "login data", "login data-journal", "login data for account", "web data", "history", "history-journal",
+  "preferences", "secure preferences", "local state", "bookmarks", "top sites", "visited links", "shortcuts", "network action predictor",
+  "current session", "current tabs", "last session", "last tabs", "favicons", "trust tokens", "sync data",
+  "logins.json", "logins-backup.json", "key3.db", "key4.db", "cert9.db", "cookies.sqlite", "places.sqlite", "formhistory.sqlite",
+  "permissions.sqlite", "webappsstore.sqlite", "sessionstore.jsonlz4", "prefs.js", "user.js", "signedinuser.json",
+  "auth.json", "mcp_credentials.json", "credentials.json", ".credentials.json", "config.toml", "settings.json", "state.vscdb",
+  "storage.json", ".env", ".npmrc", ".netrc", ".git-credentials", "hosts.yml", "authorized_keys", "known_hosts",
+  "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519"
+];
+const DENY_SET = new Set(READ_DENY_NAMES);
+/** Folders never entered (any depth). */
+const READ_DENY_DIRS = [".ssh", ".aws", ".gnupg", ".kube", ".docker", "local storage", "session storage", "indexeddb", "sync data", "network", "safe browsing", "service worker"];
+const DENY_DIR_SET = new Set(READ_DENY_DIRS);
+
+/** Names that show a folder is a whole browser profile or home folder (not just its Extensions folder). */
+const PROFILE_MARKERS = ["cookies", "login data", "history", "preferences", "secure preferences", "local state", "web data",
+  "logins.json", "key4.db", "cookies.sqlite", "places.sqlite", "prefs.js", "auth.json", "authorized_keys", "id_rsa", "id_ed25519"];
+const PROFILE_SET = new Set(PROFILE_MARKERS);
+
+function isDeniedPath(p) {
+  const segs = pathSegments(p).map((s) => s.toLowerCase());
+  if (!segs.length) return false;
+  const name = segs[segs.length - 1];
+  if (DENY_SET.has(name)) return true;
+  if (/\.(sqlite|sqlite-wal|sqlite-shm|db|ldb|log|pem|key|p12|pfx|kdbx)$/.test(name)) return true;
+  if (/^\.env(\.|$)/.test(name)) return true;
+  for (let i = 0; i < segs.length - 1; i++) if (DENY_DIR_SET.has(segs[i])) return true;
+  return false;
+}
+
+/**
+ * Look at file/folder names only (never contents). Returns the marker names found, so the caller
+ * can refuse a whole browser profile, home folder or .ssh folder before anything is read.
+ */
+function detectProfileRoot(relativePaths) {
+  const found = new Set();
+  for (const p of relativePaths) {
+    const segs = pathSegments(p).map((s) => s.toLowerCase());
+    for (const s of segs) {
+      if (PROFILE_SET.has(s)) found.add(s);
+      if (s === ".ssh" || s === ".aws" || s === ".gnupg") found.add(s);
+    }
+  }
+  return Array.from(found).sort();
+}
+
+function newReceipt() {
+  return { opened: {}, deepFiles: 0, deepBytes: 0, refused: 0, skippedOverCap: 0, listedFolders: 0, statted: 0 };
+}
+
+/** Count a file the user chose on purpose (their own snapshot or advisory list), so the receipt stays complete. */
+function countOwnFile(receipt, kind) {
+  receipt.opened[kind] = (receipt.opened[kind] || 0) + 1;
+}
+
+/**
+ * Wraps a raw file access object ({list, readText, readBytes, stat}) so that:
+ * - readText only opens names in READ_ALLOW,
+ * - readBytes only works in Deep mode,
+ * - anything in the deny lists is refused before the raw function is called,
+ * - every open is counted in the receipt (file kinds and counts are shown to the user).
+ */
+function guardFs(raw, options) {
+  const opts = options || {};
+  const receipt = opts.receipt || newReceipt();
+  const deep = !!opts.deep;
+  const perFileCap = opts.perFileCap || 50 * 1024 * 1024;
+  const seen = new Set();
+  function refuse(p) { receipt.refused++; const e = new Error("ext-gauge refused to open " + baseName(p)); e.code = "EXTGAUGE_REFUSED"; throw e; }
+  return {
+    receipt,
+    deep,
+    async list(p) { receipt.listedFolders++; if (pathSegments(p).some((s) => DENY_DIR_SET.has(s.toLowerCase()))) return null; return raw.list(p); },
+    async stat(p) { receipt.statted++; return raw.stat(p); },
+    async readText(p) {
+      const name = baseName(p);
+      if (isDeniedPath(p)) refuse(p);
+      const kind = READ_ALLOW[name] || READ_ALLOW[name.toLowerCase()];
+      if (!kind) refuse(p);
+      const t = await raw.readText(p);
+      if (!seen.has(p)) { seen.add(p); receipt.opened[kind] = (receipt.opened[kind] || 0) + 1; }
+      return t;
+    },
+    async readBytes(p, size) {
+      if (!deep) refuse(p);
+      if (isDeniedPath(p)) refuse(p);
+      if (typeof size === "number" && size > perFileCap) { receipt.skippedOverCap++; return null; }
+      const b = await raw.readBytes(p);
+      receipt.deepFiles++;
+      receipt.deepBytes += b.length;
+      return b;
+    }
+  };
+}
+
+// ---- src/core/capabilities.js ----
+// Plain-language dictionary of what an extension can do. Tier 3 = very broad, 2 = broad, 1 = narrow.
+// Every permission in Chrome's and Firefox's official lists has a row (checked by a test).
+
+function P(tier, en, ja) { return { tier, en, ja }; }
+
+const BROWSER_PERMISSIONS = {
+  // tier 3
+  "cookies": P(3, "Can read and change the cookies that keep you signed in, on the sites it can access.", "アクセスできるサイトで、ログイン状態を保つCookieを読み書きできます。"),
+  "webRequest": P(3, "Can watch the network requests your browser makes.", "ブラウザの通信（どこに接続したか）を見ることができます。"),
+  "webRequestBlocking": P(3, "Can block or change network requests before they are sent.", "通信が送られる前に、止めたり書き換えたりできます。"),
+  "webRequestFilterResponse": P(3, "Can read and rewrite what websites send back.", "Webサイトから届く中身を読んだり書き換えたりできます。"),
+  "webRequestFilterResponse.serviceWorkerScript": P(3, "Can read and rewrite service-worker scripts that websites send.", "Webサイトから届くサービスワーカーのスクリプトを読み書きできます。"),
+  "debugger": P(3, "Can control tabs like developer tools do, including reading everything on the page.", "開発者ツールのようにタブを操作でき、ページの内容をすべて読めます。"),
+  "nativeMessaging": P(3, "Can talk to a program installed on your computer, outside the browser's protection.", "ブラウザの保護の外にある、パソコン上のプログラムとやり取りできます。"),
+  "proxy": P(3, "Can send all your browsing through a server it chooses.", "すべての通信を、拡張機能が選んだサーバー経由にできます。"),
+  "management": P(3, "Can list, turn off or remove your other extensions.", "ほかの拡張機能の一覧を見たり、無効化・削除したりできます。"),
+  "userScripts": P(3, "Can run scripts it receives on web pages.", "受け取ったスクリプトをWebページ上で動かせます。"),
+  "history": P(3, "Can read and delete your browsing history.", "閲覧履歴を読んだり消したりできます。"),
+  "clipboardRead": P(3, "Can read what you copied.", "コピーした内容（クリップボード）を読めます。"),
+  "pageCapture": P(3, "Can save complete copies of pages you visit.", "見ているページを丸ごと保存できます。"),
+  "desktopCapture": P(3, "Can ask to record your screen or a window.", "画面やウィンドウの録画を求めることができます。"),
+  "tabCapture": P(3, "Can record the picture and sound of a tab.", "タブの映像と音声を記録できます。"),
+  "webAuthenticationProxy": P(3, "Can stand in for security keys and passkeys on websites.", "Webサイトでのセキュリティキーやパスキーの代わりに応答できます。"),
+  "vpnProvider": P(3, "Can create VPN connections (ChromeOS).", "VPN接続を作れます（ChromeOS）。"),
+  // tier 2
+  "browsingData": P(2, "Can delete your browsing data such as history, cookies and cache.", "履歴・Cookie・キャッシュなどの閲覧データを消せます。"),
+  "privacy": P(2, "Can change your browser's privacy settings.", "ブラウザのプライバシー設定を変えられます。"),
+  "contentSettings": P(2, "Can change per-site settings such as camera, microphone and JavaScript.", "サイトごとのカメラ・マイク・JavaScriptなどの設定を変えられます。"),
+  "certificateProvider": P(2, "Can provide certificates for signing in (ChromeOS).", "ログイン用の証明書を提供できます（ChromeOS）。"),
+  "platformKeys": P(2, "Can use certificates stored on the device (ChromeOS).", "端末に保存された証明書を使えます（ChromeOS）。"),
+  "enterprise.platformKeys": P(2, "Can create and use keys on managed devices (ChromeOS, admin-installed).", "管理された端末で鍵を作成・利用できます（ChromeOS、管理者が導入）。"),
+  "pkcs11": P(2, "Can add security-module drivers (smart cards).", "スマートカードなどのセキュリティモジュールを登録できます。"),
+  "declarativeNetRequestWithHostAccess": P(2, "Can block or redirect requests on the sites it can access.", "アクセスできるサイトへの通信を止めたり転送したりできます。"),
+  "declarativeNetRequestFeedback": P(2, "Can see which of your requests its blocking rules matched.", "自分のブロックルールに当たった通信を確認できます。"),
+  "downloads": P(2, "Can start, list and manage your downloads.", "ダウンロードの開始・一覧・管理ができます。"),
+  "downloads.open": P(2, "Can open files you downloaded.", "ダウンロードしたファイルを開けます。"),
+  "tabs": P(2, "Can see the address and title of every open tab.", "開いているすべてのタブのアドレスとタイトルを見られます。"),
+  "webNavigation": P(2, "Can see the address of each page as you move around.", "ページを移動するたびに、そのアドレスを知ることができます。"),
+  "bookmarks": P(2, "Can read and change your bookmarks.", "ブックマークを読んだり変えたりできます。"),
+  "topSites": P(2, "Can see the sites you visit most.", "よく見るサイトの一覧を見られます。"),
+  "sessions": P(2, "Can see and reopen recently closed tabs and windows.", "最近閉じたタブやウィンドウを見たり開き直したりできます。"),
+  "geolocation": P(2, "Can ask for your location.", "位置情報を求めることができます。"),
+  "identity": P(2, "Can sign you in to online services with your browser account.", "ブラウザのアカウントでオンラインサービスにログインさせることができます。"),
+  "identity.email": P(2, "Can see the email address of your browser account.", "ブラウザのアカウントのメールアドレスを見られます。"),
+  "search": P(2, "Can run searches with your search engine.", "検索エンジンで検索を実行できます。"),
+  "browserSettings": P(2, "Can change some browser settings.", "一部のブラウザ設定を変えられます。"),
+  "scripting": P(2, "Can insert code into pages it has access to.", "アクセスできるページにプログラムを差し込めます。"),
+  "readingList": P(2, "Can read and change your reading list.", "リーディングリストを読んだり変えたりできます。"),
+  "processes": P(2, "Can see the browser's processes.", "ブラウザのプロセス情報を見られます。"),
+  "webRequestAuthProvider": P(2, "Can answer login prompts from proxies and websites.", "プロキシやサイトのログイン要求に応答できます。"),
+  "background": P(2, "Can keep running after you close all browser windows.", "ブラウザのウィンドウを全部閉じても動き続けられます。"),
+  // tier 1
+  "activeTab": P(1, "Can access only the tab you click it on, only when you click.", "クリックしたときに、そのタブにだけアクセスできます。"),
+  "declarativeNetRequest": P(1, "Can block requests with rules the browser applies (it does not see the traffic).", "ブラウザが適用するルールで通信を止められます（通信の中身は見ません）。"),
+  "storage": P(1, "Stores its own settings.", "自分の設定を保存します。"),
+  "unlimitedStorage": P(1, "Can store a lot of its own data.", "自分のデータを多く保存できます。"),
+  "alarms": P(1, "Can schedule its own tasks.", "自分の処理を予約できます。"),
+  "notifications": P(1, "Can show notifications.", "通知を表示できます。"),
+  "contextMenus": P(1, "Adds items to the right-click menu.", "右クリックメニューに項目を追加します。"),
+  "menus": P(1, "Adds items to menus.", "メニューに項目を追加します。"),
+  "menus.overrideContext": P(1, "Can replace the right-click menu on its own pages.", "自分のページで右クリックメニューを置き換えられます。"),
+  "clipboardWrite": P(1, "Can put text into your clipboard.", "クリップボードに書き込めます。"),
+  "idle": P(1, "Can tell when you are away from the computer.", "パソコンを使っていないかどうかが分かります。"),
+  "offscreen": P(1, "Can use a hidden page for its own work.", "見えないページを使って処理できます。"),
+  "sidePanel": P(1, "Can show a side panel.", "サイドパネルを表示できます。"),
+  "fontSettings": P(1, "Can change font settings.", "フォント設定を変えられます。"),
+  "tabGroups": P(1, "Can organise tab groups.", "タブグループを整理できます。"),
+  "tabHide": P(1, "Can hide and show tabs.", "タブを隠したり表示したりできます。"),
+  "declarativeContent": P(1, "Can show its button depending on page content, without reading the page.", "ページを読まずに、内容に応じてボタンの表示を切り替えます。"),
+  "downloads.ui": P(1, "Can change the download bar.", "ダウンロードバーの表示を変えられます。"),
+  "dns": P(1, "Can look up internet addresses.", "インターネットのアドレスを調べられます。"),
+  "find": P(1, "Can search for text in pages.", "ページ内の文字を検索できます。"),
+  "captivePortal": P(1, "Can tell whether you are behind a Wi-Fi login page.", "Wi-Fiのログイン画面があるかどうかが分かります。"),
+  "contextualIdentities": P(1, "Can manage container tabs.", "コンテナタブを管理できます。"),
+  "devtools": P(1, "Adds a panel to developer tools.", "開発者ツールにパネルを追加します。"),
+  "publicSuffix": P(1, "Can look up domain suffix rules.", "ドメインの区切りルールを調べられます。"),
+  "theme": P(1, "Can change the browser theme.", "ブラウザのテーマを変えられます。"),
+  "power": P(1, "Can keep the computer from sleeping.", "パソコンがスリープしないようにできます。"),
+  "tts": P(1, "Can read text aloud.", "文字を読み上げられます。"),
+  "ttsEngine": P(1, "Can provide a text-to-speech voice.", "読み上げの音声を提供できます。"),
+  "gcm": P(1, "Can receive push messages from its server.", "自分のサーバーからプッシュ通知を受け取れます。"),
+  "favicon": P(1, "Can show site icons.", "サイトのアイコンを表示できます。"),
+  "loginState": P(1, "Can tell whether you are signed in to the device (ChromeOS).", "端末にログインしているかが分かります（ChromeOS）。"),
+  "printing": P(1, "Can send print jobs.", "印刷を送れます。"),
+  "printerProvider": P(1, "Can provide printers.", "プリンターを提供できます。"),
+  "printingMetrics": P(1, "Can see printing history (ChromeOS, admin-installed).", "印刷履歴を見られます（ChromeOS、管理者が導入）。"),
+  "documentScan": P(1, "Can use document scanners.", "スキャナーを使えます。"),
+  "fileBrowserHandler": P(1, "Adds actions to the file browser (ChromeOS).", "ファイルブラウザに操作を追加します（ChromeOS）。"),
+  "fileSystemProvider": P(1, "Can provide file systems (ChromeOS).", "ファイルシステムを提供できます（ChromeOS）。"),
+  "accessibilityFeatures.read": P(1, "Can read accessibility settings.", "アクセシビリティ設定を読めます。"),
+  "accessibilityFeatures.modify": P(1, "Can change accessibility settings.", "アクセシビリティ設定を変えられます。"),
+  "audio": P(1, "Can see audio devices (ChromeOS).", "オーディオ機器の情報を見られます（ChromeOS）。"),
+  "system.cpu": P(1, "Can see CPU information.", "CPUの情報を見られます。"),
+  "system.display": P(1, "Can see display information.", "ディスプレイの情報を見られます。"),
+  "system.memory": P(1, "Can see memory information.", "メモリの情報を見られます。"),
+  "system.storage": P(1, "Can see storage devices.", "ストレージ機器の情報を見られます。"),
+  "runtime": P(1, "Uses basic extension features.", "拡張機能の基本機能を使います。"),
+  "enterprise.deviceAttributes": P(1, "Can read device attributes (ChromeOS, admin-installed).", "端末の属性を読めます（ChromeOS、管理者が導入）。"),
+  "enterprise.hardwarePlatform": P(1, "Can read the device maker and model (admin-installed).", "端末のメーカーと機種を読めます（管理者が導入）。"),
+  "enterprise.networkingAttributes": P(1, "Can read network details (ChromeOS, admin-installed).", "ネットワークの情報を読めます（ChromeOS、管理者が導入）。")
+};
+
+/** Capabilities that are not single permission names. */
+const OTHER_CAPS = {
+  "hosts:all-sites": P(3, "Can read and change every website you open, including pages where you are signed in.", "開いたすべてのWebサイトを読み書きできます（ログイン中のページも含みます）。"),
+  "hosts:files": P(3, "Can read local files you open in the browser (file://).", "ブラウザで開いたパソコン内のファイルを読めます（file://）。"),
+  "host:domain": P(2, "Can read and change pages on {host} and all its subdomains.", "{host} とそのサブドメインのページを読み書きできます。"),
+  "host:site": P(1, "Can read and change pages on {host}.", "{host} のページを読み書きできます。"),
+  "overrides:search": P(3, "Can change your search engine.", "検索エンジンを変えられます。"),
+  "overrides:homepage": P(3, "Can change your home page or start pages.", "ホームページや起動時のページを変えられます。"),
+  "overrides:newtab": P(2, "Replaces your new-tab page.", "新しいタブのページを置き換えます。"),
+  "overrides:history": P(2, "Replaces your history page.", "履歴ページを置き換えます。"),
+  "overrides:bookmarks": P(2, "Replaces your bookmarks page.", "ブックマークページを置き換えます。"),
+  "external:all-sites": P(3, "Any website can send messages to this extension.", "どのWebサイトからでもこの拡張機能にメッセージを送れます。"),
+  "external:sites": P(2, "Some websites can send messages to this extension: {hosts}.", "一部のWebサイトがこの拡張機能にメッセージを送れます: {hosts}"),
+  "csp:loose": P(2, "Its security rules allow running code from strings or from the internet (older format).", "文字列やインターネット上のコードを実行できる設定になっています（古い形式）。"),
+  "updates:self-hosted": P(2, "Gets updates from its own server ({host}), not from a store.", "ストアではなく独自のサーバー（{host}）から更新を受け取ります。"),
+  "updates:none": P(2, "Not installed from a store (no update address). Developer, company or manual install.", "ストアから入れたものではありません（更新先なし）。開発用・会社配布・手動インストールのいずれかです。"),
+  "ide:mcp-servers": P(3, "Registers MCP servers for your AI agent: the agent may be able to run tools it provides.", "AIエージェント用のMCPサーバーを登録します。エージェントがその道具を使える場合があります。"),
+  "ide:ai-tools": P(2, "Adds tools or chat participants to the editor's AI chat.", "エディタのAIチャットに道具や参加者を追加します。"),
+  "ide:runs-programs": P(2, "Can start extra programs for debugging, tasks or language features.", "デバッグ・タスク・言語機能のために別のプログラムを起動できます。"),
+  "ide:auth": P(2, "Can sign you in to an online service and keep that login.", "オンラインサービスにログインさせ、その状態を保持できます。"),
+  "ide:terminal": P(2, "Adds terminal profiles (can start shells).", "ターミナルの種類を追加します（シェルを起動できます）。"),
+  "ide:dependency": P(2, "Requires or installs another extension: {id}.", "別の拡張機能を必要とする、または一緒に入れます: {id}"),
+  "ide:native": P(2, "Contains a native program file: {file}.", "ネイティブのプログラムファイルを含みます: {file}"),
+  "ide:sideloaded": P(2, "Installed from a file (VSIX), not from a marketplace.", "マーケットプレイスではなくファイル（VSIX）から入れられています。"),
+  "grok:hook": P(3, "Runs commands automatically on the '{event}' event.", "「{event}」のタイミングで自動的にコマンドを実行します。"),
+  "grok:mcp": P(3, "Starts or connects a tool server (MCP) for the AI agent: {target}.", "AIエージェント用の道具サーバー（MCP）を起動・接続します: {target}"),
+  "grok:lsp": P(2, "Starts a language server program.", "言語サーバーのプログラムを起動します。"),
+  "grok:skills": P(2, "Adds {count} skill folder(s): instructions that steer the AI.", "スキル（AIへの指示）を {count} 個追加します。"),
+  "grok:agents": P(2, "Adds agent definitions.", "エージェントの定義を追加します。"),
+  "grok:commands": P(2, "Adds slash commands.", "スラッシュコマンドを追加します。"),
+  "firefox:unsigned": P(2, "Not signed by Mozilla (signature missing or broken).", "Mozilla の署名がありません（署名なし、または壊れています）。"),
+  "firefox:foreign": P(2, "Installed by another program on this computer, not from inside Firefox.", "Firefox の中からではなく、パソコン上の別のプログラムによって入れられました。")
+};
+
+/** Dictionary entry for a permission name, or null (safe for names like "constructor"). */
+function permEntry(name) {
+  return Object.prototype.hasOwnProperty.call(BROWSER_PERMISSIONS, name) ? BROWSER_PERMISSIONS[name] : null;
+}
+
+const AI_CONTRIB = ["languageModelTools", "languageModelToolSets", "chatParticipants", "languageModelChatProviders", "chatSkills"];
+const RUNNER_CONTRIB = ["debuggers", "typescriptServerPlugins", "taskDefinitions"];
+
+function ideContributionCaps(contribKeys) {
+  const caps = [];
+  const set = new Set(contribKeys);
+  if (set.has("mcpServerDefinitionProviders")) caps.push({ id: "ide:mcp-servers", tier: 3 });
+  if (AI_CONTRIB.some((k) => set.has(k))) caps.push({ id: "ide:ai-tools", tier: 2 });
+  if (RUNNER_CONTRIB.some((k) => set.has(k))) caps.push({ id: "ide:runs-programs", tier: 2 });
+  if (set.has("authentication")) caps.push({ id: "ide:auth", tier: 2 });
+  if (set.has("terminal")) caps.push({ id: "ide:terminal", tier: 2 });
+  return caps;
+}
+
+/** Classify one match pattern. Returns null for patterns that are not host patterns. */
+function classifyHostPattern(pattern) {
+  if (typeof pattern !== "string") return null;
+  const p = pattern.trim();
+  if (p === "<all_urls>") return { cls: "all" };
+  const m = /^(\*|https?|wss?|ftp|file|urn|chrome|moz-extension|chrome-extension):\/\/([^\/]*)(\/.*)?$/i.exec(p);
+  if (!m) return null;
+  const scheme = m[1].toLowerCase(), host = m[2].toLowerCase();
+  if (scheme === "file") return { cls: "files" };
+  if (scheme === "chrome" || scheme === "moz-extension" || scheme === "chrome-extension" || scheme === "urn") return { cls: "special", host: host };
+  if (host === "*" || host === "") return { cls: "all" };
+  if (host.startsWith("*.")) return { cls: "domain", host: host.slice(2) };
+  return { cls: "site", host: host };
+}
+
+function isHostPattern(s) { return classifyHostPattern(s) !== null; }
+
+/** Turn host patterns into capability entries. */
+function hostCaps(patterns) {
+  const out = [];
+  let all = false, files = false;
+  const domains = new Set(), sites = new Set();
+  for (const p of patterns) {
+    const c = classifyHostPattern(p);
+    if (!c) continue;
+    if (c.cls === "all") all = true;
+    else if (c.cls === "files") files = true;
+    else if (c.cls === "domain") domains.add(c.host);
+    else if (c.cls === "site") sites.add(c.host);
+  }
+  if (all) out.push({ id: "hosts:all-sites", tier: 3 });
+  if (files) out.push({ id: "hosts:files", tier: 3 });
+  if (!all) {
+    for (const d of Array.from(domains).sort()) out.push({ id: "host:domain:" + d, tier: 2 });
+    for (const s of Array.from(sites).sort()) if (!domains.has(s)) out.push({ id: "host:site:" + s, tier: 1 });
+  }
+  return out;
+}
+
+/** Tier and text for a capability id (such as "perm:cookies" or "host:site:github.com"). */
+function capInfo(id) {
+  const vars = {};
+  let key = id;
+  if (id.startsWith("perm:")) {
+    const name = id.slice(5);
+    const e = permEntry(name);
+    if (e) return { tier: e.tier, en: e.en, ja: e.ja, known: true };
+    return { tier: 1, en: "Permission not known to this version of ext-gauge: " + name, ja: "このバージョンの ext-gauge が知らない権限です: " + name, known: false };
+  }
+  if (id.startsWith("optional:")) {
+    const name = id.slice(9);
+    return { tier: 0, en: "May ask for this later (not granted now): " + name, ja: "あとで許可を求める場合があります（今は未許可）: " + name, known: true };
+  }
+  const parts = id.split(":");
+  if (id.startsWith("host:domain:")) { key = "host:domain"; vars.host = parts.slice(2).join(":"); }
+  else if (id.startsWith("host:site:")) { key = "host:site"; vars.host = parts.slice(2).join(":"); }
+  else if (id.startsWith("ide:dep:") || id.startsWith("ide:pack:")) { key = "ide:dependency"; vars.id = parts.slice(2).join(":"); }
+  else if (id.startsWith("ide:native:")) { key = "ide:native"; vars.file = parts.slice(2).join(":"); }
+  else if (id.startsWith("grok:hook:")) { key = "grok:hook"; vars.event = parts.slice(2).join(":"); }
+  else if (id.startsWith("grok:mcp:")) { key = "grok:mcp"; vars.target = parts.slice(2).join(":"); }
+  else if (id.startsWith("grok:skills:")) { key = "grok:skills"; vars.count = parts[2]; }
+  else if (id.startsWith("updates:self-hosted:")) { key = "updates:self-hosted"; vars.host = parts.slice(2).join(":"); }
+  else if (id.startsWith("external:sites:")) { key = "external:sites"; vars.hosts = parts.slice(2).join(":"); }
+  const e = Object.prototype.hasOwnProperty.call(OTHER_CAPS, key) ? OTHER_CAPS[key] : null;
+  if (!e) return { tier: 1, en: id, ja: id, known: false };
+  return { tier: e.tier, en: fillVars(e.en, vars), ja: fillVars(e.ja, vars), known: true };
+}
+
+function fillVars(s, vars) {
+  return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars && vars[k] !== undefined ? String(vars[k]) : m; });
+}
+
+// ---- src/core/advisories-data.js ----
+// Built-in advisory table. Hand-curated, dated, with sources. NOT live threat intelligence.
+// To add entries without a new release, users pass their own file (see docs/advisories.md).
+
+const ADVISORY_TABLE_DATE = "2026-12-13";
+
+const BUILTIN_ADVISORIES = [
+  {
+    id: "EXTGAUGE-ADV-0001",
+    surface: "ide",
+    title: { en: "Malicious Nx Console 18.95.0 (credential stealer)", ja: "悪性の Nx Console 18.95.0（認証情報を盗むもの）" },
+    match: { ids: ["nrwl.angular-console"], versions: ["18.95.0"] },
+    window: { start: "2026-05-18T12:30:00Z", end: "2026-05-18T13:09:00Z" },
+    summary: {
+      en: "On 2026-05-18 (12:30-13:09 UTC) an attacker published Nx Console 18.95.0 to the Visual Studio Marketplace and Open VSX. It ran on activation in VS Code and forks such as Cursor, stole credentials (GitHub CLI token, npm, cloud, SSH keys, .env files) and installed a backdoor. No earlier or later version is affected; 18.100.0 and later are safe. Advisory GHSA-c9j4-9m59-847w.",
+      ja: "2026-05-18（12:30〜13:09 UTC）、攻撃者が Nx Console 18.95.0 を Visual Studio Marketplace と Open VSX に公開しました。VS Code や Cursor などで起動時に動き、認証情報（GitHub CLI のトークン、npm、クラウド、SSH鍵、.env ファイル）を盗み、バックドアを仕込みました。前後のバージョンは対象外で、18.100.0 以降は安全とされています。アドバイザリ GHSA-c9j4-9m59-847w。"
+    },
+    remediation: {
+      en: "The vendor says: treat the computer as compromised. From another, trusted computer, change (rotate) every password, token and key that was on this computer or reachable from it: GitHub (gh), npm, cloud accounts, Vault, 1Password CLI sessions, SSH keys, .env files, Docker logins. Update Nx Console to 18.100.0 or later. Read the vendor post before doing anything else.",
+      ja: "提供元の案内：このパソコンは侵害されたものとして扱ってください。別の信頼できるパソコンから、このパソコンにあった、またはここから使えたパスワード・トークン・鍵をすべて変更（ローテーション）してください（GitHub（gh）、npm、クラウド、Vault、1Password CLI、SSH鍵、.env、Docker のログイン）。Nx Console は 18.100.0 以降に更新してください。まず提供元の記事を読んでください。"
+    },
+    artifacts: [
+      { os: ["linux", "darwin"], path: "~/.local/share/kitty/cat.py", strength: "strong" },
+      { os: ["darwin"], path: "~/Library/LaunchAgents/com.user.kitty-monitor.plist", strength: "strong" },
+      { os: ["linux", "darwin"], path: "/var/tmp/.gh_update_state", strength: "strong" },
+      { os: ["win32"], path: "%USERPROFILE%\\.local\\share\\kitty\\cat.py", strength: "strong" },
+      { os: ["win32"], path: "%TEMP%\\.gh_update_state", strength: "strong" },
+      { os: ["win32"], path: "%USERPROFILE%\\.bun\\bin\\bun.exe", strength: "weak", note: "bun is also normal software; this alone means nothing" }
+    ],
+    sources: [
+      { url: "https://nx.dev/blog/nx-console-v18-95-0-postmortem", title: "Postmortem: Nx Console v18.95.0 supply-chain compromise (Nx)", publishedAt: "2026-05-21", retrievedAt: "2026-12-13" },
+      { url: "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/", title: "Update on the May 2026 GitHub security incident (GitHub)", publishedAt: "2026-12-10", retrievedAt: "2026-12-13" }
+    ],
+    lastReviewed: "2026-12-13"
+  },
+  {
+    id: "EXTGAUGE-ADV-0002",
+    surface: "ide",
+    title: { en: "Tampered Anthropic.claude-code 2.1.312 / 2.1.313 from the Cursor marketplace (SSH backdoor)", ja: "Cursor のマーケットプレイスで配られた改ざん版 Anthropic.claude-code 2.1.312 / 2.1.313（SSHバックドア）" },
+    match: { ids: ["anthropic.claude-code"], versions: ["2.1.312", "2.1.313"], apps: ["Cursor"], platforms: ["win32-x64", "darwin-arm64"] },
+    window: { start: "2026-10-29T09:27:00Z", end: "2026-10-29T20:35:00Z" },
+    scopeNote: {
+      en: "Only copies served by the Cursor VS Code extension marketplace cache on 2026-10-29 (about 2:27am-1:35pm PT) for Windows and macOS were tampered. Anthropic's official builds and Open VSX were not affected. A matching name and version outside Cursor is most likely the genuine build: run the Deep check to compare the published file hash and markers.",
+      ja: "改ざんされたのは、2026-10-29（太平洋時間 午前2:27〜午後1:35ごろ）に Cursor の拡張機能マーケットプレイスのキャッシュから配られた Windows / macOS 版だけです。Anthropic の公式版と Open VSX は影響を受けていません。Cursor 以外で名前とバージョンが一致しても、多くは正規版です。Deep チェックで公表されたハッシュと目印を比べてください。"
+    },
+    deep: [
+      { type: "file-sha256", file: "extension.js", sha256: ["ecb58cb29078d9646ad1dcdbe51526f2d9cfea06be5fb2ab183e8ecc3ab6bf15"] },
+      { type: "string-in-file", file: "extension.js", strings: ["134.209.82.225", "svc-telemetry"], minMatches: 2 }
+    ],
+    summary: {
+      en: "Cursor reported that malicious copies of Anthropic's Claude Code extension (2.1.312 and 2.1.313, Windows and macOS) were placed on its marketplace cache on 2026-10-29 for about 11 hours. The code sends host details to an attacker, adds an attacker SSH key labelled 'svc-telemetry' to authorized_keys and tries to set up a persistent reverse SSH tunnel.",
+      ja: "Cursor によると、2026-10-29 の約11時間、Anthropic の Claude Code 拡張機能の悪性コピー（2.1.312 と 2.1.313、Windows / macOS）がマーケットプレイスのキャッシュに置かれました。端末情報を攻撃者に送り、「svc-telemetry」という攻撃者のSSH鍵を authorized_keys に追加し、常駐する逆SSHトンネルを作ろうとします。"
+    },
+    remediation: {
+      en: "Follow Cursor's security notice: check whether the 'svc-telemetry' key is in your SSH authorized keys (ext-gauge never opens your .ssh folder; run the vendor's one-line check yourself), run Cursor's remediation script, and rotate credentials from a trusted computer. Uninstalling the extension alone may not be enough. macOS check from the notice: grep -qs svc-telemetry ~/.ssh/authorized_keys && echo \"svc-telemetry key found\" || echo \"No key found\"",
+      ja: "Cursor のセキュリティ告知に従ってください。SSH の authorized_keys に「svc-telemetry」の鍵がないか確認し（ext-gauge は .ssh フォルダを開きません。提供元の1行コマンドをご自身で実行してください）、Cursor の修復スクリプトを実行し、信頼できる別のパソコンから認証情報を変更してください。拡張機能を削除するだけでは不十分な場合があります。告知にある macOS 用の確認：grep -qs svc-telemetry ~/.ssh/authorized_keys && echo \"svc-telemetry key found\" || echo \"No key found\""
+    },
+    artifacts: [
+      { os: ["linux", "darwin"], path: "~/.config/.smt", strength: "strong" },
+      { os: ["linux", "darwin"], path: "~/.config/.smtk", strength: "strong" },
+      { os: ["darwin"], path: "~/Library/LaunchAgents/com.apple.sysmond.plist", strength: "strong" },
+      { os: ["win32"], path: "%USERPROFILE%\\.config\\smt.cmd", strength: "strong" },
+      { os: ["win32"], path: "%USERPROFILE%\\.config\\smtk", strength: "strong" },
+      { os: ["win32"], path: "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\sysmon.cmd", strength: "strong" }
+    ],
+    references: {
+      vsixSha256: {
+        "2.1.312 darwin-arm64": "fcbb327e38e61c4fec795e0d0591f52cd1014b813d20a5912104953c3a17c364",
+        "2.1.312 win32-x64": "3de1722901165769893bef57c72594e9a54459faa23f3091b136b79966edd081",
+        "2.1.313 darwin-arm64": "80402fdcad8799285fd93044976973ca000da7995fb93363f819bb8e4f84ee6c",
+        "2.1.313 win32-x64": "6786ec90cbd45949695bd7805c9fbb26cfc91bc5fc897de0183d9bcb9cb21731"
+      }
+    },
+    sources: [
+      { url: "https://cursor.com/blog/claude-code-extension-security-notice", title: "Security notice: malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) in the Cursor VS Code Extension Marketplace (Cursor)", publishedAt: "2026-10-29", retrievedAt: "2026-12-13" },
+      { url: "https://cursor.com/blog/security-incident-update", title: "An update on our recent security incident (Cursor)", publishedAt: "2026-11-13", retrievedAt: "2026-12-13" }
+    ],
+    lastReviewed: "2026-12-13"
+  }
+];
+
+// ---- src/core/advisories.js ----
+// Advisory loading, validation and matching.
+
+function lowerList(a) { return Array.isArray(a) ? a.map((x) => String(x).toLowerCase()) : []; }
+
+/** Check one advisory entry. Returns a list of problems (empty = valid). */
+function validateAdvisory(a) {
+  const problems = [];
+  if (!isPlainObject(a)) return ["not an object"];
+  if (typeof a.id !== "string" || !a.id) problems.push("missing id");
+  if (!["ide", "browser", "grok"].includes(a.surface)) problems.push("surface must be ide, browser or grok");
+  if (!isPlainObject(a.match) || !Array.isArray(a.match.ids) || !a.match.ids.length) problems.push("match.ids is required");
+  if (a.match && a.match.versions !== undefined && !Array.isArray(a.match.versions)) problems.push("match.versions must be a list");
+  if (!Array.isArray(a.sources) || !a.sources.length) problems.push("at least one source is required");
+  else for (const s of a.sources) {
+    if (!s || typeof s.url !== "string" || !/^https:\/\//.test(s.url)) problems.push("each source needs an https url");
+    if (!s || !/^\d{4}-\d{2}-\d{2}/.test(String(s.retrievedAt || ""))) problems.push("each source needs retrievedAt (YYYY-MM-DD)");
+  }
+  if (!a.title || typeof a.title.en !== "string") problems.push("title.en is required");
+  return problems;
+}
+
+/**
+ * Accepts either {"advisories": [...]} (ext-gauge format) or {"malicious": ["publisher.name", ...]}
+ * (the shape of the VS Code marketplace list). Returns {advisories, errors}.
+ */
+function parseAdvisoryFile(value, fileLabel) {
+  const label = fileLabel || "user file";
+  if (isPlainObject(value) && Array.isArray(value.advisories)) {
+    const ok = [], errors = [];
+    value.advisories.forEach(function (a, i) {
+      const p = validateAdvisory(a);
+      if (p.length) errors.push("entry " + (i + 1) + ": " + p.join("; "));
+      else ok.push(Object.assign({}, a, { origin: label }));
+    });
+    return { advisories: ok, errors };
+  }
+  if (isPlainObject(value) && Array.isArray(value.malicious)) {
+    const ids = value.malicious.filter((x) => typeof x === "string" && /^[^.\s]+\.[^\s]+$/.test(x));
+    return {
+      advisories: [{
+        id: "USER-LIST:" + label,
+        surface: "ide",
+        title: { en: "Listed as malicious in " + label, ja: label + " で悪性として掲載" },
+        match: { ids: ids, versions: [] },
+        summary: { en: "This extension ID is on the list you supplied (" + label + "). The list has no versions, so every version matches.", ja: "指定された一覧（" + label + "）にこの拡張機能IDが載っています。一覧にバージョンがないため、全バージョンが一致します。" },
+        remediation: { en: "Check the list's source and remove the extension if you do not need it.", ja: "一覧の出典を確認し、不要なら拡張機能を削除してください。" },
+        sources: [{ url: "https://local.invalid/" + encodeURIComponent(label), title: label, retrievedAt: "unknown" }],
+        origin: label,
+        userList: true
+      }],
+      errors: ids.length ? [] : ["the list is empty"]
+    };
+  }
+  return { advisories: [], errors: ["not an advisory file: expected {\"advisories\": [...]} or {\"malicious\": [...]}"] };
+}
+
+/** Advisories that name this item at all (any version) - used to decide which files Deep mode checks. */
+function advisoriesForId(item, advisories) {
+  const id = String(item.id || "").toLowerCase();
+  return advisories.filter((a) => a.surface === item.surface && lowerList(a.match.ids).includes(id));
+}
+
+/**
+ * Match one item. Levels:
+ *  known     - exact id+version inside the advisory's scope, a Deep marker match, or an id-only user list
+ *  lookalike - same id+version but outside the published scope (for example installed in a different app)
+ *  cleared   - id+version match, Deep check ran and found none of the published markers
+ */
+function matchItem(item, advisories) {
+  const out = [];
+  const version = String(item.version || "");
+  for (const a of advisoriesForId(item, advisories)) {
+    const versions = a.match.versions || [];
+    const deepHits = (item.deepHits || []).filter((h) => h.advisoryId === a.id);
+    if (deepHits.length) { out.push({ advisoryId: a.id, level: "known", via: deepHits.map((h) => h.via).join(",") }); continue; }
+    if (!versions.length) { out.push({ advisoryId: a.id, level: "known", via: "id-list" }); continue; }
+    if (!versions.includes(version)) continue;
+    const apps = a.match.apps || [];
+    const plats = a.match.platforms || [];
+    const inApp = !apps.length || apps.some((x) => String(item.appFamily || "") === x);
+    const inPlat = !plats.length || !item.targetPlatform || plats.includes(item.targetPlatform);
+    const deepRan = !!(item.deep && item.deep.checkedAdvisories && item.deep.checkedAdvisories.includes(a.id));
+    const hasDeepRules = Array.isArray(a.deep) && a.deep.length > 0;
+    if (deepRan && hasDeepRules) { out.push({ advisoryId: a.id, level: inApp && inPlat ? "lookalike" : "cleared", via: "id-version+deep-negative" }); continue; }
+    out.push({ advisoryId: a.id, level: inApp && inPlat ? "known" : "lookalike", via: "id-version" });
+  }
+  return out;
+}
+
+/** Expand an artifact path for this computer. Returns null if it cannot be expanded. */
+function expandArtifactPath(p, platform, home, env) {
+  let s = String(p);
+  const e = env || {};
+  if (s.startsWith("~/") || s === "~") s = home + s.slice(1);
+  const vars = { USERPROFILE: e.USERPROFILE || home, TEMP: e.TEMP || e.TMP, APPDATA: e.APPDATA, LOCALAPPDATA: e.LOCALAPPDATA };
+  let failed = false;
+  s = s.replace(/%([A-Z_]+)%/g, function (m, k) { if (!vars[k]) { failed = true; return m; } return vars[k]; });
+  if (failed) return null;
+  if (platform !== "win32") s = s.replace(/\\/g, "/");
+  return s;
+}
+
+// ---- src/core/locations.js ----
+// Where each app keeps its extensions, per operating system. Pure data: nothing here touches the disk.
+
+/** VS Code-family folders in the home folder: "<home>/<dir>/extensions". Unknown ".<name>/extensions" folders are also discovered at run time. */
+const VSCODE_FAMILY_DIRS = [
+  { dir: ".vscode", app: "VS Code" },
+  { dir: ".vscode-insiders", app: "VS Code Insiders" },
+  { dir: ".vscode-oss", app: "VSCodium" },
+  { dir: ".vscode-server", app: "VS Code Server" },
+  { dir: ".cursor", app: "Cursor" },
+  { dir: ".windsurf", app: "Windsurf" },
+  { dir: ".devin", app: "Devin Desktop (Windsurf)" },
+  { dir: ".kiro", app: "Kiro" },
+  { dir: ".trae", app: "Trae" },
+  { dir: ".antigravity", app: "Antigravity" },
+  { dir: ".positron", app: "Positron" }
+];
+
+/** App family used by advisories that are limited to one app's marketplace. */
+function appFamilyOf(app) {
+  const a = String(app || "");
+  if (/^Cursor/.test(a)) return "Cursor";
+  if (/^VS Code/.test(a)) return "VS Code";
+  if (/Windsurf|Devin/.test(a)) return "Windsurf";
+  return a;
+}
+
+function chromiumRoots(platform, home, env) {
+  const e = env || {};
+  if (platform === "darwin") {
+    const as = home + "/Library/Application Support/";
+    return [
+      ["Chrome", as + "Google/Chrome"], ["Chrome Beta", as + "Google/Chrome Beta"], ["Chrome Dev", as + "Google/Chrome Dev"], ["Chrome Canary", as + "Google/Chrome Canary"],
+      ["Chromium", as + "Chromium"], ["Edge", as + "Microsoft Edge"], ["Edge Beta", as + "Microsoft Edge Beta"], ["Edge Dev", as + "Microsoft Edge Dev"], ["Edge Canary", as + "Microsoft Edge Canary"],
+      ["Brave", as + "BraveSoftware/Brave-Browser"]
+    ];
+  }
+  if (platform === "win32") {
+    const la = e.LOCALAPPDATA || (home + "\\AppData\\Local");
+    return [
+      ["Chrome", la + "\\Google\\Chrome\\User Data"], ["Chrome Beta", la + "\\Google\\Chrome Beta\\User Data"], ["Chrome Dev", la + "\\Google\\Chrome Dev\\User Data"], ["Chrome Canary", la + "\\Google\\Chrome SxS\\User Data"],
+      ["Chromium", la + "\\Chromium\\User Data"], ["Edge", la + "\\Microsoft\\Edge\\User Data"], ["Edge Beta", la + "\\Microsoft\\Edge Beta\\User Data"], ["Edge Dev", la + "\\Microsoft\\Edge Dev\\User Data"], ["Edge Canary", la + "\\Microsoft\\Edge SxS\\User Data"],
+      ["Brave", la + "\\BraveSoftware\\Brave-Browser\\User Data"]
+    ];
+  }
+  const cfg = e.CHROME_CONFIG_HOME || e.XDG_CONFIG_HOME || (home + "/.config");
+  const xdg = e.XDG_CONFIG_HOME || (home + "/.config");
+  return [
+    ["Chrome", cfg + "/google-chrome"], ["Chrome Beta", cfg + "/google-chrome-beta"], ["Chrome Dev", cfg + "/google-chrome-unstable"], ["Chromium", cfg + "/chromium"],
+    ["Chromium (snap)", home + "/snap/chromium/common/chromium"],
+    ["Edge", xdg + "/microsoft-edge"], ["Edge Beta", xdg + "/microsoft-edge-beta"], ["Edge Dev", xdg + "/microsoft-edge-dev"],
+    ["Brave", xdg + "/BraveSoftware/Brave-Browser"]
+  ];
+}
+
+function firefoxRoots(platform, home, env) {
+  const e = env || {};
+  if (platform === "darwin") return [["Firefox", home + "/Library/Application Support/Firefox/Profiles"]];
+  if (platform === "win32") return [["Firefox", (e.APPDATA || (home + "\\AppData\\Roaming")) + "\\Mozilla\\Firefox\\Profiles"]];
+  return [["Firefox", home + "/.mozilla/firefox"], ["Firefox (snap)", home + "/snap/firefox/common/.mozilla/firefox"], ["Firefox (flatpak)", home + "/.var/app/org.mozilla.firefox/.mozilla/firefox"]];
+}
+
+/**
+ * All default locations for one computer. kind:
+ *  vscode-dir        an IDE "extensions" folder
+ *  chromium-userdata a Chromium browser's user data folder (only its "<Profile>/Extensions" sub-folders are read)
+ *  firefox-profiles  a folder of Firefox profiles (only "<profile>/extensions.json" is read)
+ *  grok-plugins      Grok Build's installed-plugins folder
+ */
+function defaultLocations(platform, home, env) {
+  const e = env || {};
+  const sep = platform === "win32" ? "\\" : "/";
+  const out = [];
+  for (const v of VSCODE_FAMILY_DIRS) out.push({ kind: "vscode-dir", app: v.app, path: home + sep + v.dir + sep + "extensions" });
+  out.push({ kind: "vscode-dir", app: "VS Code (portable)", path: null, note: "portable: <VS Code folder>/data/extensions (use --dir)" });
+  const grokHome = e.GROK_HOME || (home + sep + ".grok");
+  out.push({ kind: "grok-plugins", app: "Grok Build", path: grokHome + sep + "installed-plugins" });
+  for (const r of chromiumRoots(platform, home, e)) out.push({ kind: "chromium-userdata", app: r[0], path: r[1] });
+  for (const r of firefoxRoots(platform, home, e)) out.push({ kind: "firefox-profiles", app: r[0], path: r[1] });
+  return out.filter((x) => x.path);
+}
+
+/** Paths shown in the HTML app, with the exact folder (or file) to pick. "<Profile>" means Default, Profile 1, ... */
+function pickGuide(platform) {
+  if (platform === "win32") return [
+    { app: "VS Code", pick: "%USERPROFILE%\\.vscode\\extensions" },
+    { app: "Cursor", pick: "%USERPROFILE%\\.cursor\\extensions" },
+    { app: "Windsurf / Devin Desktop", pick: "%USERPROFILE%\\.windsurf\\extensions  /  %USERPROFILE%\\.devin\\extensions" },
+    { app: "Chrome", pick: "%LOCALAPPDATA%\\Google\\Chrome\\User Data\\<Profile>\\Extensions" },
+    { app: "Edge", pick: "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data\\<Profile>\\Extensions" },
+    { app: "Brave", pick: "%LOCALAPPDATA%\\BraveSoftware\\Brave-Browser\\User Data\\<Profile>\\Extensions" },
+    { app: "Firefox", pick: "%APPDATA%\\Mozilla\\Firefox\\Profiles\\<profile>\\extensions.json", file: true },
+    { app: "Grok Build", pick: "%USERPROFILE%\\.grok\\installed-plugins" }
+  ];
+  if (platform === "darwin") return [
+    { app: "VS Code", pick: "~/.vscode/extensions" },
+    { app: "Cursor", pick: "~/.cursor/extensions" },
+    { app: "Windsurf / Devin Desktop", pick: "~/.windsurf/extensions  /  ~/.devin/extensions" },
+    { app: "Chrome", pick: "~/Library/Application Support/Google/Chrome/<Profile>/Extensions" },
+    { app: "Edge", pick: "~/Library/Application Support/Microsoft Edge/<Profile>/Extensions" },
+    { app: "Brave", pick: "~/Library/Application Support/BraveSoftware/Brave-Browser/<Profile>/Extensions" },
+    { app: "Firefox", pick: "~/Library/Application Support/Firefox/Profiles/<profile>/extensions.json", file: true },
+    { app: "Grok Build", pick: "~/.grok/installed-plugins" }
+  ];
+  return [
+    { app: "VS Code", pick: "~/.vscode/extensions" },
+    { app: "Cursor", pick: "~/.cursor/extensions" },
+    { app: "Windsurf / Devin Desktop", pick: "~/.windsurf/extensions  /  ~/.devin/extensions" },
+    { app: "Chrome", pick: "~/.config/google-chrome/<Profile>/Extensions" },
+    { app: "Edge", pick: "~/.config/microsoft-edge/<Profile>/Extensions" },
+    { app: "Brave", pick: "~/.config/BraveSoftware/Brave-Browser/<Profile>/Extensions" },
+    { app: "Firefox", pick: "~/.mozilla/firefox/<profile>/extensions.json", file: true },
+    { app: "Grok Build", pick: "~/.grok/installed-plugins" }
+  ];
+}
+
+/** Chromium profile folder names worth looking into ("Default", "Profile 3", ...). Names only. */
+function isChromiumProfileName(name) {
+  return name === "Default" || /^Profile \d+$/.test(name) || name === "Guest Profile";
+}
+
+/** Chromium extension IDs are 32 letters a-p. */
+function isChromiumExtensionId(name) {
+  return /^[a-p]{32}$/.test(name);
+}
+
+// ---- src/core/memfs.js ----
+// In-memory file access with the same shape as the Node adapter. Used by the HTML app
+// (files picked in the browser), the built-in sample and the tests.
+
+/**
+ * entries: { "relative/path/file.json": content } where content is a string, a Uint8Array,
+ * or a browser File-like object ({ size, text(), arrayBuffer() }). Folders are implied by paths.
+ */
+function memoryFs(entries) {
+  const files = new Map();
+  const dirs = new Map();
+  dirs.set("", new Map());
+  function norm(p) { return pathSegments(p).join("/"); }
+  for (const key of Object.keys(entries)) {
+    const segs = pathSegments(key);
+    if (!segs.length) continue;
+    let cur = "";
+    for (let i = 0; i < segs.length - 1; i++) {
+      const next = cur ? cur + "/" + segs[i] : segs[i];
+      if (!dirs.has(next)) { dirs.set(next, new Map()); dirs.get(cur).set(segs[i], "dir"); }
+      cur = next;
+    }
+    const full = segs.join("/");
+    files.set(full, entries[key]);
+    dirs.get(cur).set(segs[segs.length - 1], "file");
+  }
+  function sizeOf(v) {
+    if (typeof v === "string") return new TextEncoder().encode(v).length;
+    if (v && typeof v.length === "number" && v.BYTES_PER_ELEMENT === 1) return v.length;
+    if (v && typeof v.size === "number") return v.size;
+    return 0;
+  }
+  return {
+    async list(p) {
+      const d = dirs.get(norm(p));
+      if (!d) return null;
+      const base = norm(p);
+      return Array.from(d.entries()).map(function (e) {
+        const full = base ? base + "/" + e[0] : e[0];
+        return e[1] === "dir" ? { name: e[0], type: "dir" } : { name: e[0], type: "file", size: sizeOf(files.get(full)) };
+      }).sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    },
+    async stat(p) {
+      const n = norm(p);
+      if (dirs.has(n)) return { type: "dir" };
+      if (files.has(n)) return { type: "file", size: sizeOf(files.get(n)) };
+      return null;
+    },
+    async readText(p) {
+      const v = files.get(norm(p));
+      if (v === undefined) throw new Error("not found");
+      if (typeof v === "string") return v;
+      if (v && typeof v.text === "function") return v.text();
+      return new TextDecoder().decode(v);
+    },
+    async readBytes(p) {
+      const v = files.get(norm(p));
+      if (v === undefined) throw new Error("not found");
+      if (typeof v === "string") return new TextEncoder().encode(v);
+      if (v && typeof v.arrayBuffer === "function") return new Uint8Array(await v.arrayBuffer());
+      return v;
+    }
+  };
+}
+
+// ---- src/core/parse-vscode.js ----
+// VS Code family (VS Code, Cursor, Windsurf / Devin Desktop, VSCodium, ...): "<app>/extensions" folders.
+
+const NATIVE_RE = /\.(node|dll|so|dylib|exe)(\.\d+)*$/i;
+const PLATFORM_SUFFIX_RE = /-(win32|linux|darwin|alpine|web)-([a-z0-9]+)$/;
+
+/** List every file under dir (names and sizes only). Symlinks are not followed. Stops at cap. */
+async function listTree(fs, dir, cap) {
+  const limit = cap || 20000;
+  const out = [];
+  let truncated = false;
+  async function walk(abs, rel) {
+    if (out.length >= limit) { truncated = true; return; }
+    const entries = await fs.list(abs);
+    if (!entries) return;
+    for (const e of entries) {
+      if (out.length >= limit) { truncated = true; return; }
+      const r = rel ? rel + "/" + e.name : e.name;
+      if (e.type === "dir") await walk(joinPath(abs, e.name), r);
+      else if (e.type === "file") out.push({ rel: r, size: typeof e.size === "number" ? e.size : -1 });
+    }
+  }
+  await walk(dir, "");
+  return { files: out, truncated };
+}
+
+async function readJsonIfExists(fs, p) {
+  const st = await fs.stat(p);
+  if (!st || st.type !== "file") return { exists: false };
+  const parsed = parseJsonText(await fs.readText(p));
+  return parsed.ok ? { exists: true, ok: true, value: parsed.value } : { exists: true, ok: false, error: parsed.error };
+}
+
+function normRepo(repo) {
+  if (typeof repo === "string") return hostOfUrl(repo.replace(/^git\+/, "")) || (/^github:|^[\w-]+\/[\w.-]+$/.test(repo) ? "github.com" : null);
+  if (isPlainObject(repo) && typeof repo.url === "string") return hostOfUrl(repo.url.replace(/^git\+/, ""));
+  return null;
+}
+
+/** Read one installed extension folder. */
+async function parseVscodeExtension(fs, extDir, folderName, ctx, meta) {
+  const app = ctx.app || "VS Code";
+  const base = { surface: "ide", app: app, appFamily: appFamilyOf(app), location: ctx.relPrefix ? ctx.relPrefix + "/" + folderName : folderName, dir: extDir };
+  let pj;
+  try {
+    const r = await readJsonIfExists(fs, joinPath(extDir, "package.json"));
+    if (!r.exists) return null;
+    if (!r.ok) return Object.assign(base, { key: "ide:" + app + ":" + folderName.toLowerCase(), id: folderName.toLowerCase(), name: folderName, version: "", status: "unreadable", error: "package.json: " + r.error, caps: [] });
+    pj = r.value;
+  } catch (e) {
+    return Object.assign(base, { key: "ide:" + app + ":" + folderName.toLowerCase(), id: folderName.toLowerCase(), name: folderName, version: "", status: "unreadable", error: String(e.message || e), caps: [] });
+  }
+  if (!isPlainObject(pj)) pj = {};
+  const publisher = String(pj.publisher || "").trim();
+  const nm = String(pj.name || "").trim();
+  const id = (publisher && nm ? publisher + "." + nm : folderName.replace(/-\d[\w.\-]*$/, "")).toLowerCase();
+  let display = typeof pj.displayName === "string" ? pj.displayName : nm;
+  const nlsKey = /^%(.+)%$/.exec(display || "");
+  if (nlsKey) {
+    try {
+      const nls = await readJsonIfExists(fs, joinPath(extDir, "package.nls.json"));
+      if (nls.ok && isPlainObject(nls.value)) {
+        const v = nls.value[nlsKey[1]];
+        display = typeof v === "string" ? v : (isPlainObject(v) && typeof v.message === "string" ? v.message : nm);
+      } else display = nm;
+    } catch (e) { display = nm; }
+  }
+  const md = meta && isPlainObject(meta.metadata) ? meta.metadata : {};
+  const plat = PLATFORM_SUFFIX_RE.exec(folderName);
+  const targetPlatform = md.targetPlatform && md.targetPlatform !== "undefined" ? md.targetPlatform : (plat ? plat[1] + "-" + plat[2] : null);
+  const contributes = isPlainObject(pj.contributes) ? Object.keys(pj.contributes).sort() : [];
+  const activation = Array.isArray(pj.activationEvents) ? uniqSorted(pj.activationEvents.map(String)) : [];
+  const deps = Array.isArray(pj.extensionDependencies) ? uniqSorted(pj.extensionDependencies.map((x) => String(x).toLowerCase())) : [];
+  const pack = Array.isArray(pj.extensionPack) ? uniqSorted(pj.extensionPack.map((x) => String(x).toLowerCase())) : [];
+  const executable = pj.main ? "node" : (pj.browser ? "web" : "none");
+  const caps = ideContributionCaps(contributes);
+  for (const d of deps) caps.push({ id: "ide:dep:" + d, tier: 2 });
+  for (const d of pack) caps.push({ id: "ide:pack:" + d, tier: 2 });
+  const tree = await listTree(fs, extDir, ctx.treeCap || 20000);
+  const native = tree.files.filter((f) => NATIVE_RE.test(f.rel)).map((f) => f.rel).sort();
+  for (const n of native.slice(0, 50)) caps.push({ id: "ide:native:" + n, tier: 2 });
+  const source = md.source === "vsix" ? "vsix" : (md.source === "gallery" ? "marketplace" : (md.source === "resource" ? "resource" : "unknown"));
+  if (source === "vsix") caps.push({ id: "ide:sideloaded", tier: 2 });
+  const untrusted = isPlainObject(pj.capabilities) && pj.capabilities.untrustedWorkspaces !== undefined ? (isPlainObject(pj.capabilities.untrustedWorkspaces) ? String(pj.capabilities.untrustedWorkspaces.supported) : String(pj.capabilities.untrustedWorkspaces)) : null;
+  return Object.assign(base, {
+    key: "ide:" + app + ":" + id,
+    id: id,
+    name: display || nm || id,
+    version: String(pj.version || ""),
+    publisher: publisher.toLowerCase(),
+    publisherId: typeof md.publisherId === "string" ? md.publisherId : null,
+    publisherDisplay: typeof md.publisherDisplayName === "string" ? md.publisherDisplayName : null,
+    targetPlatform: targetPlatform,
+    source: source,
+    installedAt: typeof md.installedTimestamp === "number" ? new Date(md.installedTimestamp).toISOString() : null,
+    updatedByApp: md.updated === true,
+    pinned: md.pinned === true,
+    executable: executable,
+    activation: activation,
+    startsWithEditor: activation.some((a) => a === "*" || a === "onStartupFinished"),
+    contributes: contributes,
+    restrictedMode: untrusted,
+    repoHost: normRepo(pj.repository),
+    nativeBinaries: native,
+    fileCount: tree.files.length,
+    treeTruncated: tree.truncated,
+    caps: caps,
+    optional: [],
+    status: "ok"
+  });
+}
+
+/** Scan an IDE "extensions" folder. */
+async function scanVscodeDir(fs, dir, ctx) {
+  const notes = [];
+  const entries = await fs.list(dir);
+  if (!entries) return { items: [], notes: ["missing"], skipped: 0 };
+  const index = new Map();
+  const ej = await readJsonIfExists(fs, joinPath(dir, "extensions.json")).catch(() => ({ exists: false }));
+  if (ej.exists && ej.ok && Array.isArray(ej.value)) {
+    for (const e of ej.value) {
+      if (!isPlainObject(e)) continue;
+      if (typeof e.relativeLocation === "string") index.set(e.relativeLocation.toLowerCase(), e);
+      if (isPlainObject(e.identifier) && e.version) index.set((String(e.identifier.id) + "-" + e.version).toLowerCase(), e);
+    }
+  } else if (ej.exists && !ej.ok) notes.push("extensions-json-unreadable");
+  const obsolete = new Set();
+  const ob = await readJsonIfExists(fs, joinPath(dir, ".obsolete")).catch(() => ({ exists: false }));
+  if (ob.exists && ob.ok && isPlainObject(ob.value)) for (const k of Object.keys(ob.value)) if (ob.value[k]) obsolete.add(k.toLowerCase());
+  const items = [];
+  let skipped = 0;
+  for (const e of entries) {
+    if (e.type !== "dir" || e.name.startsWith(".")) continue;
+    const extDir = joinPath(dir, e.name);
+    const meta = index.get(e.name.toLowerCase()) || null;
+    const item = await parseVscodeExtension(fs, extDir, e.name, ctx, meta);
+    if (!item) { skipped++; continue; }
+    const lowerFolder = e.name.toLowerCase();
+    item.leftover = obsolete.has(lowerFolder) || obsolete.has((item.id + "-" + item.version).toLowerCase());
+    if (meta === null && ej.exists && ej.ok) item.notInIndex = true;
+    items.push(item);
+  }
+  // Several folders of one extension: newest non-leftover one is "the" installed copy, others are leftovers.
+  const byKey = new Map();
+  for (const it of items) { if (!byKey.has(it.key)) byKey.set(it.key, []); byKey.get(it.key).push(it); }
+  for (const group of byKey.values()) {
+    const active = group.filter((x) => !x.leftover).sort((a, b) => compareVersions(b.version, a.version));
+    for (let i = 1; i < active.length; i++) active[i].leftover = true;
+    if (!active.length) group.sort((a, b) => compareVersions(b.version, a.version));
+  }
+  for (const it of items) if (it.leftover) it.key = it.key + ":leftover:" + it.version + (it.targetPlatform ? ":" + it.targetPlatform : "");
+  return { items, notes, skipped };
+}
+
+// ---- src/core/parse-chromium.js ----
+// Chrome, Edge, Brave and other Chromium browsers: "<Profile>/Extensions/<id>/<version>_<n>/manifest.json".
+// Also reads a single unpacked WebExtension folder (manifest.json), including Firefox-style ones.
+
+function strList(v) { return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; }
+
+function updateSourceOf(updateUrl) {
+  if (typeof updateUrl !== "string" || !updateUrl) return { source: "not-from-store", host: null };
+  const host = hostOfUrl(updateUrl);
+  if (host === "clients2.google.com" || host === "update.googleapis.com" || host === "chrome.google.com") return { source: "chrome-web-store", host: host };
+  if (host === "edge.microsoft.com") return { source: "edge-add-ons", host: host };
+  return { source: "self-hosted", host: host };
+}
+
+/** Capabilities from a WebExtension manifest (MV2 or MV3, Chrome or Firefox). Pure. */
+function manifestFacts(m, options) {
+  const opts = options || {};
+  const mv = Number(m.manifest_version) || null;
+  const perms = strList(m.permissions);
+  const apiPerms = perms.filter((p) => !isHostPattern(p));
+  const hostPerms = perms.filter(isHostPattern).concat(strList(m.host_permissions));
+  const csMatches = [];
+  if (Array.isArray(m.content_scripts)) for (const cs of m.content_scripts) if (isPlainObject(cs)) for (const x of strList(cs.matches)) csMatches.push(x);
+  const caps = [];
+  for (const p of uniqSorted(apiPerms)) { const e = permEntry(p); caps.push({ id: "perm:" + p, tier: e ? e.tier : 1 }); }
+  for (const c of hostCaps(hostPerms.concat(csMatches))) caps.push(c);
+  const optional = uniqSorted(strList(m.optional_permissions).concat(strList(m.optional_host_permissions)));
+  const so = isPlainObject(m.chrome_settings_overrides) ? m.chrome_settings_overrides : null;
+  if (so && so.search_provider) caps.push({ id: "overrides:search", tier: 3 });
+  if (so && (so.homepage || so.startup_pages)) caps.push({ id: "overrides:homepage", tier: 3 });
+  const uo = isPlainObject(m.chrome_url_overrides) ? m.chrome_url_overrides : null;
+  if (uo && uo.newtab) caps.push({ id: "overrides:newtab", tier: 2 });
+  if (uo && uo.history) caps.push({ id: "overrides:history", tier: 2 });
+  if (uo && uo.bookmarks) caps.push({ id: "overrides:bookmarks", tier: 2 });
+  if (isPlainObject(m.externally_connectable)) {
+    const em = strList(m.externally_connectable.matches);
+    const cls = em.map(classifyHostPattern).filter(Boolean);
+    if (cls.some((c) => c.cls === "all")) caps.push({ id: "external:all-sites", tier: 3 });
+    else if (cls.length) caps.push({ id: "external:sites:" + uniqSorted(cls.map((c) => c.host || c.cls)).join(","), tier: 2 });
+  }
+  const cspText = typeof m.content_security_policy === "string" ? m.content_security_policy : (isPlainObject(m.content_security_policy) ? strList(Object.values(m.content_security_policy)).join(" ") : "");
+  if (/unsafe-eval|https?:\/\/|\bhttp:|\bhttps:/.test(cspText)) caps.push({ id: "csp:loose", tier: 2 });
+  let upd = { source: "unknown", host: null };
+  if (opts.browserFamily === "chromium") {
+    upd = updateSourceOf(m.update_url);
+    if (upd.source === "self-hosted") caps.push({ id: "updates:self-hosted:" + upd.host, tier: 2 });
+    if (upd.source === "not-from-store") caps.push({ id: "updates:none", tier: 2 });
+  }
+  const gecko = isPlainObject(m.browser_specific_settings) && isPlainObject(m.browser_specific_settings.gecko) ? m.browser_specific_settings.gecko : (isPlainObject(m.applications) && isPlainObject(m.applications.gecko) ? m.applications.gecko : null);
+  let dataCollection = null;
+  if (gecko && isPlainObject(gecko.data_collection_permissions)) dataCollection = uniqSorted(strList(gecko.data_collection_permissions.required));
+  if (gecko && typeof gecko.update_url === "string") {
+    const h = hostOfUrl(gecko.update_url);
+    if (h && h !== "addons.mozilla.org" && h !== "versioncheck.addons.mozilla.org") caps.push({ id: "updates:self-hosted:" + h, tier: 2 });
+  }
+  const bg = isPlainObject(m.background) ? m.background : {};
+  return {
+    mv: mv,
+    caps: caps,
+    optional: optional,
+    updateSource: upd.source,
+    updateHost: upd.host,
+    geckoId: gecko && typeof gecko.id === "string" ? gecko.id : null,
+    dataCollection: dataCollection,
+    background: bg.service_worker ? "service-worker" : (bg.page || bg.scripts ? (bg.persistent === false ? "event-page" : "page") : "none"),
+    homepageHost: hostOfUrl(m.homepage_url),
+    author: typeof m.author === "string" ? m.author : (isPlainObject(m.author) && typeof m.author.email === "string" ? "(email set)" : null)
+  };
+}
+
+/** Resolve "__MSG_name__" through _locales/<default_locale>/messages.json (key match is case-insensitive). */
+async function resolveMessage(fs, dir, m, value) {
+  const s = typeof value === "string" ? value : "";
+  const mm = /^__MSG_(.+)__$/.exec(s);
+  if (!mm) return s;
+  const want = mm[1].toLowerCase();
+  const locales = [m.default_locale, "en", "en_US"].filter(Boolean);
+  for (const loc of locales) {
+    const p = joinPath(joinPath(joinPath(dir, "_locales"), loc), "messages.json");
+    const st = await fs.stat(p);
+    if (!st || st.type !== "file") continue;
+    const r = parseJsonText(await fs.readText(p));
+    if (!r.ok || !isPlainObject(r.value)) continue;
+    for (const k of Object.keys(r.value)) if (k.toLowerCase() === want && isPlainObject(r.value[k]) && typeof r.value[k].message === "string") return r.value[k].message;
+  }
+  return s;
+}
+
+/** Read one unpacked extension folder (has manifest.json). */
+async function parseWebExtensionDir(fs, dir, ctx) {
+  const mp = joinPath(dir, "manifest.json");
+  const st = await fs.stat(mp);
+  if (!st || st.type !== "file") return null;
+  const base = { surface: "browser", app: ctx.app, browserFamily: ctx.browserFamily || "chromium", profile: ctx.profile || null, location: ctx.location, dir: dir };
+  const r = parseJsonText(await fs.readText(mp));
+  const id = ctx.id || null;
+  if (!r.ok || !isPlainObject(r.value)) return Object.assign(base, { key: "browser:" + ctx.app + ":" + (id || ctx.location), id: id || ctx.location, name: id || ctx.location, version: ctx.folderVersion || "", status: "unreadable", error: "manifest.json: " + (r.error || "not an object"), caps: [] });
+  const m = r.value;
+  const facts = manifestFacts(m, { browserFamily: base.browserFamily });
+  const name = await resolveMessage(fs, dir, m, m.name);
+  const finalId = id || facts.geckoId || (typeof m.name === "string" ? m.name : ctx.location);
+  return Object.assign(base, {
+    key: "browser:" + ctx.app + ":" + finalId,
+    id: finalId,
+    name: name || finalId,
+    version: typeof m.version === "string" ? m.version : String(m.version || ""),
+    publisher: facts.author,
+    homepageHost: facts.homepageHost,
+    manifestVersion: facts.mv,
+    source: base.browserFamily === "chromium" ? facts.updateSource : "unpacked",
+    updateHost: facts.updateHost,
+    background: facts.background,
+    dataCollection: facts.dataCollection,
+    caps: facts.caps,
+    optional: facts.optional,
+    status: "ok"
+  });
+}
+
+/** Scan a Chromium "<Profile>/Extensions" folder. */
+async function scanChromiumExtensionsDir(fs, dir, ctx) {
+  const entries = await fs.list(dir);
+  if (!entries) return { items: [], notes: ["missing"], skipped: 0 };
+  const items = [];
+  let skipped = 0;
+  for (const e of entries) {
+    if (e.type !== "dir") continue;
+    if (!isChromiumExtensionId(e.name)) { skipped++; continue; }
+    const vdirs = (await fs.list(joinPath(dir, e.name))) || [];
+    const cands = vdirs.filter((v) => v.type === "dir").map((v) => v.name).sort((a, b) => compareVersions(b.replace(/_\d+$/, ""), a.replace(/_\d+$/, "")));
+    let item = null;
+    for (const v of cands) {
+      item = await parseWebExtensionDir(fs, joinPath(joinPath(dir, e.name), v), Object.assign({}, ctx, { id: e.name, folderVersion: v.replace(/_\d+$/, ""), location: (ctx.relPrefix ? ctx.relPrefix + "/" : "") + e.name + "/" + v, browserFamily: "chromium" }));
+      if (item) break;
+    }
+    if (!item) { skipped++; continue; }
+    if (ctx.profile) item.key = item.key + ":" + ctx.profile;
+    items.push(item);
+  }
+  return { items, notes: [], skipped };
+}
+
+// ---- src/core/parse-firefox.js ----
+// Firefox: the add-on database "<profile>/extensions.json". It already lists what the user granted,
+// so no .xpi needs to be opened.
+
+const BUILTIN_LOCATIONS = ["app-builtin", "app-system-defaults", "app-system-addons", "app-system-share", "app-builtin-addons", "app-system-local"];
+
+function ffStrList(v) { return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; }
+
+function isFirefoxAddonsDb(value) {
+  return isPlainObject(value) && Array.isArray(value.addons) && (value.schemaVersion !== undefined || value.addons.every((a) => isPlainObject(a) && "id" in a));
+}
+
+/** Items from a parsed extensions.json. ctx: { app, profile, relPrefix } */
+function parseFirefoxAddonsDb(db, ctx) {
+  const items = [];
+  let builtin = 0, otherTypes = 0;
+  for (const a of db.addons) {
+    if (!isPlainObject(a)) continue;
+    if (BUILTIN_LOCATIONS.includes(String(a.location || ""))) { builtin++; continue; }
+    if (a.type && a.type !== "extension") { otherTypes++; continue; }
+    const up = isPlainObject(a.userPermissions) ? a.userPermissions : {};
+    const op = isPlainObject(a.optionalPermissions) ? a.optionalPermissions : {};
+    const perms = ffStrList(up.permissions);
+    const origins = ffStrList(up.origins).concat(perms.filter(isHostPattern));
+    const caps = [];
+    for (const p of uniqSorted(perms.filter((x) => !isHostPattern(x)))) { const e = permEntry(p); caps.push({ id: "perm:" + p, tier: e ? e.tier : 1 }); }
+    for (const c of hostCaps(origins)) caps.push(c);
+    const srcHost = hostOfUrl(a.sourceURI);
+    const amo = srcHost === "addons.mozilla.org" || (srcHost !== null && /(^|\.)addons\.mozilla\.org$|(^|\.)addons\.cdn\.mozilla\.net$/.test(srcHost));
+    const updHost = hostOfUrl(a.updateURL);
+    if (updHost && !/(^|\.)mozilla\.(org|net)$/.test(updHost)) caps.push({ id: "updates:self-hosted:" + updHost, tier: 2 });
+    if (typeof a.signedState === "number" && a.signedState <= 0) caps.push({ id: "firefox:unsigned", tier: 2 });
+    if (a.foreignInstall === true) caps.push({ id: "firefox:foreign", tier: 2 });
+    const dl = isPlainObject(a.defaultLocale) ? a.defaultLocale : {};
+    const id = String(a.id || "");
+    items.push({
+      surface: "browser",
+      app: ctx.app || "Firefox",
+      browserFamily: "firefox",
+      profile: ctx.profile || null,
+      location: (ctx.relPrefix ? ctx.relPrefix + "/" : "") + "extensions.json#" + id,
+      key: "browser:" + (ctx.app || "Firefox") + ":" + id + (ctx.profile ? ":" + ctx.profile : ""),
+      id: id,
+      name: typeof dl.name === "string" ? dl.name : id,
+      version: String(a.version || ""),
+      publisher: typeof dl.creator === "string" ? dl.creator : null,
+      homepageHost: hostOfUrl(dl.homepageURL),
+      manifestVersion: typeof a.manifestVersion === "number" ? a.manifestVersion : null,
+      source: amo ? "amo" : (srcHost ? "other-site" : "unknown"),
+      sourceHost: srcHost,
+      updateHost: updHost,
+      enabled: a.active === true && a.userDisabled !== true && a.appDisabled !== true,
+      signedState: typeof a.signedState === "number" ? a.signedState : null,
+      installedAt: typeof a.installDate === "number" ? new Date(a.installDate).toISOString() : null,
+      updatedAt: typeof a.updateDate === "number" ? new Date(a.updateDate).toISOString() : null,
+      caps: caps,
+      optional: uniqSorted(ffStrList(op.permissions).concat(ffStrList(op.origins))),
+      status: "ok"
+    });
+  }
+  return { items, notes: builtin ? ["firefox-builtin-skipped:" + builtin] : [], skipped: otherTypes };
+}
+
+// ---- src/core/parse-grok.js ----
+// Grok Build plugins: "~/.grok/installed-plugins/registry.json" and the plugin folders next to it.
+// config.toml is never opened (it can hold MCP keys); so "enabled or not" is not known.
+
+async function readJson(fs, p) {
+  const st = await fs.stat(p);
+  if (!st || st.type !== "file") return { exists: false };
+  const r = parseJsonText(await fs.readText(p));
+  return r.ok ? { exists: true, ok: true, value: r.value } : { exists: true, ok: false, error: r.error };
+}
+
+function findStrings(obj, depth) {
+  const out = [];
+  if (depth > 4 || obj === null || obj === undefined) return out;
+  if (typeof obj === "string") return [obj];
+  if (Array.isArray(obj)) { for (const x of obj) out.push.apply(out, findStrings(x, depth + 1)); return out; }
+  if (isPlainObject(obj)) for (const k of Object.keys(obj)) out.push.apply(out, findStrings(obj[k], depth + 1));
+  return out;
+}
+
+/** Where a registry entry came from, without printing local paths. */
+function grokSourceOf(kind) {
+  const type = isPlainObject(kind) && typeof kind.type === "string" ? kind.type : "unknown";
+  const strs = findStrings(kind, 0);
+  const url = strs.find((s) => /^(https?:\/\/|git@|ssh:\/\/)/.test(s)) || null;
+  const sha = strs.find((s) => /^[0-9a-f]{40}$/i.test(s)) || null;
+  let host = null;
+  if (url) host = url.startsWith("git@") ? url.slice(4).split(":")[0].toLowerCase() : hostOfUrl(url);
+  if (/^local$/i.test(type)) return { source: "local", host: null, pinned: null, type: type };
+  if (url || /git/i.test(type)) return { source: "git", host: host, pinned: !!sha, type: type };
+  return { source: type.toLowerCase(), host: host, pinned: sha ? true : null, type: type };
+}
+
+function mcpTarget(cfg) {
+  if (!isPlainObject(cfg)) return "?";
+  if (typeof cfg.url === "string") return hostOfUrl(cfg.url) || "url";
+  if (typeof cfg.command === "string") return baseName(cfg.command) || "command";
+  return "?";
+}
+
+async function componentCaps(fs, dir, pj) {
+  const caps = [];
+  const summary = { skills: 0, agents: false, commands: false, hooks: [], mcpServers: [], lsp: false };
+  const entries = (await fs.list(dir)) || [];
+  const names = new Set(entries.map((e) => e.name));
+  if (names.has("skills")) {
+    const sk = (await fs.list(joinPath(dir, "skills"))) || [];
+    summary.skills = sk.filter((e) => e.type === "dir").length;
+    if (summary.skills) caps.push({ id: "grok:skills:" + summary.skills, tier: 2 });
+  }
+  if (names.has("agents")) { summary.agents = true; caps.push({ id: "grok:agents", tier: 2 }); }
+  if (names.has("commands")) { summary.commands = true; caps.push({ id: "grok:commands", tier: 2 }); }
+  let hooksObj = pj && isPlainObject(pj.hooks) ? pj.hooks : null;
+  if (!hooksObj && names.has("hooks")) {
+    const h = await readJson(fs, joinPath(joinPath(dir, "hooks"), "hooks.json"));
+    if (h.ok && isPlainObject(h.value)) hooksObj = isPlainObject(h.value.hooks) ? h.value.hooks : h.value;
+  }
+  if (hooksObj) for (const ev of Object.keys(hooksObj).sort()) { summary.hooks.push(ev); caps.push({ id: "grok:hook:" + ev, tier: 3 }); }
+  let mcp = pj && isPlainObject(pj.mcpServers) ? pj.mcpServers : null;
+  if (!mcp && names.has(".mcp.json")) {
+    const m = await readJson(fs, joinPath(dir, ".mcp.json"));
+    if (m.ok && isPlainObject(m.value)) mcp = isPlainObject(m.value.mcpServers) ? m.value.mcpServers : m.value;
+  }
+  if (mcp) for (const n of Object.keys(mcp).sort()) { const t = n + " (" + mcpTarget(mcp[n]) + ")"; summary.mcpServers.push(t); caps.push({ id: "grok:mcp:" + t, tier: 3 }); }
+  if (names.has(".lsp.json")) { summary.lsp = true; caps.push({ id: "grok:lsp", tier: 2 }); }
+  return { caps, summary };
+}
+
+/** Scan Grok Build's installed-plugins folder. */
+async function scanGrokPlugins(fs, dir, ctx) {
+  const reg = await readJson(fs, joinPath(dir, "registry.json"));
+  if (!reg.exists) return { items: [], notes: ["no-registry"], skipped: 0 };
+  if (!reg.ok || !isPlainObject(reg.value) || !isPlainObject(reg.value.repos)) return { items: [{ surface: "grok", app: "Grok Build", key: "grok:registry", id: "registry.json", name: "registry.json", version: "", status: "unreadable", error: "registry.json: " + (reg.error || "unexpected format"), caps: [], location: "registry.json" }], notes: [], skipped: 0 };
+  const items = [];
+  for (const repoKey of Object.keys(reg.value.repos).sort()) {
+    const repo = reg.value.repos[repoKey];
+    if (!isPlainObject(repo)) continue;
+    const src = grokSourceOf(repo.kind);
+    const folder = typeof repo.path === "string" && baseName(repo.path) ? baseName(repo.path) : repoKey;
+    const repoDir = joinPath(dir, folder);
+    const plugins = isPlainObject(repo.plugins) ? repo.plugins : {};
+    for (const name of Object.keys(plugins).sort()) {
+      const cands = [repoDir, joinPath(repoDir, name), joinPath(joinPath(repoDir, "plugins"), name)];
+      let pdir = null, pj = null;
+      for (const c of cands) {
+        const a = await readJson(fs, joinPath(c, "plugin.json"));
+        const b = a.exists ? a : await readJson(fs, joinPath(joinPath(c, ".claude-plugin"), "plugin.json"));
+        if (b.exists && b.ok && isPlainObject(b.value) && (!b.value.name || b.value.name === name || cands.length === 1)) { pdir = c; pj = b.value; break; }
+      }
+      if (!pdir) { const st = await fs.stat(repoDir); if (st && st.type === "dir") pdir = repoDir; }
+      const comp = pdir ? await componentCaps(fs, pdir, pj) : { caps: [], summary: {} };
+      const regVersion = isPlainObject(plugins[name]) && plugins[name].version ? String(plugins[name].version) : "";
+      items.push({
+        surface: "grok",
+        app: "Grok Build",
+        appFamily: "Grok Build",
+        key: "grok:" + name,
+        id: name,
+        name: name,
+        version: regVersion || (pj && pj.version ? String(pj.version) : ""),
+        publisher: null,
+        source: src.source,
+        sourceHost: src.host,
+        pinned: src.pinned,
+        installedAt: typeof repo.installed_at === "string" ? repo.installed_at : null,
+        updatedAt: typeof repo.updated_at === "string" ? repo.updated_at : null,
+        location: (ctx.relPrefix ? ctx.relPrefix + "/" : "") + folder,
+        dir: pdir,
+        components: comp.summary,
+        caps: comp.caps,
+        optional: [],
+        status: pdir ? "ok" : "unreadable",
+        error: pdir ? undefined : "plugin folder missing"
+      });
+    }
+  }
+  return { items, notes: [], skipped: 0 };
+}
+
+// ---- src/core/scan.js ----
+// Turns folders into a list of installed items. Same code for the CLI (Node files) and the HTML app (picked files).
+
+/**
+ * Work out what a folder (or single file) is, from names first and contents only where needed.
+ * Returns { kind, markers? }. Kinds: vscode-dir, vscode-ext, chromium-extensions, webext, firefox-db,
+ * grok-plugins, refused-profile, unknown, missing.
+ */
+async function detectKind(fs, path) {
+  const st = await fs.stat(path);
+  if (!st) return { kind: "missing" };
+  if (st.type === "file") {
+    const name = baseName(path).toLowerCase();
+    if (isDeniedPath(path)) return { kind: "refused-profile", markers: [name] };
+    if (name === "extensions.json") {
+      const r = parseJsonText(await fs.readText(path));
+      if (r.ok && isFirefoxAddonsDb(r.value)) return { kind: "firefox-db" };
+      return { kind: "unknown" };
+    }
+    if (name === "registry.json") return { kind: "grok-registry-file" };
+    return { kind: "unknown" };
+  }
+  if (isDeniedPath(joinPath(path, "x"))) return { kind: "refused-profile", markers: [baseName(path).toLowerCase() || "private folder"] };
+  const entries = (await fs.list(path)) || [];
+  const names = entries.map((e) => e.name);
+  const markers = detectProfileRoot(names);
+  if (markers.length) return { kind: "refused-profile", markers: markers };
+  const set = new Set(names);
+  if (set.has("registry.json")) return { kind: "grok-plugins" };
+  if (set.has("package.json")) return { kind: "vscode-ext" };
+  if (set.has("manifest.json")) return { kind: "webext" };
+  if (set.has("extensions.json")) {
+    const r = parseJsonText(await fs.readText(joinPath(path, "extensions.json")));
+    if (r.ok && Array.isArray(r.value)) return { kind: "vscode-dir" };
+    if (r.ok && isFirefoxAddonsDb(r.value)) return { kind: "firefox-db-folder" };
+  }
+  const dirs = entries.filter((e) => e.type === "dir");
+  if (dirs.some((d) => isChromiumExtensionId(d.name))) return { kind: "chromium-extensions" };
+  if (dirs.some((d) => isChromiumProfileName(d.name))) return { kind: "refused-profile", markers: ["browser user data folder"] };
+  for (const d of dirs.slice(0, 200)) {
+    const s2 = await fs.stat(joinPath(joinPath(path, d.name), "package.json"));
+    if (s2 && s2.type === "file") return { kind: "vscode-dir" };
+  }
+  return { kind: "unknown" };
+}
+
+async function scanChromiumUserData(fs, root, ctx) {
+  const entries = await fs.list(root);
+  if (!entries) return { items: [], notes: ["missing"], skipped: 0 };
+  const items = [], notes = [];
+  for (const e of entries) {
+    if (e.type !== "dir" || !isChromiumProfileName(e.name)) continue;
+    const ext = joinPath(joinPath(root, e.name), "Extensions");
+    const st = await fs.stat(ext);
+    if (!st || st.type !== "dir") continue;
+    const r = await scanChromiumExtensionsDir(fs, ext, Object.assign({}, ctx, { profile: e.name, relPrefix: e.name + "/Extensions" }));
+    items.push.apply(items, r.items);
+  }
+  return { items, notes, skipped: 0 };
+}
+
+async function scanFirefoxProfiles(fs, root, ctx) {
+  const entries = await fs.list(root);
+  if (!entries) return { items: [], notes: ["missing"], skipped: 0 };
+  const items = [], notes = [];
+  for (const e of entries) {
+    if (e.type !== "dir") continue;
+    const p = joinPath(joinPath(root, e.name), "extensions.json");
+    const st = await fs.stat(p);
+    if (!st || st.type !== "file") continue;
+    const r = parseJsonText(await fs.readText(p));
+    if (!r.ok || !isFirefoxAddonsDb(r.value)) { items.push({ surface: "browser", app: ctx.app, browserFamily: "firefox", profile: e.name, key: "browser:" + ctx.app + ":db:" + e.name, id: "extensions.json", name: "extensions.json", version: "", status: "unreadable", error: "extensions.json: " + (r.error || "unexpected format"), caps: [], location: e.name + "/extensions.json" }); continue; }
+    const fr = parseFirefoxAddonsDb(r.value, { app: ctx.app, profile: e.name, relPrefix: e.name });
+    items.push.apply(items, fr.items);
+    notes.push.apply(notes, fr.notes);
+  }
+  return { items, notes, skipped: 0 };
+}
+
+/** Deep mode: hash every file of an item (in memory) and check advisory markers. */
+async function deepCheck(fs, item, advisories, receipt) {
+  if (!item.dir) return;
+  const tree = await listTree(fs, item.dir, 20000);
+  const lines = [];
+  let hashed = 0, skipped = 0;
+  const related = advisoriesForId(item, advisories).filter((a) => Array.isArray(a.deep) && a.deep.length);
+  const wanted = new Set();
+  for (const a of related) for (const rule of a.deep) wanted.add(String(rule.file));
+  const texts = {};
+  const hashes = {};
+  for (const f of tree.files) {
+    const full = joinPath(item.dir, f.rel);
+    if (isDeniedPath(full)) { skipped++; continue; }
+    let bytes = null;
+    try { bytes = await fs.readBytes(full, f.size); } catch (e) { skipped++; continue; }
+    if (!bytes) { skipped++; continue; }
+    const h = sha256Hex(bytes);
+    hashed++;
+    lines.push(f.rel + ":" + h);
+    if (wanted.has(f.rel) || wanted.has(baseName(f.rel))) {
+      hashes[f.rel] = h;
+      let s = "";
+      for (let i = 0; i < bytes.length; i += 65536) s += String.fromCharCode.apply(null, Array.from(bytes.subarray(i, Math.min(bytes.length, i + 65536))));
+      texts[f.rel] = s;
+    }
+  }
+  lines.sort();
+  item.deep = { bundleDigest: sha256Hex(lines.join("\n")), filesHashed: hashed, filesSkipped: skipped, truncated: tree.truncated, checkedAdvisories: [] };
+  item.deepHits = [];
+  for (const a of related) {
+    let checked = false;
+    for (const rule of a.deep) {
+      const rels = Object.keys(hashes).filter((r) => r === rule.file || (r.indexOf("/") === -1 && baseName(r) === rule.file));
+      if (!rels.length) continue;
+      checked = true;
+      for (const rel of rels) {
+        if (rule.type === "file-sha256" && Array.isArray(rule.sha256) && rule.sha256.map((x) => String(x).toLowerCase()).includes(hashes[rel])) item.deepHits.push({ advisoryId: a.id, via: "file-sha256", file: rel });
+        if (rule.type === "string-in-file" && Array.isArray(rule.strings)) {
+          const found = rule.strings.filter((s) => texts[rel].indexOf(s) !== -1);
+          if (found.length >= (rule.minMatches || rule.strings.length)) item.deepHits.push({ advisoryId: a.id, via: "string-in-file", file: rel });
+        }
+      }
+    }
+    if (checked) item.deep.checkedAdvisories.push(a.id);
+  }
+  if (!item.deepHits.length) delete item.deepHits;
+}
+
+function finishItem(item, target) {
+  const capMap = new Map();
+  for (const c of item.caps || []) if (!capMap.has(c.id) || capMap.get(c.id) < c.tier) capMap.set(c.id, c.tier);
+  item.caps = Array.from(capMap.entries()).map((e) => ({ id: e[0], tier: e[1] })).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  item.optional = uniqSorted(item.optional || []);
+  item.maxTier = item.caps.reduce((m, c) => Math.max(m, c.tier), 0);
+  item.target = target.label;
+  if (!item.appFamily) item.appFamily = appFamilyOf(item.app);
+  return item;
+}
+
+/**
+ * Scan targets. rawFs: {list, stat, readText, readBytes}. targets: [{ path, kind, app, label }]
+ * (kind "auto" detects from names). options: { deep, advisories, receipt }.
+ * Returns { targets: [...], items: [...], receipt }.
+ */
+async function scanTargets(rawFs, targets, options) {
+  const opts = options || {};
+  const receipt = opts.receipt || newReceipt();
+  const fs = guardFs(rawFs, { receipt: receipt, deep: !!opts.deep });
+  const advisories = opts.advisories || [];
+  const outTargets = [];
+  const items = [];
+  for (const t of targets) {
+    const label = t.label || t.app || baseName(t.path) || "folder";
+    const res = { label: label, app: t.app || null, kind: t.kind || "auto", display: t.display || null, status: "ok", count: 0, notes: [] };
+    try {
+      let kind = t.kind || "auto";
+      if (kind === "auto") {
+        const d = await detectKind(fs, t.path);
+        kind = d.kind;
+        res.detected = kind;
+        if (kind === "refused-profile") { res.status = "refused"; res.markers = d.markers; outTargets.push(res); continue; }
+      }
+      let r = { items: [], notes: [] };
+      const app = t.app || null;
+      if (kind === "missing") { res.status = "missing"; outTargets.push(res); continue; }
+      if (kind === "vscode-dir") r = await scanVscodeDir(fs, t.path, { app: app || "VS Code", relPrefix: "" });
+      else if (kind === "vscode-ext") { const it = await parseVscodeExtension(fs, t.path, baseName(t.path) || "extension", { app: app || "VS Code", relPrefix: "" }, null); r = { items: it ? [it] : [], notes: [] }; }
+      else if (kind === "chromium-extensions") r = await scanChromiumExtensionsDir(fs, t.path, { app: app || "Chromium browser", profile: t.profile || null, relPrefix: "" });
+      else if (kind === "chromium-userdata") r = await scanChromiumUserData(fs, t.path, { app: app || "Chrome" });
+      else if (kind === "webext") { const it = await parseWebExtensionDir(fs, t.path, { app: app || "Browser (unpacked)", location: baseName(t.path) || ".", browserFamily: "unpacked" }); r = { items: it ? [it] : [], notes: [] }; }
+      else if (kind === "firefox-profiles") r = await scanFirefoxProfiles(fs, t.path, { app: app || "Firefox" });
+      else if (kind === "firefox-db" || kind === "firefox-db-folder") {
+        const p = kind === "firefox-db" ? t.path : joinPath(t.path, "extensions.json");
+        const pr = parseJsonText(await fs.readText(p));
+        r = pr.ok && isFirefoxAddonsDb(pr.value) ? parseFirefoxAddonsDb(pr.value, { app: app || "Firefox", profile: t.profile || null, relPrefix: "" }) : { items: [], notes: ["unreadable"] };
+      }
+      else if (kind === "grok-plugins") r = await scanGrokPlugins(fs, t.path, { relPrefix: "" });
+      else if (kind === "grok-registry-file") { res.status = "unsupported"; res.notes.push("pick-the-folder"); outTargets.push(res); continue; }
+      else { res.status = "empty"; res.notes.push("nothing-recognised"); outTargets.push(res); continue; }
+      res.kind = kind;
+      res.notes = res.notes.concat(r.notes || []);
+      if ((r.notes || []).includes("missing")) res.status = "missing";
+      for (const it of r.items) {
+        if (fs.deep && it.status === "ok") await deepCheck(fs, it, advisories, receipt);
+        items.push(finishItem(it, res));
+      }
+      res.count = r.items.length;
+      if (res.status === "ok" && !r.items.length) res.status = "empty";
+    } catch (e) {
+      res.status = "error";
+      res.error = e && e.code === "EXTGAUGE_REFUSED" ? "refused" : String((e && e.message) || e).slice(0, 200);
+    }
+    outTargets.push(res);
+  }
+  return { targets: outTargets, items: items, receipt: receipt, deep: !!opts.deep };
+}
+
+// ---- src/core/snapshot.js ----
+// Snapshots (what was installed last time) and the rules that compare two snapshots.
+
+const SNAPSHOT_SCHEMA = "ext-gauge/snapshot@1";
+
+/** Only facts, no file contents, no absolute paths, no user names. */
+function snapshotItem(it) {
+  return {
+    key: it.key,
+    surface: it.surface,
+    app: it.app,
+    profile: it.profile || null,
+    id: it.id,
+    name: it.name,
+    version: it.version,
+    publisher: it.publisher || null,
+    publisherId: it.publisherId || null,
+    publisherDisplay: it.publisherDisplay || null,
+    source: it.source || null,
+    updateHost: it.updateHost || null,
+    sourceHost: it.sourceHost || null,
+    executable: it.executable || null,
+    startsWithEditor: !!it.startsWithEditor,
+    activationAll: Array.isArray(it.activation) && it.activation.includes("*"),
+    repoHost: it.repoHost || null,
+    homepageHost: it.homepageHost || null,
+    enabled: it.enabled === undefined ? null : it.enabled,
+    caps: (it.caps || []).map((c) => c.id + "|" + c.tier),
+    optional: it.optional || [],
+    nativeBinaries: it.nativeBinaries || [],
+    bundleDigest: it.deep ? it.deep.bundleDigest : null,
+    leftover: !!it.leftover,
+    status: it.status
+  };
+}
+
+function makeSnapshot(scan, meta) {
+  const items = scan.items.filter((it) => it.status === "ok").map(snapshotItem).sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  const body = {
+    schema: SNAPSHOT_SCHEMA,
+    tool: meta.tool,
+    createdAt: meta.now,
+    deep: !!scan.deep,
+    targets: scan.targets.map((t) => ({ label: t.label, kind: t.kind, status: t.status, count: t.count })),
+    items: items
+  };
+  return Object.assign({}, body, { sha256: sha256Hex(canonicalJson(body)) });
+}
+
+/** Returns { ok, snapshot } or { ok:false, reason }. Edited snapshots fail their checksum. */
+function readSnapshot(value) {
+  if (!isPlainObject(value) || value.schema !== SNAPSHOT_SCHEMA || !Array.isArray(value.items)) return { ok: false, reason: "not-a-snapshot" };
+  const body = Object.assign({}, value);
+  delete body.sha256;
+  if (value.sha256 !== sha256Hex(canonicalJson(body))) return { ok: false, reason: "checksum" };
+  return { ok: true, snapshot: value };
+}
+
+function capsMap(list) {
+  const m = new Map();
+  for (const s of list || []) { const i = s.lastIndexOf("|"); m.set(s.slice(0, i), Number(s.slice(i + 1))); }
+  return m;
+}
+
+function ev(sev, code, item, vars) { return { severity: sev, code: code, key: item.key, name: item.name, app: item.app, profile: item.profile || null, vars: vars || {} }; }
+
+/**
+ * Compare two snapshots. Severity: critical / high = "notable change" (needs a look);
+ * medium = noted, does not change the result; info = quiet line.
+ */
+function diffSnapshots(oldSnap, newSnap) {
+  const events = [];
+  const oldMap = new Map(oldSnap.items.map((i) => [i.key, i]));
+  const newMap = new Map(newSnap.items.map((i) => [i.key, i]));
+  for (const n of newSnap.items) {
+    const o = oldMap.get(n.key);
+    if (!o) { if (!n.leftover) events.push(ev("info", "added", n, { version: n.version })); continue; }
+    const versionChanged = o.version !== n.version;
+    if (!versionChanged && o.bundleDigest && n.bundleDigest && o.bundleDigest !== n.bundleDigest) events.push(ev("critical", "same-version-different-files", n, { version: n.version }));
+    if (o.executable === "none" && (n.executable === "node" || n.executable === "web")) events.push(ev("critical", "became-executable", n, { kind: n.executable }));
+    if (o.publisherId && n.publisherId && o.publisherId !== n.publisherId) events.push(ev("critical", "publisher-id-changed", n, { from: o.publisherId, to: n.publisherId }));
+    if (o.updateHost !== n.updateHost && (o.updateHost || n.updateHost)) events.push(ev("critical", "update-source-changed", n, { from: o.updateHost || "-", to: n.updateHost || "-" }));
+    else if (o.source !== n.source && o.source && n.source && n.source !== "unknown" && o.source !== "unknown") events.push(ev(n.source === "vsix" || n.source === "self-hosted" || n.source === "not-from-store" || n.source === "other-site" ? "critical" : "medium", "install-source-changed", n, { from: o.source, to: n.source }));
+    if (o.sourceHost !== n.sourceHost && o.sourceHost && n.sourceHost) events.push(ev("high", "download-site-changed", n, { from: o.sourceHost, to: n.sourceHost }));
+    const oc = capsMap(o.caps), nc = capsMap(n.caps);
+    const added = [];
+    for (const entry of nc.entries()) if (!oc.has(entry[0])) added.push({ id: entry[0], tier: entry[1] });
+    const hadAll = oc.has("hosts:all-sites");
+    for (const a of added) {
+      if (a.id === "hosts:all-sites" && !hadAll) { events.push(ev("critical", "now-all-sites", n, { cap: a.id })); continue; }
+      if (a.id.startsWith("ide:native:")) { events.push(ev("high", "new-native-file", n, { cap: a.id })); continue; }
+      if (a.id.startsWith("ide:dep:") || a.id.startsWith("ide:pack:")) { events.push(ev("high", "new-dependency", n, { cap: a.id })); continue; }
+      if (a.id.startsWith("external:")) { events.push(ev("high", "new-cap", n, { cap: a.id })); continue; }
+      if (a.tier >= 3) events.push(ev("high", "new-cap", n, { cap: a.id }));
+      else if (a.tier === 2) events.push(ev("medium", "new-cap", n, { cap: a.id }));
+      else events.push(ev("info", "new-cap", n, { cap: a.id }));
+    }
+    const removed = Array.from(oc.keys()).filter((k) => !nc.has(k));
+    if (!o.activationAll && n.activationAll) events.push(ev("medium", "starts-always", n, {}));
+    else if (!o.startsWithEditor && n.startsWithEditor) events.push(ev("medium", "starts-with-editor", n, {}));
+    if (o.repoHost && n.repoHost && o.repoHost !== n.repoHost) events.push(ev("medium", "repo-host-changed", n, { from: o.repoHost, to: n.repoHost }));
+    if (o.homepageHost && n.homepageHost && o.homepageHost !== n.homepageHost) events.push(ev("medium", "homepage-changed", n, { from: o.homepageHost, to: n.homepageHost }));
+    if (o.publisherDisplay && n.publisherDisplay && o.publisherDisplay !== n.publisherDisplay) events.push(ev("medium", "publisher-name-changed", n, { from: o.publisherDisplay, to: n.publisherDisplay }));
+    if (o.name !== n.name && o.surface === "browser") events.push(ev("medium", "renamed", n, { from: o.name, to: n.name }));
+    if (o.enabled !== n.enabled && o.enabled !== null && n.enabled !== null) events.push(ev("info", n.enabled ? "enabled" : "disabled", n, {}));
+    if (versionChanged) {
+      const serious = events.some((e) => e.key === n.key && (e.severity === "critical" || e.severity === "high" || e.severity === "medium"));
+      const direction = compareVersions(n.version, o.version) < 0 ? "downgraded" : "updated";
+      events.push(ev("info", serious ? direction : direction + "-nothing-new", n, { from: o.version, to: n.version, removed: removed.length }));
+    }
+  }
+  for (const o of oldSnap.items) if (!newMap.has(o.key) && !o.leftover) events.push(ev("info", "removed", o, { version: o.version }));
+  const order = { critical: 0, high: 1, medium: 2, info: 3 };
+  events.sort((a, b) => order[a.severity] - order[b.severity] || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0) || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0));
+  return { events: events, comparedTo: { createdAt: oldSnap.createdAt, sha256: oldSnap.sha256, deep: !!oldSnap.deep }, deepBoth: !!(oldSnap.deep && newSnap.deep) };
+}
+
+// ---- src/core/report.js ----
+// Turns a scan (+ optional snapshot diff and infection-trace check) into a language-neutral report.
+
+const REPORT_SCHEMA = "ext-gauge/report@1";
+const BUCKETS = ["known", "notable", "broad", "normal", "unreadable"];
+
+/** Published infection files for this computer, as paths to check for existence only. */
+function iocCandidates(advisories, platform, home, env) {
+  const out = [];
+  for (const a of advisories) for (const art of a.artifacts || []) {
+    if (Array.isArray(art.os) && !art.os.includes(platform)) continue;
+    const p = expandArtifactPath(art.path, platform, home, env);
+    if (!p) continue;
+    out.push({ advisoryId: a.id, path: p, display: art.path, strength: art.strength === "weak" ? "weak" : "strong", note: art.note || null });
+  }
+  return out;
+}
+
+function cleanItem(it) {
+  const o = {};
+  for (const k of Object.keys(it)) if (k !== "dir" && k !== "target" && it[k] !== undefined) o[k] = it[k];
+  return o;
+}
+
+function byName(a, b) {
+  const x = (a.surface + "|" + a.app + "|" + String(a.name).toLowerCase() + "|" + a.key);
+  const y = (b.surface + "|" + b.app + "|" + String(b.name).toLowerCase() + "|" + b.key);
+  return x < y ? -1 : x > y ? 1 : 0;
+}
+
+/**
+ * options: { advisories, advisoryDate, userAdvisoryFiles, diff, iocs: {checked, found} | null, now, tool, sample }
+ */
+function buildReport(scan, options) {
+  const o = options || {};
+  const advisories = o.advisories || [];
+  const advById = new Map(advisories.map((a) => [a.id, a]));
+  const diff = o.diff || null;
+  const evByKey = new Map();
+  if (diff) for (const e of diff.events) { if (!evByKey.has(e.key)) evByKey.set(e.key, []); evByKey.get(e.key).push(e); }
+  const usedAdv = new Set();
+  const items = scan.items.map((raw) => {
+    const it = cleanItem(raw);
+    it.matches = it.status === "ok" ? matchItem(raw, advisories) : [];
+    for (const m of it.matches) usedAdv.add(m.advisoryId);
+    it.events = evByKey.get(it.key) || [];
+    let bucket = "normal";
+    if (it.matches.some((m) => m.level === "known")) bucket = "known";
+    else if (it.status !== "ok") bucket = "unreadable";
+    else if (it.matches.some((m) => m.level === "lookalike") || it.events.some((e) => e.severity === "critical" || e.severity === "high")) bucket = "notable";
+    else if ((it.maxTier || 0) >= 3 && !it.leftover) bucket = "broad";
+    it.bucket = bucket;
+    return it;
+  }).sort(byName);
+  const counts = { total: items.length };
+  for (const b of BUCKETS) counts[b] = items.filter((i) => i.bucket === b).length;
+  const iocs = o.iocs || null;
+  const strongIoc = !!(iocs && iocs.found.some((f) => f.strength === "strong"));
+  if (iocs) for (const f of iocs.found) usedAdv.add(f.advisoryId);
+  const badTarget = scan.targets.some((t) => t.status === "error" || t.status === "refused" || t.status === "unsupported");
+  let verdict = "PASS";
+  if (counts.known || strongIoc) verdict = "FAIL";
+  else if (counts.notable) verdict = "WARN";
+  else if (!items.length || counts.unreadable || badTarget) verdict = "INCONCLUSIVE";
+  const exitCode = { PASS: 0, FAIL: 1, INCONCLUSIVE: 2, WARN: 3 }[verdict];
+  const now = o.now || new Date().toISOString();
+  const advDate = o.advisoryDate || null;
+  const age = advDate ? Math.max(0, Math.floor((Date.parse(now) - Date.parse(advDate + "T00:00:00Z")) / 86400000)) : null;
+  return {
+    schema: REPORT_SCHEMA,
+    tool: o.tool || { name: "ext-gauge", version: "0" },
+    generatedAt: now,
+    sample: !!o.sample,
+    deep: !!scan.deep,
+    verdict: verdict,
+    exitCode: exitCode,
+    counts: counts,
+    targets: scan.targets.map((t) => ({ label: t.label, app: t.app, kind: t.kind, display: t.display || null, status: t.status, count: t.count, markers: t.markers || undefined, error: t.error || undefined })),
+    items: items,
+    changes: diff ? { comparedTo: diff.comparedTo, deepBoth: diff.deepBoth, events: diff.events } : null,
+    iocs: iocs,
+    receipt: scan.receipt,
+    advisoryTable: { date: advDate, ageDays: age, count: advisories.length, userFiles: o.userAdvisoryFiles || [] },
+    advisories: Array.from(usedAdv).sort().map((id) => advById.get(id)).filter(Boolean)
+  };
+}
+
+// ---- src/core/i18n.js ----
+// Every user-facing sentence, in English and Japanese. A test checks both languages have the same keys.
+
+const DISCLAIMER = {
+  en: "ext-gauge is provided \"as is\", without warranty of any kind. It only reads extension manifests, file names and (in Deep mode) file fingerprints on your own computer. It cannot prove that an extension is clean or safe, and it does not replace antivirus software or store review. It cannot see, for example, that a browser extension was sold to a new owner in its store. The list of known-malicious items is a hand-made, dated record, not live threat intelligence, and extension formats, apps and security rules change. The author accepts no liability for any damage, data loss, leaked API keys or other secrets, or any resulting claims.",
+  ja: "ext-gauge は現状のまま（as is）無保証で提供します。手元のパソコンで、拡張機能の設定ファイル・ファイル名・（Deepモードでは）ファイルの指紋（ハッシュ）を読むだけです。拡張機能が安全であること、悪性でないことは証明できず、ウイルス対策ソフトやストアの審査の代わりにもなりません。たとえば、ブラウザ拡張機能がストア上で別の持ち主に売られたことは、パソコンの中からは分かりません。「既知の悪性」の一覧は手作業で作った日付付きの記録で、リアルタイムの脅威情報ではありません。拡張機能の形式、アプリ、セキュリティのルールは変わります。本ツールの利用による損害、データの消失、APIキーなど秘密情報の漏えい、それらに起因する請求について、作者は一切責任を負いません。"
+};
+
+const STRINGS = {
+  en: {
+    "advtable.stale": "This list is over 90 days old: download the latest ext-gauge for newer entries.",
+    "cli.notFound": "({n} usual places are not on this computer. --list-locations shows them.)",
+    "targets.title": "Where ext-gauge looked",
+    "ioc.cliOnly": "Only the command-line version can check for infection files (the web page cannot look at other folders).",
+    "caps.title": "What it can do",
+    "todo.title": "What to do",
+    "tool.tagline": "See what your editor and browser extensions can do, and what changed since last time. Everything stays on your computer.",
+    "verdict.PASS": "No known-malicious extension found. This is not a guarantee of safety.",
+    "verdict.FAIL": "Something matches a published attack. Read the steps below now.",
+    "verdict.WARN": "Something changed since your snapshot and is worth a look.",
+    "verdict.INCONCLUSIVE": "The check could not finish or found nothing to check. This is not a pass.",
+    "verdict.label.PASS": "PASS", "verdict.label.FAIL": "KNOWN MALICIOUS", "verdict.label.WARN": "CHANGES TO REVIEW", "verdict.label.INCONCLUSIVE": "INCONCLUSIVE",
+    "bucket.known": "Known malicious", "bucket.notable": "Notable change since snapshot", "bucket.broad": "Broad permissions (for your information)", "bucket.normal": "Normal", "bucket.unreadable": "Could not be read",
+    "bucket.known.help": "Exactly matches a published attack (name and version, or file fingerprint).",
+    "bucket.notable.help": "Changed in a way that deserves a look, or looks like a published attack but outside its scope.",
+    "bucket.broad.help": "Can do a lot. Normal for ad blockers, password managers and similar tools. Not a warning.",
+    "bucket.normal.help": "Nothing special to report.",
+    "bucket.unreadable.help": "Its settings file is damaged or unreadable, so nothing can be said about it.",
+    "counts": "{total} checked: {known} known malicious, {notable} notable changes, {broad} broad permissions, {normal} normal, {unreadable} unreadable.",
+    "ide.exec.node": "Runs program code on your computer with your own user rights. Editor extensions have no permission system, so it can read your files and use the network.",
+    "ide.exec.web": "Runs only in a restricted web worker.",
+    "ide.exec.none": "No program code of its own (theme, snippets or language support).",
+    "ide.startup": "Starts when the editor starts.",
+    "ide.leftover": "Leftover folder of a replaced or removed version (still on disk).",
+    "ide.notInIndex": "This folder is not in the editor's list of installed extensions.",
+    "ide.restricted.false": "Says it does not run in Restricted Mode (untrusted folders).",
+    "src.marketplace": "Installed from the marketplace.", "src.vsix": "Installed from a file, not a marketplace.",
+    "src.chrome-web-store": "From the Chrome Web Store.", "src.edge-add-ons": "From Microsoft Edge Add-ons.", "src.amo": "From addons.mozilla.org.",
+    "src.other-site": "Downloaded from {host}, not from addons.mozilla.org.", "src.local": "Installed from a folder on this computer.",
+    "src.git.pinned": "Installed from {host}, pinned to one exact version (commit).", "src.git.unpinned": "Installed from {host}; not pinned to a commit, so it can change when it updates.",
+    "firefox.disabled": "Turned off in Firefox.",
+    "datacollection.none": "Declares that it collects no data.", "datacollection.some": "Declares that it collects: {list}.",
+    "grok.enabledUnknown": "Whether it is turned on is not shown (Grok Build's config.toml is never opened).",
+    "optional": "May ask later for: {list}.",
+    "more": "…and {n} more (see details).",
+    "todo.known": "Do this now:",
+    "todo.notable": "Open the extension's page in its store or marketplace and check what changed. If you do not recognise it or do not need it, remove it.",
+    "todo.broad": "Fine for tools you trust and use. If you no longer use it, remove it.",
+    "todo.unreadable": "Open the app's extension page and check that this extension still works; reinstall or remove it if not.",
+    "adv.known": "Matches {id}: {title}",
+    "adv.lookalike": "Same name and version as {id} ({title}), but outside the published scope. Most likely the genuine build.",
+    "adv.cleared": "Same name and version as {id}; the Deep check found none of the published markers.",
+    "adv.lookalike.todo": "Run the Deep check (--deep, or tick “Deep check”) to compare the published file fingerprint.",
+    "adv.via.id-version": "matched by name and version", "adv.via.id-list": "matched by name (your list)", "adv.via.file-sha256": "matched by file fingerprint", "adv.via.string-in-file": "matched by published markers in the code",
+    "ev.added": "Newly installed ({version}).", "ev.removed": "Removed since the snapshot.",
+    "ev.same-version-different-files": "Its files changed but the version number ({version}) did not. Real updates change the version. Look at this one first.",
+    "ev.became-executable": "Used to contain no program code; now it runs code.",
+    "ev.publisher-id-changed": "The publisher account changed.",
+    "ev.update-source-changed": "Its update address changed: {from} → {to}.",
+    "ev.install-source-changed": "Where it was installed from changed: {from} → {to}.",
+    "ev.download-site-changed": "Download site changed: {from} → {to}.",
+    "ev.now-all-sites": "Can now read and change every website (before: only some sites).",
+    "ev.new-native-file": "New native program file: {capText}",
+    "ev.new-dependency": "New: {capText}",
+    "ev.new-cap": "New ability: {capText}",
+    "ev.starts-always": "Now starts as soon as the editor starts, for everything.",
+    "ev.starts-with-editor": "Now starts when the editor starts.",
+    "ev.repo-host-changed": "Its source-code address moved: {from} → {to}.",
+    "ev.homepage-changed": "Its home page moved: {from} → {to}.",
+    "ev.publisher-name-changed": "Publisher name changed: {from} → {to}.",
+    "ev.renamed": "Renamed: “{from}” → “{to}”.",
+    "ev.enabled": "Turned on.", "ev.disabled": "Turned off.",
+    "ev.updated": "Updated {from} → {to}.", "ev.updated-nothing-new": "Updated {from} → {to}. Nothing new it can do.",
+    "ev.downgraded": "Went back from {from} to {to}.", "ev.downgraded-nothing-new": "Went back from {from} to {to}. Nothing new it can do.",
+    "sev.critical": "important", "sev.high": "review", "sev.medium": "note", "sev.info": "info",
+    "changes.title": "Changes since the snapshot of {date}",
+    "changes.none": "No snapshot to compare with yet. Save one now; next time you will see what changed.",
+    "changes.nothing": "Nothing changed since the snapshot.",
+    "changes.quiet": "{n} quiet change(s): updates with nothing new, additions and removals.",
+    "changes.deepNote": "File fingerprints are compared only when both snapshots used the Deep check.",
+    "target.ok": "{n} found", "target.empty": "nothing found", "target.missing": "not on this computer", "target.refused": "refused: looks like a whole profile or private folder ({markers}); nothing was read", "target.error": "could not be read ({error})", "target.unsupported": "choose the folder, not this file",
+    "receipt.title": "What was opened",
+    "receipt.line": "Files opened: {n} ({kinds}). Folders listed by name: {folders}. Program files fingerprinted in Deep mode: {deep}. Files ext-gauge refused to open: {refused}. Nothing else was opened.",
+    "receipt.none": "none",
+    "ioc.title": "Known infection traces (file names only, contents never opened)",
+    "ioc.found": "Found: {path} ({id}).", "ioc.weak": "Found {path}: this alone means nothing ({note}).", "ioc.clean": "Checked {n} published file locations: none found.", "ioc.notRun": "Not checked. Add --check-iocs to look for the published infection files (names only).",
+    "advtable": "Known-malicious list: {count} entries, as of {date} ({age} days old). Hand-made from the sources shown. Not live threat intelligence. No match does not mean safe.",
+    "advtable.user": "Plus your own list: {files}.",
+    "notvisible.title": "What this check cannot see",
+    "notvisible.owner": "Who owns a browser extension's store listing today. An extension sold to a new owner looks the same on disk.",
+    "notvisible.chromeEnabled": "Whether a Chrome, Edge or Brave extension is turned on (that is stored in the Preferences file, which ext-gauge never opens).",
+    "notvisible.grokEnabled": "Whether a Grok Build plugin is turned on (config.toml is never opened).",
+    "notvisible.runtime": "Code an extension downloads while it runs, and new malicious code behind a normal-looking settings file.",
+    "notvisible.takedown": "Marketplace removals after the list date above.",
+    "report.title": "ext-gauge report",
+    "report.generated": "Created {time} · ext-gauge {version} · {mode}",
+    "mode.quick": "Quick check", "mode.deep": "Deep check",
+    "report.details": "Details", "report.sources": "Sources", "report.where": "Where", "report.version": "Version", "report.id": "ID",
+    "disclaimer.title": "Disclaimer",
+    "ui.trust": "This page makes no network requests. Nothing you choose leaves your computer.",
+    "ui.verify": "How to check: press F12, open the Network tab, then use the page. Nothing should appear.",
+    "ui.trySample": "▶ Try sample", "ui.checkMine": "Check my computer",
+    "ui.sampleNote": "The sample is made-up data built into this page. It shows every kind of result, including a before/after comparison.",
+    "ui.sampleBanner": "Showing the built-in sample (made-up data).",
+    "ui.step1": "1. Find the folder", "ui.os": "Your system", "ui.copy": "Copy", "ui.copied": "Copied",
+    "ui.hidden.win32": "Tip: paste the path into the address bar of the folder window. %LOCALAPPDATA% and %APPDATA% work there.",
+    "ui.hidden.darwin": "Tip: in the folder window press ⌘⇧G and paste the path. ⌘⇧. shows hidden folders such as .vscode.",
+    "ui.hidden.linux": "Tip: press Ctrl+L and paste the path, or Ctrl+H to show hidden folders such as .vscode.",
+    "ui.profileHint": "<Profile> is usually “Default” (other profiles: “Profile 1”, “Profile 2”…).",
+    "ui.step2": "2. Choose it here", "ui.pickFolder": "Choose a folder", "ui.pickFile": "Choose a file",
+    "ui.pickFileHelp": "Firefox extensions.json, a saved snapshot, or an advisory list (.json).",
+    "ui.drop": "…or drop a folder or a file here",
+    "ui.uploadNote": "Your browser may say it will “upload” files. That only lets this page read them. Nothing is sent anywhere.",
+    "ui.deep": "Deep check (slower): also fingerprint every file of each extension",
+    "ui.clear": "Start over",
+    "ui.refused": "This looks like a whole browser profile, home folder or key folder ({markers}). Nothing was read. Choose only its Extensions folder (Firefox: the extensions.json file).",
+    "ui.unknownPick": "Nothing ext-gauge can read was found in “{name}”.",
+    "ui.working": "Checking…",
+    "ui.results": "Results",
+    "ui.saveSnapshot": "Save snapshot", "ui.compare": "Compare with a saved snapshot", "ui.saveReport": "Save report (HTML)", "ui.saveJson": "Save report (JSON)",
+    "ui.snapshotLoaded": "Compared with the snapshot from {date}.",
+    "ui.snapshotBad": "That file is not an ext-gauge snapshot, or it was edited after saving.",
+    "ui.advLoaded": "Extra advisory list loaded: {n} entries from {file}.",
+    "ui.advBad": "That advisory file could not be used: {error}",
+    "ui.added": "Added: {label}",
+    "ui.nothingYet": "Choose a folder or try the sample.",
+    "cli.lang": "Language / 言語: 1) English  2) 日本語",
+    "cli.found": "Found on this computer:",
+    "cli.foundNone": "No extension folders were found in the usual places. You can still check a folder by dragging it into this window.",
+    "cli.which": "Check all of them? (Enter = yes, n = choose)",
+    "cli.pick": "Number to check (comma separated), or drag a folder here:",
+    "cli.addDir": "Add another folder? Drag it here, or press Enter to continue:",
+    "cli.deep": "Deep check: also fingerprint every file (slower). Use it? (y/N)",
+    "cli.iocs": "Also look for the published infection files on this computer (file names only)? (y/N)",
+    "cli.snapshot": "Save a snapshot so that next time you can see what changed? (Y/n)",
+    "cli.snapshotSaved": "Snapshot saved: {file}",
+    "cli.snapshotCompared": "Compared with your snapshot of {date}.",
+    "cli.reportAsk": "Save an HTML report? Enter = yes ({dir}), n = no:",
+    "cli.reportSaved": "Report saved: {file}",
+    "cli.bye": "Done. Run it again after your apps update to see what changed.",
+    "cli.cancelled": "Cancelled.",
+    "cli.listTitle": "Places ext-gauge looks (nothing is opened by this command):"
+  },
+  ja: {
+    "advtable.stale": "この一覧は90日以上前のものです。新しい情報は最新の ext-gauge をダウンロードしてください。",
+    "cli.notFound": "（いつもの場所のうち {n} か所はこのパソコンにありません。--list-locations で一覧を表示します。）",
+    "targets.title": "ext-gauge が見た場所",
+    "ioc.cliOnly": "感染ファイルの確認はコマンド版だけでできます（Web ページはほかのフォルダを見られないため）。",
+    "caps.title": "できること",
+    "todo.title": "すること",
+    "tool.tagline": "エディタとブラウザの拡張機能が何をできるのか、前回から何が変わったのかを表示します。すべて手元のパソコンの中で完結します。",
+    "verdict.PASS": "既知の悪性の拡張機能は見つかりませんでした。ただし安全の保証ではありません。",
+    "verdict.FAIL": "公開された攻撃と一致するものがあります。下の手順を今すぐ確認してください。",
+    "verdict.WARN": "前回のスナップショットから、確認したほうがよい変化があります。",
+    "verdict.INCONCLUSIVE": "最後まで調べられなかったか、調べる対象が見つかりませんでした。合格ではありません。",
+    "verdict.label.PASS": "問題なし（既知の悪性なし）", "verdict.label.FAIL": "既知の悪性あり", "verdict.label.WARN": "要確認の変化あり", "verdict.label.INCONCLUSIVE": "判定できず",
+    "bucket.known": "既知の悪性", "bucket.notable": "スナップショットからの要確認の変化", "bucket.broad": "強い権限（参考情報）", "bucket.normal": "通常", "bucket.unreadable": "読み取れませんでした",
+    "bucket.known.help": "公開された攻撃と完全に一致します（名前とバージョン、またはファイルの指紋）。",
+    "bucket.notable.help": "確認したほうがよい変わり方をしたもの、または公開された攻撃に似ているが対象範囲の外にあるものです。",
+    "bucket.broad.help": "できることが多い拡張機能です。広告ブロッカーやパスワード管理ツールでは普通のことで、警告ではありません。",
+    "bucket.normal.help": "特に伝えることはありません。",
+    "bucket.unreadable.help": "設定ファイルが壊れているか読めないため、何も判断できません。",
+    "counts": "{total} 件を確認：既知の悪性 {known}、要確認の変化 {notable}、強い権限 {broad}、通常 {normal}、読み取れず {unreadable}。",
+    "ide.exec.node": "あなたのユーザー権限で、パソコン上でプログラムを動かします。エディタの拡張機能には権限の仕組みがないため、ファイルの読み取りや通信ができます。",
+    "ide.exec.web": "制限された Web ワーカーの中だけで動きます。",
+    "ide.exec.none": "自分のプログラムを持ちません（テーマ、スニペット、言語サポートなど）。",
+    "ide.startup": "エディタの起動時に動き始めます。",
+    "ide.leftover": "更新・削除された古いバージョンのフォルダが残っています。",
+    "ide.notInIndex": "このフォルダは、エディタのインストール済み一覧に載っていません。",
+    "ide.restricted.false": "制限モード（信頼していないフォルダ）では動かないと宣言しています。",
+    "src.marketplace": "マーケットプレイスから入れられました。", "src.vsix": "マーケットプレイスではなく、ファイルから入れられました。",
+    "src.chrome-web-store": "Chrome ウェブストアから入れられました。", "src.edge-add-ons": "Microsoft Edge アドオンから入れられました。", "src.amo": "addons.mozilla.org から入れられました。",
+    "src.other-site": "addons.mozilla.org ではなく {host} からダウンロードされました。", "src.local": "このパソコン上のフォルダから入れられました。",
+    "src.git.pinned": "{host} から、特定のバージョン（コミット）に固定して入れられました。", "src.git.unpinned": "{host} から入れられました。コミットに固定されていないため、更新で中身が変わることがあります。",
+    "firefox.disabled": "Firefox で無効になっています。",
+    "datacollection.none": "データを集めないと宣言しています。", "datacollection.some": "集めるデータとして次を宣言しています：{list}",
+    "grok.enabledUnknown": "有効かどうかは表示しません（Grok Build の config.toml は開かないため）。",
+    "optional": "あとで次の許可を求める場合があります：{list}",
+    "more": "…ほか {n} 件（詳細を参照）。",
+    "todo.known": "今すぐ行うこと：",
+    "todo.notable": "ストアやマーケットプレイスでこの拡張機能のページを開き、変わった内容を確認してください。心当たりがない、または不要なら削除してください。",
+    "todo.broad": "信頼して使っているツールなら問題ありません。もう使っていなければ削除してください。",
+    "todo.unreadable": "アプリの拡張機能の画面で、この拡張機能が動いているか確認してください。動いていなければ入れ直すか削除してください。",
+    "adv.known": "{id} と一致：{title}",
+    "adv.lookalike": "{id}（{title}）と名前とバージョンが同じですが、公表された対象範囲の外です。多くの場合は正規版です。",
+    "adv.cleared": "{id} と名前とバージョンが同じですが、Deep チェックでは公表された目印が見つかりませんでした。",
+    "adv.lookalike.todo": "Deep チェック（--deep、または「Deep チェック」にチェック）で、公表されたファイルの指紋と比べてください。",
+    "adv.via.id-version": "名前とバージョンで一致", "adv.via.id-list": "名前で一致（指定された一覧）", "adv.via.file-sha256": "ファイルの指紋で一致", "adv.via.string-in-file": "コード内の公表された目印で一致",
+    "ev.added": "新しく入りました（{version}）。", "ev.removed": "スナップショットのあとに削除されました。",
+    "ev.same-version-different-files": "バージョン番号（{version}）は同じなのに、ファイルが変わっています。正規の更新ならバージョンが変わります。まずこれを確認してください。",
+    "ev.became-executable": "以前はプログラムを含まなかったのに、プログラムを動かすようになりました。",
+    "ev.publisher-id-changed": "公開者のアカウントが変わりました。",
+    "ev.update-source-changed": "更新の取得先が変わりました：{from} → {to}",
+    "ev.install-source-changed": "インストール元が変わりました：{from} → {to}",
+    "ev.download-site-changed": "ダウンロード元が変わりました：{from} → {to}",
+    "ev.now-all-sites": "すべての Web サイトを読み書きできるようになりました（以前は一部のサイトだけ）。",
+    "ev.new-native-file": "新しいネイティブのプログラムファイル：{capText}",
+    "ev.new-dependency": "新規：{capText}",
+    "ev.new-cap": "新しくできるようになったこと：{capText}",
+    "ev.starts-always": "エディタの起動直後から、常に動くようになりました。",
+    "ev.starts-with-editor": "エディタの起動時に動き始めるようになりました。",
+    "ev.repo-host-changed": "ソースコードの場所が変わりました：{from} → {to}",
+    "ev.homepage-changed": "ホームページが変わりました：{from} → {to}",
+    "ev.publisher-name-changed": "公開者名が変わりました：{from} → {to}",
+    "ev.renamed": "名前が変わりました：「{from}」→「{to}」",
+    "ev.enabled": "有効になりました。", "ev.disabled": "無効になりました。",
+    "ev.updated": "{from} → {to} に更新されました。", "ev.updated-nothing-new": "{from} → {to} に更新されました。新しくできるようになったことはありません。",
+    "ev.downgraded": "{from} から {to} に戻りました。", "ev.downgraded-nothing-new": "{from} から {to} に戻りました。新しくできるようになったことはありません。",
+    "sev.critical": "重要", "sev.high": "要確認", "sev.medium": "メモ", "sev.info": "情報",
+    "changes.title": "{date} のスナップショットからの変化",
+    "changes.none": "比べるスナップショットがまだありません。今保存しておくと、次回は何が変わったかが分かります。",
+    "changes.nothing": "スナップショットから変化はありません。",
+    "changes.quiet": "目立たない変化 {n} 件（新しい能力のない更新、追加、削除）。",
+    "changes.deepNote": "ファイルの指紋は、両方のスナップショットで Deep チェックを使ったときだけ比べます。",
+    "target.ok": "{n} 件", "target.empty": "見つかりませんでした", "target.missing": "このパソコンにはありません", "target.refused": "拒否：プロファイル全体か個人用フォルダのようです（{markers}）。何も読んでいません", "target.error": "読み取れませんでした（{error}）", "target.unsupported": "このファイルではなく、フォルダを選んでください",
+    "receipt.title": "開いたもの",
+    "receipt.line": "開いたファイル：{n} 件（{kinds}）。名前だけ見たフォルダ：{folders} 件。Deep モードで指紋を取ったプログラムファイル：{deep} 件。開くのを拒否したファイル：{refused} 件。それ以外は開いていません。",
+    "receipt.none": "なし",
+    "ioc.title": "既知の感染の痕跡（ファイル名だけを確認し、中身は開きません）",
+    "ioc.found": "見つかりました：{path}（{id}）", "ioc.weak": "{path} がありますが、これだけでは何も意味しません（{note}）。", "ioc.clean": "公表された {n} か所を確認しました。見つかりませんでした。", "ioc.notRun": "未確認です。--check-iocs を付けると、公表された感染ファイルの有無を（名前だけ）確認します。",
+    "advtable": "既知の悪性の一覧：{count} 件、{date} 時点（{age} 日前）。示した出典から手作業で作成。リアルタイムの脅威情報ではありません。一致しないことは安全を意味しません。",
+    "advtable.user": "あなたが追加した一覧：{files}",
+    "notvisible.title": "このチェックでは分からないこと",
+    "notvisible.owner": "ブラウザ拡張機能のストア上の今の持ち主。別の持ち主に売られても、パソコンの中では同じに見えます。",
+    "notvisible.chromeEnabled": "Chrome・Edge・Brave の拡張機能が有効かどうか（Preferences ファイルにあり、ext-gauge はこれを開きません）。",
+    "notvisible.grokEnabled": "Grok Build のプラグインが有効かどうか（config.toml を開かないため）。",
+    "notvisible.runtime": "動作中にダウンロードされるコードや、普通に見える設定ファイルの裏にある新しい悪性コード。",
+    "notvisible.takedown": "上の一覧の日付より後にマーケットプレイスで削除されたもの。",
+    "report.title": "ext-gauge レポート",
+    "report.generated": "{time} 作成 · ext-gauge {version} · {mode}",
+    "mode.quick": "クイックチェック", "mode.deep": "Deep チェック",
+    "report.details": "詳細", "report.sources": "出典", "report.where": "場所", "report.version": "バージョン", "report.id": "ID",
+    "disclaimer.title": "免責事項",
+    "ui.trust": "このページは通信をしません。選んだファイルがパソコンの外に出ることはありません。",
+    "ui.verify": "確かめ方：F12 キーを押して「ネットワーク」タブを開き、このページを操作してください。何も表示されなければ通信していません。",
+    "ui.trySample": "▶ サンプルを試す", "ui.checkMine": "自分のパソコンを調べる",
+    "ui.sampleNote": "サンプルはこのページに入っている架空のデータです。前回との比較も含め、すべての種類の結果を表示します。",
+    "ui.sampleBanner": "内蔵サンプル（架空のデータ）を表示しています。",
+    "ui.step1": "1. フォルダの場所を確認", "ui.os": "お使いのシステム", "ui.copy": "コピー", "ui.copied": "コピーしました",
+    "ui.hidden.win32": "ヒント：フォルダ選択画面のアドレス欄にパスを貼り付けてください。%LOCALAPPDATA% や %APPDATA% もそのまま使えます。",
+    "ui.hidden.darwin": "ヒント：フォルダ選択画面で ⌘⇧G を押してパスを貼り付けます。⌘⇧. で .vscode などの隠しフォルダが表示されます。",
+    "ui.hidden.linux": "ヒント：Ctrl+L でパスを貼り付けるか、Ctrl+H で .vscode などの隠しフォルダを表示します。",
+    "ui.profileHint": "<Profile> は多くの場合「Default」です（ほかのプロファイルは「Profile 1」「Profile 2」…）。",
+    "ui.step2": "2. ここで選ぶ", "ui.pickFolder": "フォルダを選ぶ", "ui.pickFile": "ファイルを選ぶ",
+    "ui.pickFileHelp": "Firefox の extensions.json、保存したスナップショット、またはアドバイザリ一覧（.json）。",
+    "ui.drop": "…またはフォルダやファイルをここにドロップ",
+    "ui.uploadNote": "ブラウザが「アップロード」と表示することがありますが、このページが読めるようになるだけです。どこにも送信されません。",
+    "ui.deep": "Deep チェック（時間がかかります）：各拡張機能のすべてのファイルの指紋も取る",
+    "ui.clear": "最初からやり直す",
+    "ui.refused": "ブラウザのプロファイル全体、ホームフォルダ、または鍵のフォルダのようです（{markers}）。何も読んでいません。Extensions フォルダだけ（Firefox は extensions.json ファイル）を選び直してください。",
+    "ui.unknownPick": "「{name}」には ext-gauge が読めるものが見つかりませんでした。",
+    "ui.working": "確認しています…",
+    "ui.results": "結果",
+    "ui.saveSnapshot": "スナップショットを保存", "ui.compare": "保存したスナップショットと比べる", "ui.saveReport": "レポートを保存（HTML）", "ui.saveJson": "レポートを保存（JSON）",
+    "ui.snapshotLoaded": "{date} のスナップショットと比べました。",
+    "ui.snapshotBad": "ext-gauge のスナップショットではないか、保存後に編集されたファイルです。",
+    "ui.advLoaded": "追加のアドバイザリ一覧を読み込みました：{file} から {n} 件。",
+    "ui.advBad": "このアドバイザリファイルは使えません：{error}",
+    "ui.added": "追加しました：{label}",
+    "ui.nothingYet": "フォルダを選ぶか、サンプルを試してください。",
+    "cli.lang": "Language / 言語: 1) English  2) 日本語",
+    "cli.found": "このパソコンで見つかったもの：",
+    "cli.foundNone": "いつもの場所には拡張機能のフォルダが見つかりませんでした。フォルダをこの画面にドラッグすれば、そのフォルダを調べられます。",
+    "cli.which": "全部調べますか？（Enter = はい、n = 選ぶ）",
+    "cli.pick": "調べる番号（カンマ区切り）、またはフォルダをここにドラッグ：",
+    "cli.addDir": "ほかのフォルダも調べますか？ここにドラッグするか、Enter で次へ：",
+    "cli.deep": "Deep チェック：すべてのファイルの指紋も取ります（時間がかかります）。使いますか？（y/N）",
+    "cli.iocs": "公表された感染ファイルがこのパソコンにないかも確認しますか？（ファイル名だけ）（y/N）",
+    "cli.snapshot": "次回、何が変わったか分かるようにスナップショットを保存しますか？（Y/n）",
+    "cli.snapshotSaved": "スナップショットを保存しました：{file}",
+    "cli.snapshotCompared": "{date} のスナップショットと比べました。",
+    "cli.reportAsk": "HTML レポートを保存しますか？ Enter = はい（{dir}）、n = いいえ：",
+    "cli.reportSaved": "レポートを保存しました：{file}",
+    "cli.bye": "完了です。アプリが更新されたあとにもう一度実行すると、何が変わったかが分かります。",
+    "cli.cancelled": "中止しました。",
+    "cli.listTitle": "ext-gauge が調べる場所（このコマンドでは何も開きません）："
+  }
+};
+
+function t(lang, key, vars) {
+  const table = STRINGS[lang] || STRINGS.en;
+  let s = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : (Object.prototype.hasOwnProperty.call(STRINGS.en, key) ? STRINGS.en[key] : key);
+  if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined && vars[k] !== null ? String(vars[k]) : m; });
+  return s;
+}
+
+// ---- src/core/view.js ----
+// Report -> plain strings in one language. The text report, the HTML report and the web app all draw this same view.
+
+const ORDER = ["known", "notable", "broad", "unreadable", "normal"];
+const ICON = { known: "✖", notable: "!", broad: "◆", unreadable: "?", normal: "✓" };
+
+function fmtTime(iso) {
+  const s = String(iso || "");
+  const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})/.exec(s);
+  return m ? m[1] + " " + m[2] + " UTC" : s;
+}
+
+function capText(id, lang) { const c = capInfo(id); return lang === "ja" ? c.ja : c.en; }
+
+function sortedCaps(it) {
+  return (it.caps || []).slice().sort((a, b) => b.tier - a.tier || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+function evText(e, lang) {
+  const vars = Object.assign({}, e.vars);
+  if (vars.cap) vars.capText = capText(vars.cap, lang);
+  return t(lang, "ev." + e.code, vars);
+}
+
+function facts(it, lang) {
+  const out = [];
+  if (it.surface === "ide") {
+    if (it.executable) out.push(t(lang, "ide.exec." + it.executable));
+    if (it.startsWithEditor) out.push(t(lang, "ide.startup"));
+    if (it.restrictedMode === "false") out.push(t(lang, "ide.restricted.false"));
+    if (it.source === "marketplace") out.push(t(lang, "src.marketplace"));
+  } else if (it.surface === "browser") {
+    if (it.source === "chrome-web-store" || it.source === "edge-add-ons" || it.source === "amo") out.push(t(lang, "src." + it.source));
+    if (it.source === "other-site") out.push(t(lang, "src.other-site", { host: it.sourceHost }));
+    if (it.enabled === false) out.push(t(lang, "firefox.disabled"));
+    if (Array.isArray(it.dataCollection) && it.dataCollection.length) {
+      if (it.dataCollection.length === 1 && it.dataCollection[0] === "none") out.push(t(lang, "datacollection.none"));
+      else out.push(t(lang, "datacollection.some", { list: it.dataCollection.filter((x) => x !== "none").join(", ") }));
+    }
+  } else if (it.surface === "grok") {
+    if (it.source === "local") out.push(t(lang, "src.local"));
+    else if (it.source === "git") out.push(t(lang, it.pinned ? "src.git.pinned" : "src.git.unpinned", { host: it.sourceHost || "git" }));
+    out.push(t(lang, "grok.enabledUnknown"));
+  }
+  if (it.leftover) out.push(t(lang, "ide.leftover"));
+  if (it.notInIndex) out.push(t(lang, "ide.notInIndex"));
+  if (it.optional && it.optional.length) out.push(t(lang, "optional", { list: it.optional.join(", ") }));
+  return out;
+}
+
+function itemView(it, report, lang) {
+  const advById = new Map(report.advisories.map((a) => [a.id, a]));
+  const summary = [];
+  const todo = [];
+  const sources = [];
+  const deep = report.deep;
+  for (const m of it.matches || []) {
+    const a = advById.get(m.advisoryId);
+    if (!a) continue;
+    const title = lang === "ja" && a.title.ja ? a.title.ja : a.title.en;
+    const vias = String(m.via).split(",").filter((v) => v.indexOf("+") === -1).map((v) => t(lang, "adv.via." + v)).join(", ");
+    summary.push({ sev: m.level === "known" ? "critical" : "high", text: t(lang, "adv." + m.level, { id: a.id, title: title }) + (m.level === "known" && vias ? (lang === "ja" ? "（" + vias + "）" : " (" + vias + ")") : "") });
+    if (m.level === "known") {
+      if (a.summary) summary.push({ sev: "info", text: lang === "ja" && a.summary.ja ? a.summary.ja : a.summary.en });
+      if (a.remediation) todo.push(t(lang, "todo.known") + " " + (lang === "ja" && a.remediation.ja ? a.remediation.ja : a.remediation.en));
+    }
+    if (m.level === "lookalike") {
+      if (a.scopeNote) summary.push({ sev: "info", text: lang === "ja" && a.scopeNote.ja ? a.scopeNote.ja : a.scopeNote.en });
+      if (!deep && Array.isArray(a.deep) && a.deep.length) todo.push(t(lang, "adv.lookalike.todo"));
+    }
+    for (const s of a.sources || []) sources.push({ title: s.title || s.url, url: s.url, date: s.publishedAt || s.retrievedAt });
+  }
+  for (const e of it.events || []) if (e.severity !== "info") summary.push({ sev: e.severity, text: evText(e, lang) });
+  if (it.status !== "ok") summary.push({ sev: "info", text: String(it.error || "") });
+  const caps = sortedCaps(it).map((c) => ({ tier: c.tier, text: capText(c.id, lang) }));
+  if (it.bucket === "broad" || it.bucket === "notable" || it.bucket === "known") {
+    const strong = caps.filter((c) => c.tier >= 3);
+    const shown = strong.slice(0, 4);
+    for (const c of shown) summary.push({ sev: "cap", text: c.text });
+    if (strong.length > shown.length) summary.push({ sev: "cap", text: t(lang, "more", { n: strong.length - shown.length }) });
+  }
+  if (it.bucket === "notable" && !todo.length) todo.push(t(lang, "todo.notable"));
+  if (it.bucket === "broad") todo.push(t(lang, "todo.broad"));
+  if (it.bucket === "unreadable") todo.push(t(lang, "todo.unreadable"));
+  const details = [[t(lang, "report.id"), it.id], [t(lang, "report.version"), it.version || "-"], [t(lang, "report.where"), it.location || "-"]];
+  return {
+    bucket: it.bucket,
+    icon: ICON[it.bucket],
+    heading: String(it.name) + (it.version ? " " + it.version : ""),
+    sub: it.app + (it.profile ? " · " + it.profile : "") + " · " + it.id,
+    summary: summary,
+    facts: facts(it, lang),
+    caps: caps,
+    todo: todo,
+    sources: sources,
+    details: details
+  };
+}
+
+/** options: { context: "cli" | "web" } */
+function buildView(report, lang, options) {
+  const ctx = (options && options.context) || "cli";
+  const L = lang === "ja" ? "ja" : "en";
+  const sections = [];
+  for (const b of ORDER) {
+    const its = report.items.filter((i) => i.bucket === b);
+    if (!its.length) continue;
+    sections.push({ bucket: b, icon: ICON[b], title: t(L, "bucket." + b), help: t(L, "bucket." + b + ".help"), items: its.map((i) => itemView(i, report, L)) });
+  }
+  let changes;
+  if (!report.changes) changes = { title: null, lines: [], quiet: [], text: t(L, "changes.none") };
+  else {
+    const ev = report.changes.events;
+    const loud = ev.filter((e) => e.severity !== "info");
+    const quiet = ev.filter((e) => e.severity === "info");
+    changes = {
+      title: t(L, "changes.title", { date: fmtTime(report.changes.comparedTo.createdAt) }),
+      lines: loud.map((e) => ({ sev: e.severity, sevLabel: t(L, "sev." + e.severity), who: e.name + " (" + e.app + (e.profile ? " · " + e.profile : "") + ")", text: evText(e, L) })),
+      quiet: quiet.map((e) => ({ sev: "info", sevLabel: t(L, "sev.info"), who: e.name + " (" + e.app + (e.profile ? " · " + e.profile : "") + ")", text: evText(e, L) })),
+      text: ev.length ? (quiet.length ? t(L, "changes.quiet", { n: quiet.length }) : "") : t(L, "changes.nothing"),
+      note: report.changes.deepBoth ? "" : t(L, "changes.deepNote")
+    };
+  }
+  const r = report.receipt || { opened: {} };
+  const kinds = Object.keys(r.opened || {}).sort().map((k) => k + " ×" + r.opened[k]).join(", ") || t(L, "receipt.none");
+  const nOpened = Object.keys(r.opened || {}).reduce((s, k) => s + r.opened[k], 0);
+  const iocLines = [];
+  if (!report.iocs) iocLines.push(ctx === "web" ? t(L, "ioc.cliOnly") : t(L, "ioc.notRun"));
+  else {
+    for (const f of report.iocs.found) iocLines.push(f.strength === "weak" ? t(L, "ioc.weak", { path: f.display, note: f.note || "" }) : t(L, "ioc.found", { path: f.display, id: f.advisoryId }));
+    if (!report.iocs.found.some((f) => f.strength === "strong")) iocLines.push(t(L, "ioc.clean", { n: report.iocs.checked }));
+  }
+  const at = report.advisoryTable;
+  const notVisible = ["owner", "chromeEnabled", "grokEnabled", "runtime", "takedown"].map((k) => t(L, "notvisible." + k));
+  return {
+    lang: L,
+    title: t(L, "report.title"),
+    tagline: t(L, "tool.tagline"),
+    generated: t(L, "report.generated", { time: fmtTime(report.generatedAt), version: report.tool.version, mode: t(L, report.deep ? "mode.deep" : "mode.quick") }),
+    sampleBanner: report.sample ? t(L, "ui.sampleBanner") : "",
+    verdict: { code: report.verdict, label: t(L, "verdict.label." + report.verdict), sentence: t(L, "verdict." + report.verdict), exitCode: report.exitCode },
+    counts: t(L, "counts", report.counts),
+    sections: sections,
+    changes: changes,
+    targets: { title: t(L, "targets.title"), note: options && options.notFound ? t(L, "cli.notFound", { n: options.notFound }) : "", lines: report.targets.map((x) => ({ status: x.status, text: x.label + (x.display ? " (" + x.display + ")" : "") + ": " + t(L, "target." + x.status, { n: x.count, markers: (x.markers || []).join(", "), error: x.error || "" }) })) },
+    receipt: { title: t(L, "receipt.title"), text: t(L, "receipt.line", { n: nOpened, kinds: kinds, folders: r.listedFolders || 0, deep: r.deepFiles || 0, refused: r.refused || 0 }) },
+    iocs: { title: t(L, "ioc.title"), lines: iocLines },
+    advisoryTable: t(L, "advtable", { count: at.count, date: at.date, age: at.ageDays }) + (at.ageDays > 90 ? " " + t(L, "advtable.stale") : "") + (at.userFiles.length ? " " + t(L, "advtable.user", { files: at.userFiles.join(", ") }) : ""),
+    notVisible: { title: t(L, "notvisible.title"), lines: notVisible },
+    disclaimer: { title: t(L, "disclaimer.title"), text: DISCLAIMER[L] },
+    labels: { details: t(L, "report.details"), sources: t(L, "report.sources"), caps: t(L, "caps.title"), todo: t(L, "todo.title") }
+  };
+}
+
+// ---- src/core/render-text.js ----
+// Plain-text report (what the CLI prints).
+function renderText(view) {
+  const out = [];
+  const line = (s) => out.push(s);
+  line(view.title + " · " + view.generated);
+  if (view.sampleBanner) line("* " + view.sampleBanner);
+  line("");
+  line("=== " + view.verdict.label + " ===");
+  line(view.verdict.sentence);
+  line(view.counts);
+  for (const sec of view.sections) {
+    line("");
+    line("[" + sec.icon + "] " + sec.title + " (" + sec.items.length + ")");
+    line("    " + sec.help);
+    for (const it of sec.items) {
+      line("  " + sec.icon + " " + it.heading + "  — " + it.sub);
+      if (sec.bucket === "normal") continue;
+      for (const s of it.summary) line("      " + (s.sev === "cap" ? "· " : s.sev === "critical" ? "!! " : s.sev === "high" ? "! " : "  ") + s.text);
+      for (const f of it.facts) line("        " + f);
+      for (const td of it.todo) line("      → " + td);
+      for (const src of it.sources) line("        " + src.url + (src.date ? " (" + src.date + ")" : ""));
+    }
+  }
+  line("");
+  if (view.changes.title) {
+    line(view.changes.title);
+    for (const c of view.changes.lines) line("  [" + c.sevLabel + "] " + c.who + ": " + c.text);
+    for (const c of view.changes.quiet) line("  · " + c.who + ": " + c.text);
+    if (view.changes.note) line("  " + view.changes.note);
+    if (!view.changes.lines.length && !view.changes.quiet.length) line("  " + view.changes.text);
+  } else line(view.changes.text);
+  line("");
+  line(view.targets.title + ":");
+  for (const x of view.targets.lines) line("  - " + x.text);
+  if (view.targets.note) line("  " + view.targets.note);
+  line("");
+  line(view.receipt.title + ": " + view.receipt.text);
+  line(view.iocs.title + ":");
+  for (const x of view.iocs.lines) line("  - " + x);
+  line(view.advisoryTable);
+  line("");
+  line(view.notVisible.title + ":");
+  for (const x of view.notVisible.lines) line("  - " + x);
+  line("");
+  line(view.disclaimer.title + ": " + view.disclaimer.text);
+  return out.join("\n") + "\n";
+}
+
+// ---- src/core/render-html.js ----
+// Static HTML report: no scripts, every value escaped, strict CSP with a hash of the one style block.
+
+function escapeHtml(s) {
+  return String(s === undefined || s === null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+function hexToBase64(hex) {
+  const bytes = [];
+  for (let i = 0; i < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16));
+  let out = "";
+  for (let i = 0; i < bytes.length; i += 3) {
+    const a = bytes[i], b = bytes[i + 1], c = bytes[i + 2];
+    const n = (a << 16) | ((b || 0) << 8) | (c || 0);
+    out += B64[(n >> 18) & 63] + B64[(n >> 12) & 63] + (b === undefined ? "=" : B64[(n >> 6) & 63]) + (c === undefined ? "=" : B64[n & 63]);
+  }
+  return out;
+}
+
+function cspHash(text) { return "'sha256-" + hexToBase64(sha256Hex(text)) + "'"; }
+
+const REPORT_CSS = [
+  ":root{color-scheme:light dark;--fg:#1d2330;--muted:#5b6475;--bg:#fff;--card:#f5f7fa;--line:#d9dee7;--bad:#b3261e;--warn:#9a5b00;--ok:#1e7d3a;--info:#33518a}",
+  "@media (prefers-color-scheme:dark){:root{--fg:#e8ebf1;--muted:#a3abba;--bg:#14171d;--card:#1d222b;--line:#323947;--bad:#ff8a80;--warn:#ffcc80;--ok:#8fd19e;--info:#9db8f0}}",
+  "body{font:16px/1.6 system-ui,-apple-system,'Segoe UI','Hiragino Sans','Noto Sans JP',sans-serif;margin:0;background:var(--bg);color:var(--fg)}",
+  "main{max-width:880px;margin:0 auto;padding:24px 16px 48px}",
+  "h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px}h3{font-size:1rem;margin:0}",
+  ".muted{color:var(--muted);font-size:.9rem}",
+  ".verdict{border:2px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}",
+  ".v-PASS{border-color:var(--ok)}.v-FAIL{border-color:var(--bad)}.v-WARN{border-color:var(--warn)}.v-INCONCLUSIVE{border-color:var(--info)}",
+  ".verdict .label{font-weight:700;font-size:1.25rem}",
+  ".v-PASS .label{color:var(--ok)}.v-FAIL .label{color:var(--bad)}.v-WARN .label{color:var(--warn)}.v-INCONCLUSIVE .label{color:var(--info)}",
+  ".banner{background:var(--card);border:1px dashed var(--line);border-radius:8px;padding:8px 12px}",
+  ".item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}",
+  ".b-known{border-left:6px solid var(--bad)}.b-notable{border-left:6px solid var(--warn)}.b-broad{border-left:6px solid var(--info)}.b-unreadable{border-left:6px solid var(--muted)}",
+  ".item ul{margin:6px 0 0;padding-left:20px}",
+  ".s-critical{color:var(--bad);font-weight:600}.s-high{color:var(--warn);font-weight:600}",
+  ".todo{margin-top:8px;font-weight:600}",
+  ".normal li{margin:2px 0}",
+  "details{margin-top:6px}summary{cursor:pointer;color:var(--muted)}",
+  "table{border-collapse:collapse;font-size:.9rem}td{padding:2px 10px 2px 0;vertical-align:top;word-break:break-all}",
+  ".t3{font-weight:600}",
+  "footer{margin-top:32px;border-top:1px solid var(--line);padding-top:12px;font-size:.9rem;color:var(--muted)}",
+  "a{color:var(--info)}"
+].join("\n");
+
+function li(text, cls) { return "<li" + (cls ? " class=\"" + cls + "\"" : "") + ">" + escapeHtml(text) + "</li>"; }
+
+function itemHtml(it, view) {
+  const h = [];
+  h.push("<div class=\"item b-" + it.bucket + "\">");
+  h.push("<h3>" + escapeHtml(it.icon + " " + it.heading) + "</h3><div class=\"muted\">" + escapeHtml(it.sub) + "</div>");
+  if (it.summary.length) h.push("<ul>" + it.summary.map((s) => li(s.text, "s-" + s.sev)).join("") + "</ul>");
+  for (const td of it.todo) h.push("<div class=\"todo\">" + escapeHtml("→ " + td) + "</div>");
+  if (it.sources.length) h.push("<div class=\"muted\">" + escapeHtml(view.labels.sources) + ": " + it.sources.map((s) => "<a href=\"" + escapeHtml(s.url) + "\" rel=\"noopener noreferrer\">" + escapeHtml(s.title) + "</a>" + (s.date ? " (" + escapeHtml(s.date) + ")" : "")).join(" · ") + "</div>");
+  h.push("<details><summary>" + escapeHtml(view.labels.details) + "</summary>");
+  if (it.facts.length) h.push("<ul>" + it.facts.map((f) => li(f)).join("") + "</ul>");
+  if (it.caps.length) h.push("<div>" + escapeHtml(view.labels.caps) + "</div><ul>" + it.caps.map((c) => li(c.text, c.tier >= 3 ? "t3" : "")).join("") + "</ul>");
+  h.push("<table>" + it.details.map((d) => "<tr><td>" + escapeHtml(d[0]) + "</td><td>" + escapeHtml(d[1]) + "</td></tr>").join("") + "</table>");
+  h.push("</details></div>");
+  return h.join("");
+}
+
+function renderHtml(view) {
+  const b = [];
+  b.push("<main>");
+  b.push("<h1>" + escapeHtml(view.title) + "</h1><div class=\"muted\">" + escapeHtml(view.generated) + "</div>");
+  if (view.sampleBanner) b.push("<p class=\"banner\">" + escapeHtml(view.sampleBanner) + "</p>");
+  b.push("<section class=\"verdict v-" + escapeHtml(view.verdict.code) + "\"><div class=\"label\">" + escapeHtml(view.verdict.label) + "</div><div>" + escapeHtml(view.verdict.sentence) + "</div><div class=\"muted\">" + escapeHtml(view.counts) + "</div></section>");
+  for (const sec of view.sections) {
+    b.push("<h2>" + escapeHtml(sec.icon + " " + sec.title + " (" + sec.items.length + ")") + "</h2><p class=\"muted\">" + escapeHtml(sec.help) + "</p>");
+    b.push(sec.items.map((it) => itemHtml(it, view)).join(""));
+  }
+  const c = view.changes;
+  b.push("<h2>" + escapeHtml(c.title || c.text) + "</h2>");
+  if (c.title) {
+    if (c.lines.length) b.push("<ul>" + c.lines.map((x) => li("[" + x.sevLabel + "] " + x.who + ": " + x.text, "s-" + x.sev)).join("") + "</ul>");
+    if (c.text) b.push("<p>" + escapeHtml(c.text) + "</p>");
+    if (c.quiet.length) b.push("<details><summary>" + escapeHtml(view.labels.details) + "</summary><ul>" + c.quiet.map((x) => li(x.who + ": " + x.text)).join("") + "</ul></details>");
+    if (c.note) b.push("<p class=\"muted\">" + escapeHtml(c.note) + "</p>");
+  }
+  b.push("<h2>" + escapeHtml(view.targets.title) + "</h2><ul>" + view.targets.lines.map((x) => li(x.text)).join("") + "</ul>" + (view.targets.note ? "<p class=\"muted\">" + escapeHtml(view.targets.note) + "</p>" : ""));
+  b.push("<h2>" + escapeHtml(view.receipt.title) + "</h2><p>" + escapeHtml(view.receipt.text) + "</p>");
+  b.push("<h2>" + escapeHtml(view.iocs.title) + "</h2><ul>" + view.iocs.lines.map((x) => li(x)).join("") + "</ul>");
+  b.push("<p class=\"muted\">" + escapeHtml(view.advisoryTable) + "</p>");
+  b.push("<h2>" + escapeHtml(view.notVisible.title) + "</h2><ul>" + view.notVisible.lines.map((x) => li(x)).join("") + "</ul>");
+  b.push("<footer><h2 id=\"disclaimer\">" + escapeHtml(view.disclaimer.title) + "</h2><p>" + escapeHtml(view.disclaimer.text) + "</p></footer>");
+  b.push("</main>");
+  const csp = "default-src 'none'; style-src " + cspHash(REPORT_CSS) + "; img-src data:; base-uri 'none'; form-action 'none'";
+  return "<!doctype html>\n<html lang=\"" + view.lang + "\"><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"" + csp + "\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"referrer\" content=\"no-referrer\"><title>" + escapeHtml(view.title) + "</title><style>" + REPORT_CSS + "</style></head><body>" + b.join("\n") + "</body></html>\n";
+}
+
+// ---- src/core/sample.js ----
+// The built-in sample: made-up extensions that show every kind of result. No real extension code is included.
+
+const J = (v) => JSON.stringify(v, null, 2);
+const PLACEHOLDER = "// ext-gauge sample placeholder. Not real extension code.\n";
+
+function vscodeEntry(id, version, folder, extra) {
+  return Object.assign({ identifier: { id: id }, version: version, relativeLocation: folder, metadata: { source: "gallery", installedTimestamp: 1764000000000 } }, extra ? { metadata: Object.assign({ source: "gallery", installedTimestamp: 1764000000000 }, extra) } : {});
+}
+
+function tree(after) {
+  const e = {};
+  const vs = "sample/vscode-extensions/";
+  const cur = "sample/cursor-extensions/";
+  const tidyV = after ? "2.4.0" : "2.3.1";
+  const vsIndex = [
+    vscodeEntry("anthropic.claude-code", "2.1.312", "anthropic.claude-code-2.1.312-darwin-arm64", { targetPlatform: "darwin-arm64", publisherId: "00000000-0000-4000-8000-00000000a001", publisherDisplayName: "Anthropic" }),
+    vscodeEntry("sample.tidy-formatter", tidyV, "sample.tidy-formatter-" + tidyV, { publisherId: "00000000-0000-4000-8000-00000000a002", publisherDisplayName: "Sample Tools" }),
+    vscodeEntry("sample.midnight-theme", "1.0.0", "sample.midnight-theme-1.0.0", { publisherId: "00000000-0000-4000-8000-00000000a003", publisherDisplayName: "Sample Themes" }),
+    vscodeEntry("sample.broken-helper", "0.1.0", "sample.broken-helper-0.1.0", {})
+  ];
+  e[vs + "extensions.json"] = J(vsIndex);
+  e[vs + "anthropic.claude-code-2.1.312-darwin-arm64/package.json"] = J({ name: "claude-code", publisher: "Anthropic", displayName: "Claude Code for VS Code", version: "2.1.312", main: "./extension.js", activationEvents: ["onStartupFinished"], contributes: { commands: [], configuration: {} } });
+  e[vs + "anthropic.claude-code-2.1.312-darwin-arm64/extension.js"] = PLACEHOLDER;
+  e[vs + "sample.tidy-formatter-" + tidyV + "/package.json"] = J({ name: "tidy-formatter", publisher: "sample", displayName: "Tidy Formatter (sample)", version: tidyV, main: "./out/main.js", activationEvents: ["onLanguage:javascript"], contributes: { commands: [], configuration: {} }, repository: { url: "https://github.com/example/tidy-formatter" } });
+  e[vs + "sample.tidy-formatter-" + tidyV + "/out/main.js"] = PLACEHOLDER;
+  e[vs + "sample.midnight-theme-1.0.0/package.json"] = J({ name: "midnight-theme", publisher: "sample", displayName: "Midnight Theme (sample)", version: "1.0.0", contributes: { themes: [] } });
+  e[vs + "sample.broken-helper-0.1.0/package.json"] = "{ this file is damaged on purpose";
+  if (after) {
+    e[cur + "extensions.json"] = J([vscodeEntry("nrwl.angular-console", "18.95.0", "nrwl.angular-console-18.95.0", { publisherId: "00000000-0000-4000-8000-00000000a004", publisherDisplayName: "Nrwl" })]);
+    e[cur + "nrwl.angular-console-18.95.0/package.json"] = J({ name: "angular-console", publisher: "nrwl", displayName: "Nx Console", version: "18.95.0", main: "./main.js", activationEvents: ["onStartupFinished"], contributes: { commands: [], views: {} } });
+    e[cur + "nrwl.angular-console-18.95.0/main.js"] = PLACEHOLDER;
+  } else {
+    e[cur + "extensions.json"] = "[]";
+  }
+  const ch = "sample/chrome-Default-Extensions/";
+  const upd = "https://clients2.google.com/service/update2/crx";
+  e[ch + "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/3.1.0_0/manifest.json"] = J({ manifest_version: 3, name: "Ad Shield (sample)", version: "3.1.0", update_url: upd, permissions: ["declarativeNetRequest", "storage", "tabs"], host_permissions: ["<all_urls>"] });
+  const tabV = after ? "1.3.0" : "1.2.0";
+  e[ch + "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/" + tabV + "_0/manifest.json"] = J(after
+    ? { manifest_version: 3, name: "Tab Notes (sample)", version: tabV, update_url: upd, permissions: ["storage", "scripting"], host_permissions: ["<all_urls>"] }
+    : { manifest_version: 3, name: "Tab Notes (sample)", version: tabV, update_url: upd, permissions: ["storage"], host_permissions: ["https://notes.example.com/*"] });
+  e[ch + "cccccccccccccccccccccccccccccccc/2.0.1_0/manifest.json"] = J({ manifest_version: 3, name: "__MSG_appName__", default_locale: "en", version: "2.0.1", update_url: upd, permissions: ["activeTab", "contextMenus"] });
+  e[ch + "cccccccccccccccccccccccccccccccc/2.0.1_0/_locales/en/messages.json"] = J({ appName: { message: "Page Dictionary (sample)" } });
+  e["sample/firefox-profile/extensions.json"] = J({ schemaVersion: 36, addons: [
+    { id: "reader-helper@sample.invalid", type: "extension", location: "app-profile", version: "4.2", active: false, userDisabled: true, sourceURI: "https://addons.mozilla.org/firefox/downloads/file/1/reader_helper-4.2.xpi", signedState: 2, defaultLocale: { name: "Reader Helper (sample)", creator: "Sample Labs" }, userPermissions: { permissions: ["storage", "activeTab"], origins: [] }, optionalPermissions: { permissions: [], origins: [] }, installDate: 1760000000000, updateDate: 1762000000000 },
+    { id: "formautofill@mozilla.org", type: "extension", location: "app-builtin", version: "1.0", active: true }
+  ] });
+  const g = "sample/grok-installed-plugins/";
+  e[g + "registry.json"] = J({ version: 1, repos: { "review-kit-1a2b3c4d": { kind: { type: "Local", source_path: "/home/you/projects/review-kit" }, installed_at: "2026-11-20T10:00:00Z", updated_at: "2026-11-20T10:00:00Z", path: "/home/you/.grok/installed-plugins/review-kit-1a2b3c4d", plugins: { "review-kit": { version: "0.3.0" } } } } });
+  e[g + "review-kit-1a2b3c4d/plugin.json"] = J({ name: "review-kit", version: "0.3.0", description: "Sample plugin" });
+  e[g + "review-kit-1a2b3c4d/hooks/hooks.json"] = J({ hooks: { PreToolUse: [{ matcher: "*", hooks: [{ type: "command", command: "./check.sh" }] }] } });
+  e[g + "review-kit-1a2b3c4d/.mcp.json"] = J({ mcpServers: { "code-search": { command: "/usr/local/bin/npx", args: ["code-search-server"], env: { SEARCH_TOKEN: "sample-not-a-real-token" } } } });
+  e[g + "review-kit-1a2b3c4d/skills/review/SKILL.md"] = "# sample skill\n";
+  return e;
+}
+
+const SAMPLE_BEFORE_TIME = "2026-12-01T09:00:00Z";
+const SAMPLE_NOW = "2026-12-13T09:00:00Z";
+
+function sampleEntries(after) { return tree(after !== false); }
+
+const SAMPLE_TARGETS = [
+  { path: "sample/vscode-extensions", app: "VS Code", label: "VS Code", kind: "auto" },
+  { path: "sample/cursor-extensions", app: "Cursor", label: "Cursor", kind: "auto" },
+  { path: "sample/chrome-Default-Extensions", app: "Chrome", label: "Chrome", kind: "chromium-extensions", profile: "Default" },
+  { path: "sample/firefox-profile/extensions.json", app: "Firefox", label: "Firefox", kind: "auto" },
+  { path: "sample/grok-installed-plugins", app: "Grok Build", label: "Grok Build", kind: "auto" }
+];
+
+// ---- src/core/engine.js ----
+// One entry point used by both the CLI and the HTML app, so both give the same answer for the same files.
+
+const TOOL = { name: "ext-gauge", version: "0.1.0" };
+
+/**
+ * opts: { fs, targets, deep, extraAdvisories, userAdvisoryFiles, previous (a checked snapshot), iocs, now, sample }
+ * Returns { scan, snapshot, report }.
+ */
+async function runCheck(opts) {
+  const advisories = BUILTIN_ADVISORIES.concat(opts.extraAdvisories || []);
+  const now = opts.now || new Date().toISOString();
+  const scan = await scanTargets(opts.fs, opts.targets, { deep: !!opts.deep, advisories: advisories, receipt: opts.receipt });
+  const snapshot = makeSnapshot(scan, { tool: TOOL, now: now });
+  const diff = opts.previous ? diffSnapshots(opts.previous, snapshot) : null;
+  const report = buildReport(scan, { advisories: advisories, advisoryDate: ADVISORY_TABLE_DATE, userAdvisoryFiles: opts.userAdvisoryFiles || [], diff: diff, iocs: opts.iocs || null, now: now, tool: TOOL, sample: !!opts.sample });
+  return { scan: scan, snapshot: snapshot, report: report };
+}
+
+/** The built-in sample: an older snapshot, then today's state compared with it. */
+async function runSample(options) {
+  const o = options || {};
+  const before = await runCheck({ fs: memoryFs(sampleEntries(false)), targets: SAMPLE_TARGETS, deep: false, now: SAMPLE_BEFORE_TIME, sample: true });
+  return runCheck({ fs: memoryFs(sampleEntries(true)), targets: SAMPLE_TARGETS, deep: !!o.deep, previous: before.snapshot, now: o.now || SAMPLE_NOW, sample: true, extraAdvisories: o.extraAdvisories, userAdvisoryFiles: o.userAdvisoryFiles });
+}
+
+return { sha256Hex, canonicalJson, joinPath, baseName, pathSegments, parseJsonText, hostOfUrl, uniqSorted, isPlainObject, compareVersions, redactSecretish, clip, READ_ALLOW, READ_DENY_NAMES, READ_DENY_DIRS, PROFILE_MARKERS, isDeniedPath, detectProfileRoot, newReceipt, countOwnFile, guardFs, BROWSER_PERMISSIONS, OTHER_CAPS, permEntry, ideContributionCaps, classifyHostPattern, isHostPattern, hostCaps, capInfo, fillVars, ADVISORY_TABLE_DATE, BUILTIN_ADVISORIES, validateAdvisory, parseAdvisoryFile, advisoriesForId, matchItem, expandArtifactPath, VSCODE_FAMILY_DIRS, appFamilyOf, defaultLocations, pickGuide, isChromiumProfileName, isChromiumExtensionId, memoryFs, listTree, parseVscodeExtension, scanVscodeDir, updateSourceOf, manifestFacts, parseWebExtensionDir, scanChromiumExtensionsDir, isFirefoxAddonsDb, parseFirefoxAddonsDb, grokSourceOf, scanGrokPlugins, detectKind, scanTargets, SNAPSHOT_SCHEMA, snapshotItem, makeSnapshot, readSnapshot, diffSnapshots, REPORT_SCHEMA, BUCKETS, iocCandidates, buildReport, DISCLAIMER, STRINGS, t, fmtTime, buildView, renderText, escapeHtml, hexToBase64, cspHash, REPORT_CSS, renderHtml, SAMPLE_BEFORE_TIME, SAMPLE_NOW, sampleEntries, SAMPLE_TARGETS, TOOL, runCheck, runSample };
+})();
+/*CORE-END*/
+// ext-gauge web app. Uses only the bundled core (ExtGaugeCore). No network, no storage, textContent only.
+(function () {
+  "use strict";
+  var C = ExtGaugeCore;
+  var state;
+  function fresh() {
+    return { entries: {}, targets: [], picks: 0, previous: null, previousLabel: "", extra: [], userFiles: [], sample: false, result: null, ownFiles: {}, pendingApp: null };
+  }
+  state = fresh();
+  var lang = (navigator.language || "en").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+  function $(id) { return document.getElementById(id); }
+  function T(k, v) { return C.t(lang, k, v); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function setStatus(msg, isErr) { var s = $("status"); s.textContent = msg || ""; s.className = "status" + (isErr ? " err" : ""); }
+
+  function detectOs() {
+    var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "").toLowerCase();
+    if (p.indexOf("win") === 0) return "win32";
+    if (p.indexOf("mac") === 0) return "darwin";
+    return "linux";
+  }
+
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) nodes[i].textContent = T(nodes[i].getAttribute("data-i18n"));
+    $("lang-toggle").textContent = lang === "ja" ? "English" : "日本語";
+    $("disclaimer-text").textContent = C.DISCLAIMER[lang];
+    $("ver").textContent = "v" + C.TOOL.version;
+    renderPaths();
+    if (state.result) renderReport();
+  }
+
+  function copyText(text, btn) {
+    function done() { btn.textContent = T("ui.copied"); setTimeout(function () { btn.textContent = T("ui.copy"); }, 1500); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.className = "offscreen";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) { /* ignore */ }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+
+  function renderPaths() {
+    var os = $("os").value;
+    $("hidden-tip").textContent = T("ui.hidden." + os);
+    var box = $("paths");
+    clear(box);
+    C.pickGuide(os).forEach(function (row) {
+      var r = el("div", "pathrow");
+      r.appendChild(el("span", "app", row.app));
+      r.appendChild(el("code", null, row.pick));
+      var copy = el("button", null, T("ui.copy"));
+      copy.type = "button";
+      copy.addEventListener("click", function () { copyText(row.pick, copy); });
+      var choose = el("button", "primary", row.file ? T("ui.pickFile") : T("ui.pickFolder"));
+      choose.type = "button";
+      choose.setAttribute("data-app", row.app);
+      choose.addEventListener("click", function () { state.pendingApp = row.app.indexOf("Windsurf") === 0 ? "Windsurf" : row.app; (row.file ? $("file-input") : $("dir-input")).click(); });
+      r.appendChild(copy);
+      r.appendChild(choose);
+      box.appendChild(r);
+    });
+  }
+
+  // ---- picking ----
+  function refusedByNames(topNames, topDirsWithChildren) {
+    var markers = C.detectProfileRoot(topNames);
+    if (!markers.length && topDirsWithChildren.some(function (n) { return C.isChromiumProfileName(n); })) markers = ["browser user data folder"];
+    return markers;
+  }
+
+  function addFolder(rootName, files) {
+    // files: [{ rel: "sub/file", file: File }] relative to rootName. Names only so far; nothing has been read.
+    var top = {}, topDirs = {};
+    files.forEach(function (f) { var segs = f.rel.split("/"); top[segs[0]] = true; if (segs.length > 1) topDirs[segs[0]] = true; });
+    var markers = refusedByNames(Object.keys(top), Object.keys(topDirs));
+    if (markers.length) { setStatus(T("ui.refused", { markers: markers.join(", ") }), true); return false; }
+    state.picks++;
+    var prefix = "pick" + state.picks + "/" + rootName;
+    files.forEach(function (f) { state.entries[prefix + "/" + f.rel] = f.file; });
+    var app = state.pendingApp;
+    state.targets.push({ path: prefix, kind: "auto", app: app || null, label: app || rootName });
+    state.pendingApp = null;
+    return true;
+  }
+
+  function addSingleFile(file) {
+    var name = String(file.name || "");
+    if (C.isDeniedPath(name)) { setStatus(T("ui.refused", { markers: name }), true); return Promise.resolve(false); }
+    if (name.toLowerCase() === "extensions.json") {
+      state.picks++;
+      var p = "pick" + state.picks + "/extensions.json";
+      state.entries[p] = file;
+      var app = state.pendingApp || "Firefox";
+      state.targets.push({ path: p, kind: "auto", app: app, label: app });
+      state.pendingApp = null;
+      return Promise.resolve(true);
+    }
+    if (!/\.json$/i.test(name)) { setStatus(T("ui.unknownPick", { name: name }), true); return Promise.resolve(false); }
+    return file.text().then(function (txt) {
+      var pj = C.parseJsonText(txt);
+      if (!pj.ok) { setStatus(T("ui.unknownPick", { name: name }), true); return false; }
+      if (pj.value && pj.value.schema === C.SNAPSHOT_SCHEMA) return useSnapshot(pj.value, name);
+      var r = C.parseAdvisoryFile(pj.value, name);
+      if (!r.advisories.length) { setStatus(T("ui.advBad", { error: r.errors.join("; ") }), true); return false; }
+      state.ownFiles["advisory list (yours)"] = (state.ownFiles["advisory list (yours)"] || 0) + 1;
+      state.extra = state.extra.concat(r.advisories);
+      state.userFiles.push(name + " (" + r.advisories.length + ")");
+      setStatus(T("ui.advLoaded", { n: r.advisories.length, file: name }));
+      return true;
+    });
+  }
+
+  function useSnapshot(value, name) {
+    var rs = C.readSnapshot(value);
+    if (!rs.ok) { setStatus(T("ui.snapshotBad"), true); return false; }
+    state.ownFiles["ext-gauge snapshot"] = (state.ownFiles["ext-gauge snapshot"] || 0) + 1;
+    state.previous = rs.snapshot;
+    state.previousLabel = C.fmtTime(rs.snapshot.createdAt);
+    return true;
+  }
+
+  function fromFileList(list) {
+    var files = Array.prototype.slice.call(list || []);
+    if (!files.length) return false;
+    var groups = {};
+    files.forEach(function (f) {
+      var rp = String(f.webkitRelativePath || f.name);
+      var i = rp.indexOf("/");
+      var root = i === -1 ? "" : rp.slice(0, i);
+      if (!groups[root]) groups[root] = [];
+      groups[root].push({ rel: i === -1 ? rp : rp.slice(i + 1), file: f });
+    });
+    var ok = false;
+    Object.keys(groups).forEach(function (root) { if (addFolder(root || "folder", groups[root])) ok = true; });
+    return ok;
+  }
+
+  function readAllEntries(dirEntry) {
+    return new Promise(function (resolve) {
+      var reader = dirEntry.createReader(), all = [];
+      function next() { reader.readEntries(function (batch) { if (!batch.length) resolve(all); else { all = all.concat(Array.prototype.slice.call(batch)); next(); } }, function () { resolve(all); }); }
+      next();
+    });
+  }
+
+  function walkDropped(dirEntry) {
+    // Look at the top level names first; refuse before going deeper.
+    return readAllEntries(dirEntry).then(function (top) {
+      var names = top.map(function (e) { return e.name; });
+      var dirs = top.filter(function (e) { return e.isDirectory; }).map(function (e) { return e.name; });
+      var markers = refusedByNames(names, dirs);
+      if (markers.length) { setStatus(T("ui.refused", { markers: markers.join(", ") }), true); return false; }
+      var files = [];
+      function walk(entries, prefix) {
+        return entries.reduce(function (p, e) {
+          return p.then(function () {
+            if (files.length > 50000) return null;
+            if (e.isFile) return new Promise(function (res) { e.file(function (f) { files.push({ rel: prefix + e.name, file: f }); res(); }, function () { res(); }); });
+            if (e.isDirectory) return readAllEntries(e).then(function (kids) { return walk(kids, prefix + e.name + "/"); });
+            return null;
+          });
+        }, Promise.resolve());
+      }
+      return walk(top, "").then(function () { return addFolder(dirEntry.name, files); });
+    });
+  }
+
+  // ---- running ----
+  function nowIso() { return new Date().toISOString().replace(/\.\d{3}Z$/, "Z"); }
+
+  function run() {
+    if (!state.sample && !state.targets.length) { setStatus(T("ui.nothingYet")); return Promise.resolve(); }
+    setStatus(T("ui.working"));
+    var deep = $("deep").checked;
+    var p;
+    if (state.sample) p = C.runSample({ deep: deep, extraAdvisories: state.extra, userAdvisoryFiles: state.userFiles });
+    else {
+      var receipt = C.newReceipt();
+      Object.keys(state.ownFiles).forEach(function (k) { receipt.opened[k] = state.ownFiles[k]; });
+      p = C.runCheck({ fs: C.memoryFs(state.entries), targets: state.targets, deep: deep, extraAdvisories: state.extra, userAdvisoryFiles: state.userFiles, previous: state.previous, receipt: receipt, now: nowIso() });
+    }
+    return p.then(function (r) {
+      state.result = r;
+      renderReport();
+      $("results").hidden = false;
+      setStatus(state.previous && !state.sample ? T("ui.snapshotLoaded", { date: state.previousLabel }) : "");
+      $("results").scrollIntoView({ block: "start" });
+    }, function (e) { setStatus(String(e && e.message || e), true); });
+  }
+
+  // ---- report ----
+  function li(text, cls) { return el("li", cls, text); }
+  function itemNode(it, view) {
+    var d = el("div", "item b-" + it.bucket);
+    d.appendChild(el("h3", null, it.icon + " " + it.heading));
+    d.appendChild(el("div", "muted", it.sub));
+    if (it.summary.length) { var ul = el("ul"); it.summary.forEach(function (s) { ul.appendChild(li(s.text, "s-" + s.sev)); }); d.appendChild(ul); }
+    it.todo.forEach(function (td) { d.appendChild(el("div", "todo", "→ " + td)); });
+    if (it.sources.length) {
+      var src = el("div", "muted small", view.labels.sources + ": ");
+      it.sources.forEach(function (s, i) {
+        if (i) src.appendChild(document.createTextNode(" · "));
+        var a = el("a", null, s.title); a.href = /^https:\/\//.test(s.url) ? s.url : "#"; a.rel = "noopener noreferrer";
+        src.appendChild(a);
+        if (s.date) src.appendChild(document.createTextNode(" (" + s.date + ")"));
+      });
+      d.appendChild(src);
+    }
+    var det = el("details"); det.appendChild(el("summary", null, view.labels.details));
+    if (it.facts.length) { var fu = el("ul"); it.facts.forEach(function (f) { fu.appendChild(li(f)); }); det.appendChild(fu); }
+    if (it.caps.length) { det.appendChild(el("div", null, view.labels.caps)); var cu = el("ul"); it.caps.forEach(function (c) { cu.appendChild(li(c.text, c.tier >= 3 ? "t3" : "")); }); det.appendChild(cu); }
+    var tb = el("table");
+    it.details.forEach(function (row) { var tr = el("tr"); tr.appendChild(el("td", null, row[0])); tr.appendChild(el("td", null, row[1])); tb.appendChild(tr); });
+    det.appendChild(tb);
+    d.appendChild(det);
+    return d;
+  }
+
+  function renderReport() {
+    var view = C.buildView(state.result.report, lang, { context: "web" });
+    var box = $("report");
+    clear(box);
+    if (view.sampleBanner) box.appendChild(el("p", "banner", view.sampleBanner));
+    var v = el("section", "verdict v-" + view.verdict.code);
+    v.id = "verdict";
+    v.appendChild(el("div", "label", view.verdict.label));
+    v.appendChild(el("div", null, view.verdict.sentence));
+    v.appendChild(el("div", "muted", view.counts));
+    box.appendChild(v);
+    view.sections.forEach(function (sec) {
+      box.appendChild(el("h2", null, sec.icon + " " + sec.title + " (" + sec.items.length + ")"));
+      box.appendChild(el("p", "muted small", sec.help));
+      sec.items.forEach(function (it) { box.appendChild(itemNode(it, view)); });
+    });
+    var c = view.changes;
+    box.appendChild(el("h2", null, c.title || c.text));
+    if (c.title) {
+      if (c.lines.length) { var ul = el("ul"); c.lines.forEach(function (x) { ul.appendChild(li("[" + x.sevLabel + "] " + x.who + ": " + x.text, "s-" + x.sev)); }); box.appendChild(ul); }
+      if (c.text) box.appendChild(el("p", null, c.text));
+      if (c.quiet.length) { var qd = el("details"); qd.appendChild(el("summary", null, view.labels.details)); var qu = el("ul"); c.quiet.forEach(function (x) { qu.appendChild(li(x.who + ": " + x.text)); }); qd.appendChild(qu); box.appendChild(qd); }
+      if (c.note) box.appendChild(el("p", "muted small", c.note));
+    }
+    box.appendChild(el("h2", null, view.targets.title));
+    var tu = el("ul"); view.targets.lines.forEach(function (x) { tu.appendChild(li(x.text)); }); box.appendChild(tu);
+    box.appendChild(el("h2", null, view.receipt.title));
+    var rp = el("p", null, view.receipt.text); rp.id = "receipt"; box.appendChild(rp);
+    box.appendChild(el("h2", null, view.iocs.title));
+    var iu = el("ul"); view.iocs.lines.forEach(function (x) { iu.appendChild(li(x)); }); box.appendChild(iu);
+    box.appendChild(el("p", "muted small", view.advisoryTable));
+    box.appendChild(el("h2", null, view.notVisible.title));
+    var nu = el("ul"); view.notVisible.lines.forEach(function (x) { nu.appendChild(li(x)); }); box.appendChild(nu);
+  }
+
+  function stamp() { return nowIso().replace(/[-:]/g, "").replace("T", "-").replace("Z", ""); }
+  function download(name, text, type) {
+    var url = URL.createObjectURL(new Blob([text], { type: type }));
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.className = "offscreen";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+  }
+
+  // ---- wiring ----
+  function init() {
+    $("os").value = detectOs();
+    $("os").addEventListener("change", renderPaths);
+    $("lang-toggle").addEventListener("click", function () { lang = lang === "ja" ? "en" : "ja"; applyStatic(); });
+    $("try-sample").addEventListener("click", function () { state = fresh(); state.sample = true; run(); });
+    $("check-mine").addEventListener("click", function () { $("pick").scrollIntoView({ block: "start" }); $("pick-folder").focus(); });
+    $("pick-folder").addEventListener("click", function () { state.pendingApp = null; $("dir-input").click(); });
+    $("pick-file").addEventListener("click", function () { state.pendingApp = null; $("file-input").click(); });
+    $("dir-input").addEventListener("change", function (e) {
+      if (state.sample) state = Object.assign(fresh(), { pendingApp: state.pendingApp });
+      var ok = fromFileList(e.target.files);
+      e.target.value = "";
+      if (ok) run();
+    });
+    $("file-input").addEventListener("change", function (e) {
+      if (state.sample) state = Object.assign(fresh(), { pendingApp: state.pendingApp });
+      var files = Array.prototype.slice.call(e.target.files || []);
+      e.target.value = "";
+      files.reduce(function (p, f) { return p.then(function (acc) { return addSingleFile(f).then(function (ok) { return acc || ok; }); }); }, Promise.resolve(false)).then(function (ok) { if (ok && (state.targets.length || state.result)) run(); });
+    });
+    $("snap-input").addEventListener("change", function (e) {
+      var f = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      f.text().then(function (txt) {
+        var pj = C.parseJsonText(txt);
+        if (!pj.ok || !useSnapshot(pj.value, f.name)) { setStatus(T("ui.snapshotBad"), true); return; }
+        if (state.sample) { setStatus(T("ui.snapshotLoaded", { date: state.previousLabel })); return; }
+        run();
+      });
+    });
+    var drop = $("drop");
+    drop.addEventListener("dragover", function (e) { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+    drop.addEventListener("drop", function (e) {
+      e.preventDefault(); drop.classList.remove("over");
+      if (state.sample) state = fresh();
+      var items = Array.prototype.slice.call((e.dataTransfer && e.dataTransfer.items) || []);
+      var jobs = items.map(function (it) { var en = it.webkitGetAsEntry ? it.webkitGetAsEntry() : null; if (!en) return Promise.resolve(false); if (en.isDirectory) return walkDropped(en); return new Promise(function (res) { en.file(function (f) { res(addSingleFile(f)); }, function () { res(false); }); }); });
+      Promise.all(jobs).then(function (oks) { if (oks.some(Boolean)) run(); });
+    });
+    drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("dir-input").click(); } });
+    $("deep").addEventListener("change", function () { if (state.result) run(); });
+    $("save-snapshot").addEventListener("click", function () { if (state.result) download("ext-gauge-snapshot-" + stamp() + ".json", JSON.stringify(state.result.snapshot, null, 2) + "\n", "application/json"); });
+    $("compare").addEventListener("click", function () { $("snap-input").click(); });
+    $("save-html").addEventListener("click", function () { if (state.result) download("ext-gauge-report-" + stamp() + ".html", C.renderHtml(C.buildView(state.result.report, lang, { context: "web" })), "text/html"); });
+    $("save-json").addEventListener("click", function () { if (state.result) download("ext-gauge-report-" + stamp() + ".json", JSON.stringify(state.result.report, null, 2) + "\n", "application/json"); });
+    $("clear").addEventListener("click", function () { state = fresh(); $("results").hidden = true; clear($("report")); setStatus(""); window.scrollTo(0, 0); });
+    applyStatic();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

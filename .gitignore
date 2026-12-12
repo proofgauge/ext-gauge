@@ -1,0 +1,4 @@
+node_modules/
+ext-gauge-report.html
+*.log
+.DS_Store

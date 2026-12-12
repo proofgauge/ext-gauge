@@ -1,0 +1,2496 @@
+{
+ "retrievedAt": "2026-12-13",
+ "note": "Trimmed, fact-only manifests derived from public packages (Open VSX, Chrome Web Store update endpoint, addons.mozilla.org). Only the fields ext-gauge reads; contributes values emptied. Package SHA-256 is of the downloaded file.",
+ "vscode": [
+  {
+   "package": "dbaeumer.vscode-eslint.vsix",
+   "sha256": "ca5334d46f6a39079e751ef4601bfc9f86bc3a46483e87291ec609239d161308",
+   "fileCount": 14,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "dbaeumer",
+    "name": "vscode-eslint",
+    "displayName": "ESLint",
+    "version": "3.0.34",
+    "main": "./client/out/extension",
+    "activationEvents": [
+     "onStartupFinished"
+    ],
+    "extensionKind": [
+     "workspace"
+    ],
+    "capabilities": {
+     "virtualWorkspaces": {
+      "supported": false,
+      "description": "Using ESLint is not possible in virtual workspaces."
+     },
+     "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The extension requires workspace trust because it loads configuration files and code from the workspace and executes it."
+     }
+    },
+    "engines": {
+     "vscode": "^1.90.0"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/Microsoft/vscode-eslint.git"
+    },
+    "contributes": {
+     "configuration": {},
+     "commands": {},
+     "taskDefinitions": {},
+     "jsonValidation": {},
+     "languages": {}
+    }
+   }
+  },
+  {
+   "package": "eamodio.gitlens.vsix",
+   "sha256": "44a899c0582ba71b854dbf95ef669baabefb8e1ef5509af86adcc31cb4f30dbf",
+   "fileCount": 236,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "eamodio",
+    "name": "gitlens",
+    "displayName": "GitLens — Git supercharged",
+    "version": "2026.12.120409",
+    "main": "./dist/gitlens.js",
+    "browser": "./dist/browser/gitlens.js",
+    "activationEvents": [
+     "onFileSystem:gitlens",
+     "onStartupFinished",
+     "onTerminal:*",
+     "onUri",
+     "onWebviewPanel:gitlens.graph",
+     "onWebviewPanel:gitlens.patchDetails",
+     "onWebviewPanel:gitlens.settings",
+     "onWebviewPanel:gitlens.timeline"
+    ],
+    "capabilities": {
+     "virtualWorkspaces": true,
+     "untrustedWorkspaces": {
+      "supported": "limited"
+     }
+    },
+    "engines": {
+     "node": ">= 24",
+     "pnpm": ">= 11.0.0",
+     "vscode": "^1.101.0"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/gitkraken/vscode-gitlens.git"
+    },
+    "contributes": {
+     "mcpServerDefinitionProviders": {},
+     "configuration": {},
+     "configurationDefaults": {},
+     "colors": {},
+     "commands": {},
+     "icons": {},
+     "menus": {},
+     "submenus": {},
+     "keybindings": {},
+     "customEditors": {},
+     "resourceLabelFormatters": {},
+     "viewsContainers": {},
+     "viewsWelcome": {},
+     "views": {},
+     "walkthroughs": {}
+    }
+   }
+  },
+  {
+   "package": "esbenp.prettier-vscode.vsix",
+   "sha256": "fb730ea4306d09cdc0a3aaa9e9baae28058cc97a4fbfce8b056b377a0639a9fe",
+   "fileCount": 88,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "esbenp",
+    "name": "prettier-vscode",
+    "displayName": "Prettier - Code formatter",
+    "version": "12.4.0",
+    "main": "./dist/extension.js",
+    "browser": "./dist/web-extension.cjs",
+    "activationEvents": [
+     "onStartupFinished"
+    ],
+    "extensionKind": [
+     "workspace"
+    ],
+    "capabilities": {
+     "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Formatting works with bundled Prettier and VS Code settings. Local config files (.prettierrc), ignore files, and plugins are not available in virtual workspaces."
+     },
+     "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "%ext.capabilities.untrustedWorkspaces.description%",
+      "restrictedConfigurations": [
+       "prettier.documentSelectors",
+       "prettier.resolveGlobalModules",
+       "prettier.ignorePath",
+       "prettier.prettierPath",
+       "prettier.configPath",
+       "prettier.useEditorConfig",
+       "prettier.resolveGlobalModules",
+       "prettier.withNodeModules"
+      ]
+     }
+    },
+    "engines": {
+     "vscode": "^1.101.0"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/prettier/prettier-vscode.git"
+    },
+    "contributes": {
+     "configuration": {},
+     "jsonValidation": {},
+     "languages": {},
+     "commands": {}
+    }
+   }
+  },
+  {
+   "package": "ms-python.python.vsix",
+   "sha256": "ab95ae47f4ad9e0afac45c49195446a48b4239121f7ce44c8809ae1915203a6e",
+   "fileCount": 2383,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "ms-python",
+    "name": "python",
+    "displayName": "Python",
+    "version": "2026.14.0",
+    "main": "./out/client/extension",
+    "browser": "./dist/extension.browser.js",
+    "activationEvents": [
+     "onDebugInitialConfigurations",
+     "onLanguage:python",
+     "onDebugResolve:python",
+     "onCommand:python.copilotSetupTests",
+     "workspaceContains:mspythonconfig.json",
+     "workspaceContains:pyproject.toml",
+     "workspaceContains:Pipfile",
+     "workspaceContains:setup.py",
+     "workspaceContains:requirements.txt",
+     "workspaceContains:pylock.toml",
+     "workspaceContains:**/pylock.*.toml",
+     "workspaceContains:manage.py",
+     "workspaceContains:app.py",
+     "workspaceContains:.venv",
+     "workspaceContains:.conda",
+     "onLanguageModelTool:get_python_environment_details",
+     "onLanguageModelTool:get_python_executable_details",
+     "onLanguageModelTool:install_python_packages",
+     "onLanguageModelTool:configure_python_environment",
+     "onLanguageModelTool:create_virtual_environment",
+     "onTerminalShellIntegration:python"
+    ],
+    "extensionPack": [
+     "ms-python.vscode-pylance",
+     "ms-python.debugpy",
+     "ms-python.vscode-python-envs"
+    ],
+    "capabilities": {
+     "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The Python extension is not available in untrusted workspaces. Use Pylance to get partial IntelliSense support for Python files."
+     },
+     "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Only Partial IntelliSense supported."
+     }
+    },
+    "engines": {
+     "vscode": "^1.95.0"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/Microsoft/vscode-python"
+    },
+    "contributes": {
+     "problemMatchers": {},
+     "walkthroughs": {},
+     "breakpoints": {},
+     "commands": {},
+     "configuration": {},
+     "debuggers": {},
+     "grammars": {},
+     "jsonValidation": {},
+     "keybindings": {},
+     "languages": {},
+     "menus": {},
+     "submenus": {},
+     "viewsWelcome": {},
+     "yamlValidation": {},
+     "languageModelTools": {}
+    }
+   }
+  },
+  {
+   "package": "nrwl.angular-console.vsix",
+   "sha256": "3d38fb33857a3a6b1b62be9bdf920f05f06be1bd793977de1352c1062758d04d",
+   "fileCount": 167,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "nrwl",
+    "name": "angular-console",
+    "displayName": "Nx Console",
+    "version": "18.104.0",
+    "main": "main.js",
+    "activationEvents": [
+     "onStartupFinished",
+     "onUri"
+    ],
+    "extensionDependencies": [
+     "vscode.git"
+    ],
+    "engines": {
+     "vscode": "^1.99.3"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/nrwl/nx-console.git"
+    },
+    "contributes": {
+     "typescriptServerPlugins": {},
+     "menus": {},
+     "mcpServerDefinitionProviders": {},
+     "commands": {},
+     "configuration": {},
+     "problemMatchers": {},
+     "taskDefinitions": {},
+     "viewsContainers": {},
+     "viewsWelcome": {},
+     "walkthroughs": {},
+     "views": {}
+    }
+   }
+  },
+  {
+   "package": "redhat.vscode-yaml.vsix",
+   "sha256": "6a559e168c437faca19783d14c0b529ecc36a20db80dd04b456d1e6a35751a89",
+   "fileCount": 45,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "redhat",
+    "name": "vscode-yaml",
+    "displayName": "YAML",
+    "version": "2.1.2026121108",
+    "main": "./dist/extension",
+    "browser": "./dist/extension-web",
+    "activationEvents": [
+     "onLanguage:yaml",
+     "onLanguage:yaml-textmate",
+     "onLanguage:yaml-tmlanguage",
+     "onLanguage:ansible",
+     "onLanguage:azure-pipelines",
+     "onLanguage:dockercompose",
+     "onLanguage:github-actions-workflow",
+     "onLanguage:home-assistant",
+     "onLanguage:manifest-yaml",
+     "onLanguage:spring-boot-properties-yaml"
+    ],
+    "extensionDependencies": [],
+    "capabilities": {
+     "untrustedWorkspaces": {
+      "supported": true
+     },
+     "virtualWorkspaces": true
+    },
+    "engines": {
+     "npm": ">=7.0.0",
+     "vscode": "^1.91.0"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/redhat-developer/vscode-yaml"
+    },
+    "contributes": {
+     "languages": {},
+     "grammars": {},
+     "configuration": {},
+     "configurationDefaults": {}
+    }
+   }
+  },
+  {
+   "package": "usernamehw.errorlens.vsix",
+   "sha256": "b236000f50998b992289b2d354dcbd4fc99b64c75850eebcbb986f7a210c34f4",
+   "fileCount": 30,
+   "nativeBinaries": [],
+   "packageJson": {
+    "publisher": "usernamehw",
+    "name": "errorlens",
+    "displayName": "Error Lens",
+    "version": "3.30.0",
+    "main": "./dist/extension.js",
+    "browser": "./dist/extension.js",
+    "activationEvents": [
+     "onStartupFinished"
+    ],
+    "extensionKind": [
+     "ui",
+     "workspace"
+    ],
+    "engines": {
+     "vscode": "^1.107.0",
+     "npm": ">=10.0.0"
+    },
+    "repository": {
+     "type": "git",
+     "url": "https://github.com/usernamehw/vscode-error-lens"
+    },
+    "contributes": {
+     "commands": {},
+     "configuration": {},
+     "colors": {}
+    }
+   }
+  }
+ ],
+ "chromium": [
+  {
+   "id": "aapbdbdomjkkjkaonfhkkikfgjllcleb",
+   "sha256": "f2717e06e01c458959f5935c45eb2bff9286ca66cff0fc51980803f3a3dbd1fd",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Google Translate",
+    "version": "2.0.18",
+    "author": {
+     "email": "google-translate-chrome-extension-owners@google.com"
+    },
+    "default_locale": "en",
+    "permissions": [
+     "activeTab",
+     "contextMenus",
+     "storage",
+     "offscreen",
+     "scripting"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "all_frames": true
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "background": {
+     "service_worker": "main_compiled.js"
+    }
+   }
+  },
+  {
+   "id": "bmnlcjabgnpnenekpadlanbbkooimhnj",
+   "sha256": "1ebb4e21c987c7aec9a30e8254f34a9afd77853b82d09f53683982f066a233a4",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Honey: Automated Coupons & Rewards",
+    "version": "19.8.0",
+    "default_locale": "en",
+    "permissions": [
+     "alarms",
+     "cookies",
+     "storage",
+     "unlimitedStorage",
+     "scripting",
+     "webRequest",
+     "offscreen"
+    ],
+    "host_permissions": [
+     "http://*/*",
+     "https://*/*"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_end",
+      "all_frames": false
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "script-src 'self'; object-src 'self';",
+     "isolated_world": "script-src 'self'; object-src 'self';"
+    },
+    "background": {
+     "service_worker": "h0.js"
+    }
+   }
+  },
+  {
+   "id": "cfhdojbkjhnklbpkdaibdccddilifddb",
+   "sha256": "4b4dfbdc1e80eb26a0fd2a1412e6e9d90a9ccd9d567e47e3f0b89f64ed2a73ae",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Adblock Plus - free ad blocker",
+    "version": "4.55.0",
+    "author": "eyeo GmbH",
+    "default_locale": "en_US",
+    "permissions": [
+     "alarms",
+     "contextMenus",
+     "declarativeNetRequestWithHostAccess",
+     "notifications",
+     "scripting",
+     "storage",
+     "tabs",
+     "unlimitedStorage",
+     "webNavigation",
+     "webRequest"
+    ],
+    "host_permissions": [
+     "<all_urls>"
+    ],
+    "optional_permissions": [
+     "contentSettings",
+     "management"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://*.youtube.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://youtube.com/*",
+       "https://www.youtube.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://accounts.adblockplus.org/*",
+       "https://*.myaccount.adblockplus.org/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://adblockplus.org/*",
+       "https://new.adblockplus.org/*",
+       "https://welcome.adblockplus.org/*",
+       "https://accounts.adblockplus.org/*",
+       "https://*.myaccount.adblockplus.org/*",
+       "https://getadblock.com/*",
+       "https://vpn.getadblock.com/*",
+       "https://*.myaccount.getadblock.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://adblockplus.org/*",
+       "https://new.adblockplus.org/*",
+       "https://welcome.adblockplus.org/*",
+       "https://accounts.adblockplus.org/*",
+       "https://*.myaccount.adblockplus.org/*"
+      ],
+      "run_at": "document_idle"
+     },
+     {
+      "matches": [
+       "https://adblockplus.org/*",
+       "https://welcome.adblockplus.org/*",
+       "https://*.myaccount.adblockplus.org/*"
+      ],
+      "run_at": "document_idle"
+     },
+     {
+      "matches": [
+       "https://btloader.com/trustedIframe.html?o=*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://*.youtube.com/*",
+       "*://*.facebook.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     }
+    ],
+    "externally_connectable": {
+     "ids": [
+      "cfhdojbkjhnklbpkdaibdccddilifddb",
+      "gighmmpiobklfepjocnamgkkbiglidom",
+      "gmgoamodcdcjnbaobigkjelfplakmdhh",
+      "ndcileolkflehcjpmjnfbnaibdcgglog",
+      "oidhhegpmlfpoeialbgcdocjalghfpkp"
+     ]
+    },
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "background": {
+     "service_worker": "background.js"
+    }
+   }
+  },
+  {
+   "id": "ddkjiahejlhfcafbddmgiahcphecmpfh",
+   "sha256": "d475be0990b1969cc5452d2621fe1261bd4d4bdf4ab2cb87b83afb5f62a9ecb8",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "uBlock Origin Lite",
+    "version": "2026.1210.1510",
+    "author": "Raymond Hill",
+    "default_locale": "en",
+    "permissions": [
+     "activeTab",
+     "alarms",
+     "declarativeNetRequest",
+     "offscreen",
+     "scripting",
+     "storage",
+     "unlimitedStorage",
+     "userScripts"
+    ],
+    "host_permissions": [
+     "<all_urls>"
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "background": {
+     "service_worker": "/js/background.js",
+     "type": "module"
+    },
+    "incognito": "split"
+   }
+  },
+  {
+   "id": "eimadpbcbfnmbkopoojfekhnkhdbieeh",
+   "sha256": "0b7857ae92fd3aeab4292bb755aa0f108de6b68bc12f18d0c87fe757cdd40a9d",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Dark Reader",
+    "version": "4.9.135",
+    "author": "Alexander Shutau",
+    "default_locale": "en",
+    "permissions": [
+     "alarms",
+     "fontSettings",
+     "scripting",
+     "storage"
+    ],
+    "host_permissions": [
+     "*://*/*"
+    ],
+    "optional_permissions": [
+     "contextMenus"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src * data:; connect-src *; navigate-to 'self' https://darkreader.org/* https://github.com/darkreader/darkreader/blob/main/CONTRIBUTING.md https://github.com/darkreader/darkreader https://twitter.com/darkreaderapp; media-src 'none'; child-src 'none'; worker-src 'none'; object-src 'none'"
+    },
+    "background": {
+     "service_worker": "background/index.js"
+    }
+   }
+  },
+  {
+   "id": "fmkadmapgofadopljbjfkapdkoienihi",
+   "sha256": "d92e1122a16362cc5510927068a5b1a8d50b43e1f3be25c3117f7c005807b302",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "React Developer Tools",
+    "version": "8.0.0",
+    "permissions": [
+     "scripting",
+     "storage",
+     "tabs"
+    ],
+    "host_permissions": [
+     "<all_urls>"
+    ],
+    "optional_permissions": [
+     "clipboardWrite"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start"
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "background": {
+     "service_worker": "build/background.js"
+    }
+   }
+  },
+  {
+   "id": "ghbmnnjooekpmoecnnnilnnbdlolhkhi",
+   "sha256": "7bec0ea6d2d9b04a21eade9a608789f0b706d663f7fb98483eb9cf1071f12d0b",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Google Docs Offline",
+    "version": "1.113.1",
+    "author": {
+     "email": "docs-hosted-app-own@google.com"
+    },
+    "default_locale": "en_US",
+    "permissions": [
+     "alarms",
+     "storage",
+     "unlimitedStorage",
+     "offscreen"
+    ],
+    "host_permissions": [
+     "https://docs.google.com/*",
+     "https://drive.google.com/*"
+    ],
+    "externally_connectable": {
+     "matches": [
+      "https://docs.google.com/*",
+      "https://drive.google.com/*",
+      "https://drive-autopush.corp.google.com/*",
+      "https://drive-daily-0.corp.google.com/*",
+      "https://drive-daily-1.corp.google.com/*",
+      "https://drive-daily-2.corp.google.com/*",
+      "https://drive-daily-3.corp.google.com/*",
+      "https://drive-daily-4.corp.google.com/*",
+      "https://drive-daily-5.corp.google.com/*",
+      "https://drive-daily-6.corp.google.com/*",
+      "https://drive-preprod.corp.google.com/*",
+      "https://drive-staging.corp.google.com/*"
+     ]
+    },
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "background": {
+     "service_worker": "service_worker_bin_prod.js"
+    }
+   }
+  },
+  {
+   "id": "gighmmpiobklfepjocnamgkkbiglidom",
+   "sha256": "837c952f3cb20481fd94e0af30fcb567f34e50cd8e63f2283cc670ac52fffb6d",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "AdBlock — block ads across the web",
+    "version": "6.57.0",
+    "author": "Adblock, Inc.",
+    "default_locale": "en_US",
+    "permissions": [
+     "alarms",
+     "contextMenus",
+     "declarativeNetRequestWithHostAccess",
+     "idle",
+     "notifications",
+     "scripting",
+     "storage",
+     "tabs",
+     "unlimitedStorage",
+     "webNavigation",
+     "webRequest"
+    ],
+    "host_permissions": [
+     "<all_urls>"
+    ],
+    "optional_permissions": [
+     "management"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://getadblock.com/*",
+       "https://*.dev.getadblock.com/*",
+       "https://*.myaccount.getadblock.com/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://*.youtube.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://youtube.com/*",
+       "https://www.youtube.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://getadblock.com/*",
+       "https://vpn.getadblock.com/*",
+       "https://*.dev.getadblock.com/*",
+       "https://*.myaccount.getadblock.com/*",
+       "https://adblockplus.org/*",
+       "https://new.adblockplus.org/*",
+       "https://welcome.adblockplus.org/*",
+       "https://accounts.adblockplus.org/*",
+       "https://*.myaccount.adblockplus.org/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://btloader.com/trustedIframe.html?o=*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://*.youtube.com/*",
+       "*://*.facebook.com/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://getadblock.com/*",
+       "https://*.dev.getadblock.com/*",
+       "https://*.myaccount.getadblock.com/*"
+      ],
+      "run_at": "document_idle"
+     }
+    ],
+    "externally_connectable": {
+     "ids": [
+      "cfhdojbkjhnklbpkdaibdccddilifddb",
+      "gighmmpiobklfepjocnamgkkbiglidom",
+      "gmgoamodcdcjnbaobigkjelfplakmdhh",
+      "ndcileolkflehcjpmjnfbnaibdcgglog",
+      "oidhhegpmlfpoeialbgcdocjalghfpkp"
+     ]
+    },
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "background": {
+     "service_worker": "abp-background.js"
+    }
+   }
+  },
+  {
+   "id": "gppongmhjkpfnbhagpmjfkannfbllamg",
+   "sha256": "2075fcc0ed09ca89d417afb52fbd7138486a99ab7f644c7b10689b3634cb80e7",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Wappalyzer - Technology profiler",
+    "version": "6.12.9",
+    "author": "Wappalyzer",
+    "homepage_url": "https://www.wappalyzer.com/",
+    "default_locale": "en",
+    "permissions": [
+     "cookies",
+     "storage",
+     "tabs",
+     "webRequest"
+    ],
+    "host_permissions": [
+     "http://*/*",
+     "https://*/*"
+    ],
+    "optional_permissions": [
+     "downloads"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "run_at": "document_idle"
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "background": {
+     "service_worker": "js/background.js",
+     "scripts": [
+      "js/wappalyzer.js",
+      "js/utils.js",
+      "js/index.js"
+     ]
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "wappalyzer@crunchlabz.com",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+       "required": [
+        "none"
+       ],
+       "optional": [
+        "browsingActivity",
+        "websiteContent",
+        "technicalAndInteraction",
+        "authenticationInfo"
+       ]
+      }
+     },
+     "gecko_android": {
+      "strict_min_version": "142.0"
+     }
+    }
+   }
+  },
+  {
+   "id": "hdokiejnpimakedhajhdlcegeplioahd",
+   "sha256": "79456fdb86d2b600a33d3ad22fe7ebbb8eb706d4e4c7b0e4a8758b46d7d6f1af",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "LastPass: Free Password Manager",
+    "version": "4.159.0",
+    "author": "LastPass",
+    "default_locale": "en",
+    "permissions": [
+     "scripting",
+     "tabs",
+     "notifications",
+     "contextMenus",
+     "storage",
+     "unlimitedStorage",
+     "webNavigation",
+     "webRequest",
+     "webRequestAuthProvider",
+     "offscreen",
+     "alarms",
+     "cookies",
+     "declarativeNetRequest"
+    ],
+    "host_permissions": [
+     "http://*/*",
+     "https://*/*"
+    ],
+    "optional_permissions": [
+     "privacy",
+     "clipboardWrite"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*"
+      ],
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://lastpass.com/vault/*",
+       "https://lastpass.com/migrate/*"
+      ],
+      "run_at": "document_start"
+     },
+     {
+      "matches": [
+       "https://lastpass.com/*",
+       "https://backoffice.lastpass.com/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://signup.lastpass.com/*"
+      ],
+      "run_at": "document_start"
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "default-src 'self'; frame-src 'self' https://lastpass.com https://lastpass.eu; connect-src 'self' https://*/.well-known/webauthn https://lastpass.com https://login.microsoftonline.com https://graph.microsoft.com https://login.microsoftonline.us https://graph.microsoft.us https://*.oktapreview.com https://*.okta.com https://*.okta-emea.com https://*.pingone.com https://*.pingone.ca https://*.pingone.eu https://*.pingone.asia https://accounts.google.com https://www.googleapis.com https://openidconnect.googleapis.com https://content.googleapis.com https://*.onelogin.com https://accounts.lastpass.com wss://*.lastpass.com wss://*.lastpass.eu https://*.lastpass.com https://lastpass.eu https://browser-intake-datadoghq.com https://api.pwnedpasswords.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline';"
+    },
+    "background": {
+     "service_worker": "background-redux-new.js"
+    }
+   }
+  },
+  {
+   "id": "kbfnbcaeplbcioakkpcpgfkobkghlhen",
+   "sha256": "c5fbc2fcb82e7ae5f8fe7ec9db79bd83afe3907d9ab88eaf05172d40312beb22",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Grammarly: AI Writing Assistant and Grammar Checker App",
+    "version": "14.1355.0",
+    "permissions": [
+     "scripting",
+     "sidePanel",
+     "offscreen",
+     "tabs",
+     "notifications",
+     "cookies",
+     "identity",
+     "storage"
+    ],
+    "host_permissions": [
+     "http://*/*",
+     "https://*/*"
+    ],
+    "optional_permissions": [
+     "nativeMessaging",
+     "clipboardRead"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://docs.google.com/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "*://*.atlassian.net/*",
+       "*://mail.google.com/*",
+       "*://*.mail.google.com/*",
+       "*://quora.com/*",
+       "*://*.quora.com/*",
+       "*://*.slack.com/*",
+       "*://*.blackboard.com/*",
+       "*://*.blogger.com/*",
+       "*://publish.buffer.com/*",
+       "*://*.publish.buffer.com/*",
+       "*://facebook.com/*",
+       "*://*.facebook.com/*",
+       "*://calendar.google.com/*",
+       "*://*.calendar.google.com/*",
+       "*://keep.google.com/*",
+       "*://*.keep.google.com/*",
+       "*://intercom.io/*",
+       "*://*.intercom.io/*",
+       "*://linkedin.com/*",
+       "*://*.linkedin.com/*",
+       "*://medium.com/*",
+       "*://*.medium.com/*",
+       "*://messenger.com/*",
+       "*://*.messenger.com/*",
+       "*://teams.microsoft.com/*",
+       "*://*.teams.microsoft.com/*",
+       "*://translate.google.com/*",
+       "*://*.translate.google.com/*",
+       "*://reddit.com/*",
+       "*://*.reddit.com/*",
+       "*://youtube.com/*",
+       "*://*.youtube.com/*",
+       "*://twitter.com/*",
+       "*://*.twitter.com/*",
+       "*://x.com/*",
+       "*://*.x.com/*",
+       "*://*.lightning.force.com/*",
+       "*://trello.com/*",
+       "*://*.trello.com/*",
+       "*://upwork.com/*",
+       "*://*.upwork.com/*",
+       "*://web.whatsapp.com/*",
+       "*://*.web.whatsapp.com/*",
+       "*://wix.com/*",
+       "*://*.wix.com/*",
+       "*://wordpress.com/*",
+       "*://*.wordpress.com/*",
+       "*://*.zendesk.com/*",
+       "*://wattpad.com/*",
+       "*://*.wattpad.com/*",
+       "*://onlinechatdashboard.com/*",
+       "*://*.onlinechatdashboard.com/*",
+       "*://wordcounter.net/*",
+       "*://*.wordcounter.net/*",
+       "*://fiverr.com/*",
+       "*://*.fiverr.com/*",
+       "*://educationperfect.com/*",
+       "*://*.educationperfect.com/*",
+       "*://apclassroom.collegeboard.org/*",
+       "*://*.apclassroom.collegeboard.org/*",
+       "*://studio.youtube.com/*",
+       "*://*.studio.youtube.com/*",
+       "*://chat.google.com/*",
+       "*://*.chat.google.com/*",
+       "*://twitch.tv/*",
+       "*://*.twitch.tv/*",
+       "*://papago.naver.com/*",
+       "*://*.papago.naver.com/*",
+       "*://readworks.org/*",
+       "*://*.readworks.org/*",
+       "*://app.nearpod.com/*",
+       "*://*.app.nearpod.com/*",
+       "*://mail.aol.com/*",
+       "*://*.mail.aol.com/*",
+       "*://github.com/*",
+       "*://*.github.com/*",
+       "*://coursera.org/*",
+       "*://*.coursera.org/*",
+       "*://commonlit.org/*",
+       "*://*.commonlit.org/*",
+       "*://classroom.google.com/*",
+       "*://*.classroom.google.com/*",
+       "*://app.seesaw.me/*",
+       "*://*.app.seesaw.me/*",
+       "*://forms.office.com/*",
+       "*://*.forms.office.com/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://outlook.live.com/*",
+       "*://*.outlook.live.com/*",
+       "*://outlook.office.com/*",
+       "*://*.outlook.office.com/*",
+       "*://outlook.cloud.microsoft/*",
+       "*://*.outlook.cloud.microsoft/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "*://docs.google.com/document/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "*://docs.google.com/document/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "*://docs.google.com/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://*.overleaf.com/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "*://officeapps.live.com/*",
+       "*://*.officeapps.live.com/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://zoom.us/",
+       "https://*.zoom.us/s/*",
+       "https://*.zoom.us/j/*",
+       "https://zoomdev.us/",
+       "https://*.zoomdev.us/s/*",
+       "https://*.zoomdev.us/j/*",
+       "https://zoomgov.com/",
+       "https://*.zoomgov.com/s/*",
+       "https://*.zoomgov.com/j/*",
+       "https://meet.google.com/",
+       "https://meet.google.com/landing",
+       "https://meet.google.com/new*",
+       "https://meet.google.com/?*",
+       "https://meet.google.com/*-*-*",
+       "https://teams.live.com/dl/launcher/*",
+       "https://teams.microsoft.com/dl/launcher/*",
+       "https://teams.cloud.microsoft/dl/launcher/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "https://zoom.us/",
+       "https://*.zoom.us/s/*",
+       "https://*.zoom.us/j/*",
+       "https://zoomdev.us/",
+       "https://*.zoomdev.us/s/*",
+       "https://*.zoomdev.us/j/*",
+       "https://zoomgov.com/",
+       "https://*.zoomgov.com/s/*",
+       "https://*.zoomgov.com/j/*",
+       "https://meet.google.com/",
+       "https://meet.google.com/landing",
+       "https://meet.google.com/new*",
+       "https://meet.google.com/?*",
+       "https://meet.google.com/*-*-*",
+       "https://teams.live.com/dl/launcher/*",
+       "https://teams.microsoft.com/dl/launcher/*",
+       "https://teams.cloud.microsoft/dl/launcher/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+     }
+    ],
+    "externally_connectable": {
+     "matches": [
+      "https://*.grammarly.com/*"
+     ]
+    },
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "content_security_policy": {
+     "extension_pages": "default-src 'none'; font-src 'self' data:; img-src * data: blob:; media-src https://assets.extension.grammarly.com; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self' https://d3ttvzt45fz9bg.cloudfront.net https://coda.io https://docs.superhuman.com https://mcp-sandbox.codahosted.io https://*.mcp-sandbox.codahosted.io; connect-src https://auth.grammarly.com https://assets.grammarly.com/ https://data.grammarly.com https://capi.grammarly.com https://dox.grammarly.com https://institution.grammarly.com wss://capi.grammarly.com https://gnar.grammarly.com https://in.grammarly.com https://f-log.grammarly.io https://f-log-extension.grammarly.io https://f-log-editor.grammarly.io https://f-log-inkwell.grammarly.io https://config.extension.grammarly.com https://chipmunk.grammarly.com https://treatment.grammarly.com https://gates.grammarly.com https://goldengate.grammarly.com https://femetrics.grammarly.io https://extension.femetrics.grammarly.io https://inkwell.femetrics.grammarly.io https://rwsgfy.grammarly.com https://assets.extension.grammarly.com https://api.iterable.com https://skills.grammarly.com https://skills-proxy.grammarly.com https://gateway.grammarly.com wss://gateway.grammarly.com https://coda.grammarly.com https://coda.io https://codahosted.io https://gr-core-prod-assistant-file.s3.amazonaws.com https://gr-core-prod-assistant-file.s3.us-east-1.amazonaws.com https://gr-core-prod-go-chat-attachment.s3.amazonaws.com https://gr-core-prod-go-chat-attachment.s3.us-east-1.amazonaws.com https://gr-preprod-core-assistant-file.s3.amazonaws.com https://gr-preprod-core-assistant-file.s3.us-east-1.amazonaws.com https://gr-preprod-core-go-chat-attachment.s3.amazonaws.com https://gr-preprod-core-go-chat-attachment.s3.us-east-1.amazonaws.com https://gr-qa-core-assistant-file.s3.amazonaws.com https://gr-qa-core-assistant-file.s3.us-east-1.amazonaws.com https://gr-qa-core-go-chat-attachment.s3.amazonaws.com https://gr-qa-core-go-chat-attachment.s3.us-east-1.amazonaws.com https://coda-us-west-2-prod-go-uploads.s3.us-west-2.amazonaws.com https://subscription.grammarly.com https://id.superhuman.com https://gnar.superhuman.com https://capi.superhuman.com https://data.superhuman.com https://gateway.superhuman.com wss://gateway.superhuman.com https://dox.superhuman.com https://institution.superhuman.com https://in.superhuman.com https://f-log-extension.superhuman.io https://f-log-editor.superhuman.io https://f-log-inkwell.superhuman.io https://config.extension.superhuman.com https://chipmunk.superhuman.com https://treatment.superhuman.com https://gates.superhuman.com https://subscription.superhuman.com ;  report-uri https://f-log-extension.grammarly.io/logv2; "
+    },
+    "background": {
+     "service_worker": "sw.js"
+    }
+   }
+  },
+  {
+   "id": "pkehgijcmpdhfbdbbnkijodmdjhbjlgp",
+   "sha256": "8b9903bc23c13b7861590116390142a0cd09b2a32fcf7364ab4c9500241669a7",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Privacy Badger",
+    "version": "2026.9.15.2",
+    "author": {
+     "email": "eff.software.projects@gmail.com"
+    },
+    "default_locale": "en_US",
+    "permissions": [
+     "alarms",
+     "declarativeNetRequest",
+     "privacy",
+     "scripting",
+     "storage",
+     "tabs",
+     "webNavigation",
+     "webRequest"
+    ],
+    "host_permissions": [
+     "<all_urls>"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "https://*.facebook.com/*",
+       "http://*.facebook.com/*",
+       "https://*.messenger.com/*",
+       "http://*.messenger.com/*",
+       "*://*.facebookcorewwwi.onion/*"
+      ],
+      "run_at": "document_idle"
+     },
+     {
+      "matches": [
+       "https://docs.google.com/*",
+       "http://docs.google.com/*",
+       "https://mail.google.com/*",
+       "http://mail.google.com/*",
+       "https://www.google.com/*",
+       "http://www.google.com/*",
+       "https://www.google.ad/*",
+       "http://www.google.ad/*",
+       "https://www.google.ae/*",
+       "http://www.google.ae/*",
+       "https://www.google.com.af/*",
+       "http://www.google.com.af/*",
+       "https://www.google.com.ag/*",
+       "http://www.google.com.ag/*",
+       "https://www.google.com.ai/*",
+       "http://www.google.com.ai/*",
+       "https://www.google.al/*",
+       "http://www.google.al/*",
+       "https://www.google.am/*",
+       "http://www.google.am/*",
+       "https://www.google.co.ao/*",
+       "http://www.google.co.ao/*",
+       "https://www.google.com.ar/*",
+       "http://www.google.com.ar/*",
+       "https://www.google.as/*",
+       "http://www.google.as/*",
+       "https://www.google.at/*",
+       "http://www.google.at/*",
+       "https://www.google.com.au/*",
+       "http://www.google.com.au/*",
+       "https://www.google.az/*",
+       "http://www.google.az/*",
+       "https://www.google.ba/*",
+       "http://www.google.ba/*",
+       "https://www.google.com.bd/*",
+       "http://www.google.com.bd/*",
+       "https://www.google.be/*",
+       "http://www.google.be/*",
+       "https://www.google.bf/*",
+       "http://www.google.bf/*",
+       "https://www.google.bg/*",
+       "http://www.google.bg/*",
+       "https://www.google.com.bh/*",
+       "http://www.google.com.bh/*",
+       "https://www.google.bi/*",
+       "http://www.google.bi/*",
+       "https://www.google.bj/*",
+       "http://www.google.bj/*",
+       "https://www.google.com.bn/*",
+       "http://www.google.com.bn/*",
+       "https://www.google.com.bo/*",
+       "http://www.google.com.bo/*",
+       "https://www.google.com.br/*",
+       "http://www.google.com.br/*",
+       "https://www.google.bs/*",
+       "http://www.google.bs/*",
+       "https://www.google.bt/*",
+       "http://www.google.bt/*",
+       "https://www.google.co.bw/*",
+       "http://www.google.co.bw/*",
+       "https://www.google.by/*",
+       "http://www.google.by/*",
+       "https://www.google.com.bz/*",
+       "http://www.google.com.bz/*",
+       "https://www.google.ca/*",
+       "http://www.google.ca/*",
+       "https://www.google.cd/*",
+       "http://www.google.cd/*",
+       "https://www.google.cf/*",
+       "http://www.google.cf/*",
+       "https://www.google.cg/*",
+       "http://www.google.cg/*",
+       "https://www.google.ch/*",
+       "http://www.google.ch/*",
+       "https://www.google.ci/*",
+       "http://www.google.ci/*",
+       "https://www.google.co.ck/*",
+       "http://www.google.co.ck/*",
+       "https://www.google.cl/*",
+       "http://www.google.cl/*",
+       "https://www.google.cm/*",
+       "http://www.google.cm/*",
+       "https://www.google.cn/*",
+       "http://www.google.cn/*",
+       "https://www.google.com.co/*",
+       "http://www.google.com.co/*",
+       "https://www.google.co.cr/*",
+       "http://www.google.co.cr/*",
+       "https://www.google.com.cu/*",
+       "http://www.google.com.cu/*",
+       "https://www.google.cv/*",
+       "http://www.google.cv/*",
+       "https://www.google.com.cy/*",
+       "http://www.google.com.cy/*",
+       "https://www.google.cz/*",
+       "http://www.google.cz/*",
+       "https://www.google.de/*",
+       "http://www.google.de/*",
+       "https://www.google.dj/*",
+       "http://www.google.dj/*",
+       "https://www.google.dk/*",
+       "http://www.google.dk/*",
+       "https://www.google.dm/*",
+       "http://www.google.dm/*",
+       "https://www.google.com.do/*",
+       "http://www.google.com.do/*",
+       "https://www.google.dz/*",
+       "http://www.google.dz/*",
+       "https://www.google.com.ec/*",
+       "http://www.google.com.ec/*",
+       "https://www.google.ee/*",
+       "http://www.google.ee/*",
+       "https://www.google.com.eg/*",
+       "http://www.google.com.eg/*",
+       "https://www.google.es/*",
+       "http://www.google.es/*",
+       "https://www.google.com.et/*",
+       "http://www.google.com.et/*",
+       "https://www.google.fi/*",
+       "http://www.google.fi/*",
+       "https://www.google.com.fj/*",
+       "http://www.google.com.fj/*",
+       "https://www.google.fm/*",
+       "http://www.google.fm/*",
+       "https://www.google.fr/*",
+       "http://www.google.fr/*",
+       "https://www.google.ga/*",
+       "http://www.google.ga/*",
+       "https://www.google.ge/*",
+       "http://www.google.ge/*",
+       "https://www.google.gg/*",
+       "http://www.google.gg/*",
+       "https://www.google.com.gh/*",
+       "http://www.google.com.gh/*",
+       "https://www.google.com.gi/*",
+       "http://www.google.com.gi/*",
+       "https://www.google.gl/*",
+       "http://www.google.gl/*",
+       "https://www.google.gm/*",
+       "http://www.google.gm/*",
+       "https://www.google.gr/*",
+       "http://www.google.gr/*",
+       "https://www.google.com.gt/*",
+       "http://www.google.com.gt/*",
+       "https://www.google.gy/*",
+       "http://www.google.gy/*",
+       "https://www.google.com.hk/*",
+       "http://www.google.com.hk/*",
+       "https://www.google.hn/*",
+       "http://www.google.hn/*",
+       "https://www.google.hr/*",
+       "http://www.google.hr/*",
+       "https://www.google.ht/*",
+       "http://www.google.ht/*",
+       "https://www.google.hu/*",
+       "http://www.google.hu/*",
+       "https://www.google.co.id/*",
+       "http://www.google.co.id/*",
+       "https://www.google.ie/*",
+       "http://www.google.ie/*",
+       "https://www.google.co.il/*",
+       "http://www.google.co.il/*",
+       "https://www.google.im/*",
+       "http://www.google.im/*",
+       "https://www.google.co.in/*",
+       "http://www.google.co.in/*",
+       "https://www.google.iq/*",
+       "http://www.google.iq/*",
+       "https://www.google.is/*",
+       "http://www.google.is/*",
+       "https://www.google.it/*",
+       "http://www.google.it/*",
+       "https://www.google.je/*",
+       "http://www.google.je/*",
+       "https://www.google.com.jm/*",
+       "http://www.google.com.jm/*",
+       "https://www.google.jo/*",
+       "http://www.google.jo/*",
+       "https://www.google.co.jp/*",
+       "http://www.google.co.jp/*",
+       "https://www.google.co.ke/*",
+       "http://www.google.co.ke/*",
+       "https://www.google.com.kh/*",
+       "http://www.google.com.kh/*",
+       "https://www.google.ki/*",
+       "http://www.google.ki/*",
+       "https://www.google.kg/*",
+       "http://www.google.kg/*",
+       "https://www.google.co.kr/*",
+       "http://www.google.co.kr/*",
+       "https://www.google.com.kw/*",
+       "http://www.google.com.kw/*",
+       "https://www.google.kz/*",
+       "http://www.google.kz/*",
+       "https://www.google.la/*",
+       "http://www.google.la/*",
+       "https://www.google.com.lb/*",
+       "http://www.google.com.lb/*",
+       "https://www.google.li/*",
+       "http://www.google.li/*",
+       "https://www.google.lk/*",
+       "http://www.google.lk/*",
+       "https://www.google.co.ls/*",
+       "http://www.google.co.ls/*",
+       "https://www.google.lt/*",
+       "http://www.google.lt/*",
+       "https://www.google.lu/*",
+       "http://www.google.lu/*",
+       "https://www.google.lv/*",
+       "http://www.google.lv/*",
+       "https://www.google.com.ly/*",
+       "http://www.google.com.ly/*",
+       "https://www.google.co.ma/*",
+       "http://www.google.co.ma/*",
+       "https://www.google.md/*",
+       "http://www.google.md/*",
+       "https://www.google.me/*",
+       "http://www.google.me/*",
+       "https://www.google.mg/*",
+       "http://www.google.mg/*",
+       "https://www.google.mk/*",
+       "http://www.google.mk/*",
+       "https://www.google.ml/*",
+       "http://www.google.ml/*",
+       "https://www.google.com.mm/*",
+       "http://www.google.com.mm/*",
+       "https://www.google.mn/*",
+       "http://www.google.mn/*",
+       "https://www.google.ms/*",
+       "http://www.google.ms/*",
+       "https://www.google.com.mt/*",
+       "http://www.google.com.mt/*",
+       "https://www.google.mu/*",
+       "http://www.google.mu/*",
+       "https://www.google.mv/*",
+       "http://www.google.mv/*",
+       "https://www.google.mw/*",
+       "http://www.google.mw/*",
+       "https://www.google.com.mx/*",
+       "http://www.google.com.mx/*",
+       "https://www.google.com.my/*",
+       "http://www.google.com.my/*",
+       "https://www.google.co.mz/*",
+       "http://www.google.co.mz/*",
+       "https://www.google.com.na/*",
+       "http://www.google.com.na/*",
+       "https://www.google.com.ng/*",
+       "http://www.google.com.ng/*",
+       "https://www.google.com.ni/*",
+       "http://www.google.com.ni/*",
+       "https://www.google.ne/*",
+       "http://www.google.ne/*",
+       "https://www.google.nl/*",
+       "http://www.google.nl/*",
+       "https://www.google.no/*",
+       "http://www.google.no/*",
+       "https://www.google.com.np/*",
+       "http://www.google.com.np/*",
+       "https://www.google.nr/*",
+       "http://www.google.nr/*",
+       "https://www.google.nu/*",
+       "http://www.google.nu/*",
+       "https://www.google.co.nz/*",
+       "http://www.google.co.nz/*",
+       "https://www.google.com.om/*",
+       "http://www.google.com.om/*",
+       "https://www.google.com.pa/*",
+       "http://www.google.com.pa/*",
+       "https://www.google.com.pe/*",
+       "http://www.google.com.pe/*",
+       "https://www.google.com.pg/*",
+       "http://www.google.com.pg/*",
+       "https://www.google.com.ph/*",
+       "http://www.google.com.ph/*",
+       "https://www.google.com.pk/*",
+       "http://www.google.com.pk/*",
+       "https://www.google.pl/*",
+       "http://www.google.pl/*",
+       "https://www.google.pn/*",
+       "http://www.google.pn/*",
+       "https://www.google.com.pr/*",
+       "http://www.google.com.pr/*",
+       "https://www.google.ps/*",
+       "http://www.google.ps/*",
+       "https://www.google.pt/*",
+       "http://www.google.pt/*",
+       "https://www.google.com.py/*",
+       "http://www.google.com.py/*",
+       "https://www.google.com.qa/*",
+       "http://www.google.com.qa/*",
+       "https://www.google.ro/*",
+       "http://www.google.ro/*",
+       "https://www.google.ru/*",
+       "http://www.google.ru/*",
+       "https://www.google.rw/*",
+       "http://www.google.rw/*",
+       "https://www.google.com.sa/*",
+       "http://www.google.com.sa/*",
+       "https://www.google.com.sb/*",
+       "http://www.google.com.sb/*",
+       "https://www.google.sc/*",
+       "http://www.google.sc/*",
+       "https://www.google.se/*",
+       "http://www.google.se/*",
+       "https://www.google.com.sg/*",
+       "http://www.google.com.sg/*",
+       "https://www.google.sh/*",
+       "http://www.google.sh/*",
+       "https://www.google.si/*",
+       "http://www.google.si/*",
+       "https://www.google.sk/*",
+       "http://www.google.sk/*",
+       "https://www.google.com.sl/*",
+       "http://www.google.com.sl/*",
+       "https://www.google.sn/*",
+       "http://www.google.sn/*",
+       "https://www.google.so/*",
+       "http://www.google.so/*",
+       "https://www.google.sm/*",
+       "http://www.google.sm/*",
+       "https://www.google.sr/*",
+       "http://www.google.sr/*",
+       "https://www.google.st/*",
+       "http://www.google.st/*",
+       "https://www.google.com.sv/*",
+       "http://www.google.com.sv/*",
+       "https://www.google.td/*",
+       "http://www.google.td/*",
+       "https://www.google.tg/*",
+       "http://www.google.tg/*",
+       "https://www.google.co.th/*",
+       "http://www.google.co.th/*",
+       "https://www.google.com.tj/*",
+       "http://www.google.com.tj/*",
+       "https://www.google.tl/*",
+       "http://www.google.tl/*",
+       "https://www.google.tm/*",
+       "http://www.google.tm/*",
+       "https://www.google.tn/*",
+       "http://www.google.tn/*",
+       "https://www.google.to/*",
+       "http://www.google.to/*",
+       "https://www.google.com.tr/*",
+       "http://www.google.com.tr/*",
+       "https://www.google.tt/*",
+       "http://www.google.tt/*",
+       "https://www.google.com.tw/*",
+       "http://www.google.com.tw/*",
+       "https://www.google.co.tz/*",
+       "http://www.google.co.tz/*",
+       "https://www.google.com.ua/*",
+       "http://www.google.com.ua/*",
+       "https://www.google.co.ug/*",
+       "http://www.google.co.ug/*",
+       "https://www.google.co.uk/*",
+       "http://www.google.co.uk/*",
+       "https://www.google.com.uy/*",
+       "http://www.google.com.uy/*",
+       "https://www.google.co.uz/*",
+       "http://www.google.co.uz/*",
+       "https://www.google.com.vc/*",
+       "http://www.google.com.vc/*",
+       "https://www.google.co.ve/*",
+       "http://www.google.co.ve/*",
+       "https://www.google.vg/*",
+       "http://www.google.vg/*",
+       "https://www.google.co.vi/*",
+       "http://www.google.co.vi/*",
+       "https://www.google.com.vn/*",
+       "http://www.google.com.vn/*",
+       "https://www.google.vu/*",
+       "http://www.google.vu/*",
+       "https://www.google.ws/*",
+       "http://www.google.ws/*",
+       "https://www.google.rs/*",
+       "http://www.google.rs/*",
+       "https://www.google.co.za/*",
+       "http://www.google.co.za/*",
+       "https://www.google.co.zm/*",
+       "http://www.google.co.zm/*",
+       "https://www.google.co.zw/*",
+       "http://www.google.co.zw/*",
+       "https://www.google.cat/*",
+       "http://www.google.cat/*"
+      ],
+      "run_at": "document_idle"
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     }
+    ],
+    "update_url": "https://clients2.google.com/service/update2/crx",
+    "background": {
+     "scripts": [
+      "js/background.js"
+     ],
+     "service_worker": "js/background.js",
+     "type": "module"
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "jid1-MnnxcxisBPnSXQ@jetpack",
+      "data_collection_permissions": {
+       "required": [
+        "none"
+       ]
+      },
+      "strict_min_version": "128.0"
+     },
+     "gecko_android": {
+      "strict_min_version": "128.0"
+     }
+    },
+    "incognito": "spanning"
+   }
+  }
+ ],
+ "firefoxXpi": [
+  {
+   "package": "bitwarden-password-manager.xpi",
+   "sha256": "ef8bf79f0deb003ff4b1a888327e4dc5122d4e6f8cc14e4920e8246266c815ee",
+   "manifest": {
+    "manifest_version": 2,
+    "name": "Bitwarden Password Manager",
+    "version": "2026.11.1",
+    "author": "Bitwarden Inc.",
+    "homepage_url": "https://bitwarden.com",
+    "default_locale": "en",
+    "permissions": [
+     "<all_urls>",
+     "*://*/*",
+     "alarms",
+     "clipboardRead",
+     "clipboardWrite",
+     "contextMenus",
+     "idle",
+     "storage",
+     "tabs",
+     "unlimitedStorage",
+     "webNavigation",
+     "webRequest",
+     "webRequestBlocking",
+     "notifications"
+    ],
+    "optional_permissions": [
+     "nativeMessaging",
+     "privacy"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "*://*/*",
+       "file:///*"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "*://*/*",
+       "file:///*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     }
+    ],
+    "content_security_policy": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
+    "background": {
+     "page": "background.html",
+     "persistent": true
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "{446900e4-71c2-419f-a6a7-df9c091e268b}",
+      "strict_min_version": "141.0"
+     }
+    }
+   }
+  },
+  {
+   "package": "darkreader.xpi",
+   "sha256": "3706da506ffde8c9f1d4da6bf75b63652d2a2745a597675a598a2e01c397fe3d",
+   "manifest": {
+    "manifest_version": 2,
+    "name": "Dark Reader",
+    "version": "4.9.137",
+    "author": "Alexander Shutau",
+    "default_locale": "en",
+    "permissions": [
+     "alarms",
+     "contextMenus",
+     "storage",
+     "tabs",
+     "theme",
+     "<all_urls>"
+    ],
+    "optional_permissions": [],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     }
+    ],
+    "background": {
+     "page": "background/index.html"
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "addon@darkreader.org",
+      "strict_min_version": "78.0"
+     },
+     "gecko_android": {}
+    }
+   }
+  },
+  {
+   "package": "decentraleyes.xpi",
+   "sha256": "08e61692f6efa3cbaa786c87f47e3c0633ccc68b8bc36999ae2dc77545bacca0",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "Decentraleyes",
+    "version": "3.0.3",
+    "author": "Thomas Rientjes",
+    "default_locale": "en_US",
+    "permissions": [
+     "privacy",
+     "webNavigation",
+     "webRequestBlocking",
+     "webRequest",
+     "unlimitedStorage",
+     "storage",
+     "tabs"
+    ],
+    "host_permissions": [
+     "*://*/*"
+    ],
+    "background": {
+     "scripts": [
+      "code/main.js"
+     ],
+     "type": "module"
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "jid1-BoFifL9Vbdl2zQ@jetpack",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+       "required": [
+        "none"
+       ]
+      }
+     },
+     "gecko_android": {
+      "strict_min_version": "115.0"
+     }
+    }
+   }
+  },
+  {
+   "package": "multi-account-containers.xpi",
+   "sha256": "095d9d470158c2c09638b460dee0fca4489b9e47f512ea168d9498f964c79b64",
+   "manifest": {
+    "manifest_version": 2,
+    "name": "Firefox Multi-Account Containers",
+    "version": "8.4.1",
+    "homepage_url": "https://github.com/mozilla/multi-account-containers#readme",
+    "default_locale": "en",
+    "permissions": [
+     "<all_urls>",
+     "activeTab",
+     "cookies",
+     "contextMenus",
+     "contextualIdentities",
+     "history",
+     "idle",
+     "management",
+     "storage",
+     "unlimitedStorage",
+     "tabs",
+     "webRequestBlocking",
+     "webRequest"
+    ],
+    "optional_permissions": [
+     "bookmarks",
+     "browsingData",
+     "nativeMessaging",
+     "proxy"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start"
+     }
+    ],
+    "background": {
+     "page": "js/background/index.html"
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "@testpilot-containers",
+      "strict_min_version": "91.1.0",
+      "data_collection_permissions": {
+       "required": [
+        "none"
+       ]
+      }
+     }
+    },
+    "incognito": "not_allowed"
+   }
+  },
+  {
+   "package": "privacy-badger17.xpi",
+   "sha256": "97cd8911e3486da34a532a7c7f2806cd6d0cfa117a1fbe5e8747042a94442d62",
+   "manifest": {
+    "manifest_version": 2,
+    "name": "Privacy Badger",
+    "version": "2026.9.15",
+    "author": "privacybadger-owner@eff.org",
+    "default_locale": "en_US",
+    "permissions": [
+     "<all_urls>",
+     "alarms",
+     "privacy",
+     "scripting",
+     "storage",
+     "tabs",
+     "webNavigation",
+     "webRequest",
+     "webRequestBlocking"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "https://*.facebook.com/*",
+       "http://*.facebook.com/*",
+       "https://*.messenger.com/*",
+       "http://*.messenger.com/*",
+       "*://*.facebookcorewwwi.onion/*"
+      ],
+      "run_at": "document_idle"
+     },
+     {
+      "matches": [
+       "https://docs.google.com/*",
+       "http://docs.google.com/*",
+       "https://mail.google.com/*",
+       "http://mail.google.com/*",
+       "https://www.google.com/*",
+       "http://www.google.com/*",
+       "https://www.google.ad/*",
+       "http://www.google.ad/*",
+       "https://www.google.ae/*",
+       "http://www.google.ae/*",
+       "https://www.google.com.af/*",
+       "http://www.google.com.af/*",
+       "https://www.google.com.ag/*",
+       "http://www.google.com.ag/*",
+       "https://www.google.com.ai/*",
+       "http://www.google.com.ai/*",
+       "https://www.google.al/*",
+       "http://www.google.al/*",
+       "https://www.google.am/*",
+       "http://www.google.am/*",
+       "https://www.google.co.ao/*",
+       "http://www.google.co.ao/*",
+       "https://www.google.com.ar/*",
+       "http://www.google.com.ar/*",
+       "https://www.google.as/*",
+       "http://www.google.as/*",
+       "https://www.google.at/*",
+       "http://www.google.at/*",
+       "https://www.google.com.au/*",
+       "http://www.google.com.au/*",
+       "https://www.google.az/*",
+       "http://www.google.az/*",
+       "https://www.google.ba/*",
+       "http://www.google.ba/*",
+       "https://www.google.com.bd/*",
+       "http://www.google.com.bd/*",
+       "https://www.google.be/*",
+       "http://www.google.be/*",
+       "https://www.google.bf/*",
+       "http://www.google.bf/*",
+       "https://www.google.bg/*",
+       "http://www.google.bg/*",
+       "https://www.google.com.bh/*",
+       "http://www.google.com.bh/*",
+       "https://www.google.bi/*",
+       "http://www.google.bi/*",
+       "https://www.google.bj/*",
+       "http://www.google.bj/*",
+       "https://www.google.com.bn/*",
+       "http://www.google.com.bn/*",
+       "https://www.google.com.bo/*",
+       "http://www.google.com.bo/*",
+       "https://www.google.com.br/*",
+       "http://www.google.com.br/*",
+       "https://www.google.bs/*",
+       "http://www.google.bs/*",
+       "https://www.google.bt/*",
+       "http://www.google.bt/*",
+       "https://www.google.co.bw/*",
+       "http://www.google.co.bw/*",
+       "https://www.google.by/*",
+       "http://www.google.by/*",
+       "https://www.google.com.bz/*",
+       "http://www.google.com.bz/*",
+       "https://www.google.ca/*",
+       "http://www.google.ca/*",
+       "https://www.google.cd/*",
+       "http://www.google.cd/*",
+       "https://www.google.cf/*",
+       "http://www.google.cf/*",
+       "https://www.google.cg/*",
+       "http://www.google.cg/*",
+       "https://www.google.ch/*",
+       "http://www.google.ch/*",
+       "https://www.google.ci/*",
+       "http://www.google.ci/*",
+       "https://www.google.co.ck/*",
+       "http://www.google.co.ck/*",
+       "https://www.google.cl/*",
+       "http://www.google.cl/*",
+       "https://www.google.cm/*",
+       "http://www.google.cm/*",
+       "https://www.google.cn/*",
+       "http://www.google.cn/*",
+       "https://www.google.com.co/*",
+       "http://www.google.com.co/*",
+       "https://www.google.co.cr/*",
+       "http://www.google.co.cr/*",
+       "https://www.google.com.cu/*",
+       "http://www.google.com.cu/*",
+       "https://www.google.cv/*",
+       "http://www.google.cv/*",
+       "https://www.google.com.cy/*",
+       "http://www.google.com.cy/*",
+       "https://www.google.cz/*",
+       "http://www.google.cz/*",
+       "https://www.google.de/*",
+       "http://www.google.de/*",
+       "https://www.google.dj/*",
+       "http://www.google.dj/*",
+       "https://www.google.dk/*",
+       "http://www.google.dk/*",
+       "https://www.google.dm/*",
+       "http://www.google.dm/*",
+       "https://www.google.com.do/*",
+       "http://www.google.com.do/*",
+       "https://www.google.dz/*",
+       "http://www.google.dz/*",
+       "https://www.google.com.ec/*",
+       "http://www.google.com.ec/*",
+       "https://www.google.ee/*",
+       "http://www.google.ee/*",
+       "https://www.google.com.eg/*",
+       "http://www.google.com.eg/*",
+       "https://www.google.es/*",
+       "http://www.google.es/*",
+       "https://www.google.com.et/*",
+       "http://www.google.com.et/*",
+       "https://www.google.fi/*",
+       "http://www.google.fi/*",
+       "https://www.google.com.fj/*",
+       "http://www.google.com.fj/*",
+       "https://www.google.fm/*",
+       "http://www.google.fm/*",
+       "https://www.google.fr/*",
+       "http://www.google.fr/*",
+       "https://www.google.ga/*",
+       "http://www.google.ga/*",
+       "https://www.google.ge/*",
+       "http://www.google.ge/*",
+       "https://www.google.gg/*",
+       "http://www.google.gg/*",
+       "https://www.google.com.gh/*",
+       "http://www.google.com.gh/*",
+       "https://www.google.com.gi/*",
+       "http://www.google.com.gi/*",
+       "https://www.google.gl/*",
+       "http://www.google.gl/*",
+       "https://www.google.gm/*",
+       "http://www.google.gm/*",
+       "https://www.google.gr/*",
+       "http://www.google.gr/*",
+       "https://www.google.com.gt/*",
+       "http://www.google.com.gt/*",
+       "https://www.google.gy/*",
+       "http://www.google.gy/*",
+       "https://www.google.com.hk/*",
+       "http://www.google.com.hk/*",
+       "https://www.google.hn/*",
+       "http://www.google.hn/*",
+       "https://www.google.hr/*",
+       "http://www.google.hr/*",
+       "https://www.google.ht/*",
+       "http://www.google.ht/*",
+       "https://www.google.hu/*",
+       "http://www.google.hu/*",
+       "https://www.google.co.id/*",
+       "http://www.google.co.id/*",
+       "https://www.google.ie/*",
+       "http://www.google.ie/*",
+       "https://www.google.co.il/*",
+       "http://www.google.co.il/*",
+       "https://www.google.im/*",
+       "http://www.google.im/*",
+       "https://www.google.co.in/*",
+       "http://www.google.co.in/*",
+       "https://www.google.iq/*",
+       "http://www.google.iq/*",
+       "https://www.google.is/*",
+       "http://www.google.is/*",
+       "https://www.google.it/*",
+       "http://www.google.it/*",
+       "https://www.google.je/*",
+       "http://www.google.je/*",
+       "https://www.google.com.jm/*",
+       "http://www.google.com.jm/*",
+       "https://www.google.jo/*",
+       "http://www.google.jo/*",
+       "https://www.google.co.jp/*",
+       "http://www.google.co.jp/*",
+       "https://www.google.co.ke/*",
+       "http://www.google.co.ke/*",
+       "https://www.google.com.kh/*",
+       "http://www.google.com.kh/*",
+       "https://www.google.ki/*",
+       "http://www.google.ki/*",
+       "https://www.google.kg/*",
+       "http://www.google.kg/*",
+       "https://www.google.co.kr/*",
+       "http://www.google.co.kr/*",
+       "https://www.google.com.kw/*",
+       "http://www.google.com.kw/*",
+       "https://www.google.kz/*",
+       "http://www.google.kz/*",
+       "https://www.google.la/*",
+       "http://www.google.la/*",
+       "https://www.google.com.lb/*",
+       "http://www.google.com.lb/*",
+       "https://www.google.li/*",
+       "http://www.google.li/*",
+       "https://www.google.lk/*",
+       "http://www.google.lk/*",
+       "https://www.google.co.ls/*",
+       "http://www.google.co.ls/*",
+       "https://www.google.lt/*",
+       "http://www.google.lt/*",
+       "https://www.google.lu/*",
+       "http://www.google.lu/*",
+       "https://www.google.lv/*",
+       "http://www.google.lv/*",
+       "https://www.google.com.ly/*",
+       "http://www.google.com.ly/*",
+       "https://www.google.co.ma/*",
+       "http://www.google.co.ma/*",
+       "https://www.google.md/*",
+       "http://www.google.md/*",
+       "https://www.google.me/*",
+       "http://www.google.me/*",
+       "https://www.google.mg/*",
+       "http://www.google.mg/*",
+       "https://www.google.mk/*",
+       "http://www.google.mk/*",
+       "https://www.google.ml/*",
+       "http://www.google.ml/*",
+       "https://www.google.com.mm/*",
+       "http://www.google.com.mm/*",
+       "https://www.google.mn/*",
+       "http://www.google.mn/*",
+       "https://www.google.ms/*",
+       "http://www.google.ms/*",
+       "https://www.google.com.mt/*",
+       "http://www.google.com.mt/*",
+       "https://www.google.mu/*",
+       "http://www.google.mu/*",
+       "https://www.google.mv/*",
+       "http://www.google.mv/*",
+       "https://www.google.mw/*",
+       "http://www.google.mw/*",
+       "https://www.google.com.mx/*",
+       "http://www.google.com.mx/*",
+       "https://www.google.com.my/*",
+       "http://www.google.com.my/*",
+       "https://www.google.co.mz/*",
+       "http://www.google.co.mz/*",
+       "https://www.google.com.na/*",
+       "http://www.google.com.na/*",
+       "https://www.google.com.ng/*",
+       "http://www.google.com.ng/*",
+       "https://www.google.com.ni/*",
+       "http://www.google.com.ni/*",
+       "https://www.google.ne/*",
+       "http://www.google.ne/*",
+       "https://www.google.nl/*",
+       "http://www.google.nl/*",
+       "https://www.google.no/*",
+       "http://www.google.no/*",
+       "https://www.google.com.np/*",
+       "http://www.google.com.np/*",
+       "https://www.google.nr/*",
+       "http://www.google.nr/*",
+       "https://www.google.nu/*",
+       "http://www.google.nu/*",
+       "https://www.google.co.nz/*",
+       "http://www.google.co.nz/*",
+       "https://www.google.com.om/*",
+       "http://www.google.com.om/*",
+       "https://www.google.com.pa/*",
+       "http://www.google.com.pa/*",
+       "https://www.google.com.pe/*",
+       "http://www.google.com.pe/*",
+       "https://www.google.com.pg/*",
+       "http://www.google.com.pg/*",
+       "https://www.google.com.ph/*",
+       "http://www.google.com.ph/*",
+       "https://www.google.com.pk/*",
+       "http://www.google.com.pk/*",
+       "https://www.google.pl/*",
+       "http://www.google.pl/*",
+       "https://www.google.pn/*",
+       "http://www.google.pn/*",
+       "https://www.google.com.pr/*",
+       "http://www.google.com.pr/*",
+       "https://www.google.ps/*",
+       "http://www.google.ps/*",
+       "https://www.google.pt/*",
+       "http://www.google.pt/*",
+       "https://www.google.com.py/*",
+       "http://www.google.com.py/*",
+       "https://www.google.com.qa/*",
+       "http://www.google.com.qa/*",
+       "https://www.google.ro/*",
+       "http://www.google.ro/*",
+       "https://www.google.ru/*",
+       "http://www.google.ru/*",
+       "https://www.google.rw/*",
+       "http://www.google.rw/*",
+       "https://www.google.com.sa/*",
+       "http://www.google.com.sa/*",
+       "https://www.google.com.sb/*",
+       "http://www.google.com.sb/*",
+       "https://www.google.sc/*",
+       "http://www.google.sc/*",
+       "https://www.google.se/*",
+       "http://www.google.se/*",
+       "https://www.google.com.sg/*",
+       "http://www.google.com.sg/*",
+       "https://www.google.sh/*",
+       "http://www.google.sh/*",
+       "https://www.google.si/*",
+       "http://www.google.si/*",
+       "https://www.google.sk/*",
+       "http://www.google.sk/*",
+       "https://www.google.com.sl/*",
+       "http://www.google.com.sl/*",
+       "https://www.google.sn/*",
+       "http://www.google.sn/*",
+       "https://www.google.so/*",
+       "http://www.google.so/*",
+       "https://www.google.sm/*",
+       "http://www.google.sm/*",
+       "https://www.google.sr/*",
+       "http://www.google.sr/*",
+       "https://www.google.st/*",
+       "http://www.google.st/*",
+       "https://www.google.com.sv/*",
+       "http://www.google.com.sv/*",
+       "https://www.google.td/*",
+       "http://www.google.td/*",
+       "https://www.google.tg/*",
+       "http://www.google.tg/*",
+       "https://www.google.co.th/*",
+       "http://www.google.co.th/*",
+       "https://www.google.com.tj/*",
+       "http://www.google.com.tj/*",
+       "https://www.google.tl/*",
+       "http://www.google.tl/*",
+       "https://www.google.tm/*",
+       "http://www.google.tm/*",
+       "https://www.google.tn/*",
+       "http://www.google.tn/*",
+       "https://www.google.to/*",
+       "http://www.google.to/*",
+       "https://www.google.com.tr/*",
+       "http://www.google.com.tr/*",
+       "https://www.google.tt/*",
+       "http://www.google.tt/*",
+       "https://www.google.com.tw/*",
+       "http://www.google.com.tw/*",
+       "https://www.google.co.tz/*",
+       "http://www.google.co.tz/*",
+       "https://www.google.com.ua/*",
+       "http://www.google.com.ua/*",
+       "https://www.google.co.ug/*",
+       "http://www.google.co.ug/*",
+       "https://www.google.co.uk/*",
+       "http://www.google.co.uk/*",
+       "https://www.google.com.uy/*",
+       "http://www.google.com.uy/*",
+       "https://www.google.co.uz/*",
+       "http://www.google.co.uz/*",
+       "https://www.google.com.vc/*",
+       "http://www.google.com.vc/*",
+       "https://www.google.co.ve/*",
+       "http://www.google.co.ve/*",
+       "https://www.google.vg/*",
+       "http://www.google.vg/*",
+       "https://www.google.co.vi/*",
+       "http://www.google.co.vi/*",
+       "https://www.google.com.vn/*",
+       "http://www.google.com.vn/*",
+       "https://www.google.vu/*",
+       "http://www.google.vu/*",
+       "https://www.google.ws/*",
+       "http://www.google.ws/*",
+       "https://www.google.rs/*",
+       "http://www.google.rs/*",
+       "https://www.google.co.za/*",
+       "http://www.google.co.za/*",
+       "https://www.google.co.zm/*",
+       "http://www.google.co.zm/*",
+       "https://www.google.co.zw/*",
+       "http://www.google.co.zw/*",
+       "https://www.google.cat/*",
+       "http://www.google.cat/*"
+      ],
+      "run_at": "document_idle"
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+     }
+    ],
+    "background": {
+     "page": "background.html"
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "jid1-MnnxcxisBPnSXQ@jetpack",
+      "data_collection_permissions": {
+       "required": [
+        "none"
+       ]
+      },
+      "strict_min_version": "128.0"
+     },
+     "gecko_android": {
+      "strict_min_version": "128.0"
+     }
+    },
+    "incognito": "spanning"
+   }
+  },
+  {
+   "package": "react-devtools.xpi",
+   "sha256": "ad429f0b0db914a0505591f70160005d7c3e1a7865128c3bfa46392d28be34be",
+   "manifest": {
+    "manifest_version": 3,
+    "name": "React Developer Tools",
+    "version": "8.0.0",
+    "permissions": [
+     "scripting",
+     "storage",
+     "tabs",
+     "clipboardWrite"
+    ],
+    "host_permissions": [
+     "<all_urls>"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "<all_urls>"
+      ],
+      "run_at": "document_start"
+     }
+    ],
+    "content_security_policy": {
+     "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "background": {
+     "scripts": [
+      "build/background.js"
+     ]
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "id": "@react-devtools",
+      "strict_min_version": "128.0"
+     }
+    }
+   }
+  },
+  {
+   "package": "ublock-origin.xpi",
+   "sha256": "5ffd52b863d5a02a639423e90252f7a7f8866c5599e360970f4d1f69dfc4b74a",
+   "manifest": {
+    "manifest_version": 2,
+    "name": "uBlock Origin",
+    "version": "1.77.4",
+    "author": "Raymond Hill & contributors",
+    "default_locale": "en",
+    "permissions": [
+     "alarms",
+     "dns",
+     "menus",
+     "privacy",
+     "publicSuffix",
+     "storage",
+     "tabs",
+     "unlimitedStorage",
+     "webNavigation",
+     "webRequest",
+     "webRequestBlocking",
+     "<all_urls>"
+    ],
+    "content_scripts": [
+     {
+      "matches": [
+       "http://*/*",
+       "https://*/*",
+       "file://*/*"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+     },
+     {
+      "matches": [
+       "https://easylist.to/*",
+       "https://*.fanboy.co.nz/*",
+       "https://filterlists.com/*",
+       "https://forums.lanik.us/*",
+       "https://github.com/*",
+       "https://*.github.io/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+     },
+     {
+      "matches": [
+       "https://github.com/uBlockOrigin/*",
+       "https://ublockorigin.github.io/*",
+       "https://*.reddit.com/r/uBlockOrigin/*"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+     }
+    ],
+    "background": {
+     "page": "background.html"
+    },
+    "browser_specific_settings": {
+     "gecko": {
+      "data_collection_permissions": {
+       "required": [
+        "none"
+       ]
+      },
+      "id": "uBlock0@raymondhill.net",
+      "strict_min_version": "115.0"
+     },
+     "gecko_android": {
+      "strict_min_version": "115.0"
+     }
+    }
+   }
+  }
+ ]
+}

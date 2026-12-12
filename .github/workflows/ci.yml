@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: npm test
+      - name: ext-gauge.html is built from the current source
+        run: npm run check-build
+      - name: Demo exits 1 (the sample contains a known-malicious extension)
+        shell: bash
+        run: |
+          set +e
+          node src/cli.js --demo > demo.txt
+          code=$?
+          set -e
+          test "$code" = "1"
+          grep -q "KNOWN MALICIOUS" demo.txt
+      - name: Real-browser test of ext-gauge.html (Chrome)
+        if: matrix.os == 'ubuntu-latest' && matrix.node == 22
+        run: node test/e2e.mjs --require

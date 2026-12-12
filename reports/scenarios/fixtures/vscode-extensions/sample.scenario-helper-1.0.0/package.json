@@ -1,0 +1,7 @@
+{
+  "name": "scenario-helper",
+  "publisher": "sample",
+  "displayName": "Scenario Helper (sample)",
+  "version": "1.0.0",
+  "main": "./main.js"
+}

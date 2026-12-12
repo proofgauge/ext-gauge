@@ -1,0 +1,12 @@
+[
+  {
+    "identifier": {
+      "id": "sample.scenario-helper"
+    },
+    "version": "1.0.0",
+    "relativeLocation": "sample.scenario-helper-1.0.0",
+    "metadata": {
+      "source": "gallery"
+    }
+  }
+]
